@@ -1,7 +1,9 @@
 import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Nav, href, read } from './lib/router'
 import { ScrollTrigger, calm, goTo, gsap, lenis, toTop } from './lib/motion'
-import { Footer, Header, SayIt } from './components/Shell'
+import { Footer, Header } from './components/Shell'
+import { Next } from './components/Next'
+import { Mika } from './components/Mika'
 import Home from './pages/Home'
 
 const load = { speak: () => import('./pages/Speak'), circles: () => import('./pages/Circles'), colleges: () => import('./pages/Colleges'), companies: () => import('./pages/Companies'), people: () => import('./pages/People') }
@@ -10,8 +12,17 @@ const titles: Record<string, string> = { home: 'InteractUp: find your voice', sp
 const names: Record<string, string> = { home: 'InteractUp', speak: 'Speak', circles: 'Circles', colleges: 'Colleges', companies: 'Companies', people: 'People' }
 const known = (p: string) => (pages[p] ? p : 'home')
 
+/** Jumps to an anchor and keeps it in place while images above it load. Lets go the moment the visitor scrolls. */
+function hold(anchor: string) {
+  const n = document.getElementById(anchor), main = document.getElementById('main'); if (!n || !main) return () => {}
+  const jump = () => { lenis?.resize(); const y = n.getBoundingClientRect().top + scrollY - 70; lenis ? lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo(0, y) }
+  const ro = new ResizeObserver(jump), evs = ['wheel', 'touchmove', 'pointerdown', 'keydown'], end = () => { ro.disconnect(); clearTimeout(t); evs.forEach(e => removeEventListener(e, end)) }
+  const t = setTimeout(end, 4000); evs.forEach(e => addEventListener(e, end, { passive: true })); jump(); ro.observe(main)
+  return end
+}
+
 export default function App() {
-  const [page, setPage] = useState(() => known(read())), [say, setSay] = useState(false)
+  const [page, setPage] = useState(() => known(read()))
   const cur = useRef<HTMLDivElement>(null), busy = useRef(false), at = useRef<string | undefined>(undefined), now = useRef(page)
   now.current = page
 
@@ -38,17 +49,21 @@ export default function App() {
     document.title = titles[page]
     if (first.current) { first.current = false; if (calm) { cur.current!.style.visibility = 'hidden' } else gsap.delayedCall(0.35, () => curtain(false)); return }
     toTop()
-    const id = setTimeout(() => {
-      ScrollTrigger.refresh(); if (at.current) { const n = document.getElementById(at.current); if (n) { const y = n.getBoundingClientRect().top + scrollY - 70; lenis ? lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo(0, y) } }
+    let id = 0, tries = 0, free = () => {}
+    // a lazy page can take a moment to render, so wait for it before looking for the anchor
+    const settle = () => {
+      if (tries++ < 130 && (!document.getElementById('main') || (at.current && !document.getElementById(at.current)))) { id = window.setTimeout(settle, 60); return }
+      lenis?.resize(); ScrollTrigger.refresh(); if (at.current) free = hold(at.current)
       document.getElementById('main')?.focus({ preventScroll: true })
       if (!calm) curtain(false); busy.current = false
-    }, 90)
-    return () => clearTimeout(id)
+    }
+    id = window.setTimeout(settle, 90)
+    return () => { clearTimeout(id); free() }
   }, [page, curtain])
 
   useEffect(() => {
     const back = () => { const p = known(read()); if (p !== now.current) show(p, undefined, false) }
-    const key = (e: KeyboardEvent) => { const t = e.target as HTMLElement; if (((e.metaKey || e.ctrlKey) && e.key === 'k') || (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(t.tagName))) { e.preventDefault(); setSay(true) } }
+    const key = (e: KeyboardEvent) => { const t = e.target as HTMLElement; if (((e.metaKey || e.ctrlKey) && e.key === 'k') || (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(t.tagName))) { e.preventDefault(); dispatchEvent(new Event('mika')) } }
     addEventListener('popstate', back); addEventListener('hashchange', back); addEventListener('keydown', key)
     const idle = setTimeout(() => Object.values(load).forEach(f => f()), 3500)
     return () => { removeEventListener('popstate', back); removeEventListener('hashchange', back); removeEventListener('keydown', key); clearTimeout(idle) }
@@ -57,9 +72,9 @@ export default function App() {
   const P = pages[page]
   return <Nav.Provider value={show}>
     <a className="skip" href="#main" onClick={e => { e.preventDefault(); document.getElementById('main')?.focus() }}>Skip to content</a>
-    <Header page={page} onSay={() => setSay(true)} />
-    <Suspense fallback={<div style={{ height: '100vh' }} />}><P key={page} /><FooterKey key={'f' + page} /></Suspense>
-    <SayIt open={say} close={() => setSay(false)} />
+    <Header page={page} onPass={() => goTo('pass')} />
+    <Suspense fallback={<div style={{ height: '100vh' }} />}><P key={page} /><Next key={'n' + page} page={page} /><FooterKey key={'f' + page} /></Suspense>
+    <Mika page={page} />
     <div ref={cur} className="curtain" aria-hidden="true"><div className="half l" /><div className="half r" /><b>InteractUp</b></div>
   </Nav.Provider>
 }

@@ -2,7 +2,7 @@ import { createContext, useContext, type AnchorHTMLAttributes, type MouseEvent }
 
 // Paths on the real site, hashes in the single-file build.
 const hash = !!import.meta.env.VITE_HASH
-export const read = () => { const p = hash ? location.hash.slice(1) : location.pathname.replace(/^\/|\/$/g, ''); return p || 'home' }
+export const read = () => { const p = hash ? location.hash.slice(1).split('?')[0] : location.pathname.replace(/^\/|\/$/g, ''); return p || 'home' }
 export const href = (page: string) => hash ? `#${page}` : page === 'home' ? '/' : `/${page}`
 export const Nav = createContext<(page: string, anchor?: string) => void>(() => {})
 export const useGo = () => useContext(Nav)

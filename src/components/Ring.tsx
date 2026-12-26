@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { circles, type Family } from '../data/circles'
 import { media } from '../data/links'
-import { calm, gsap } from '../lib/motion'
+import { calm, gsap, lenis } from '../lib/motion'
 import { Out } from '../lib/router'
 import { Arrow } from './Bits'
 
@@ -42,16 +42,19 @@ export function Ring({ start = 0 }: { start?: number }) {
   }, [face, list])
   useEffect(() => {
     if (list) return
-    drum.current?.querySelectorAll('video').forEach((v, k) => { if (k === i && !calm) { if (!v.src) v.src = v.dataset.src!; v.play().catch(() => {}) } else v.pause() })
+    drum.current?.querySelectorAll('video').forEach((v, k) => { if (k !== i) v.pause() })
+    // start the clip once the ring has settled on screen, so it never interrupts a scroll
+    const tm = setInterval(() => { const v = drum.current?.querySelectorAll('video')[i]; if (!v || calm || !st.current.seen || st.current.down || lenis?.isScrolling) return; clearInterval(tm); if (!v.src) v.src = v.dataset.src!; v.play().catch(() => {}) }, 500)
     if (!calm && info.current) gsap.fromTo(info.current.children, { y: 22, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.55, stagger: 0.04, ease: 'expo.out', overwrite: true })
+    return () => clearInterval(tm)
   }, [i, list])
   const pick = (f: Family | 'All') => { setFam(f); if (f !== 'All' && circles[cur.current].family !== f) face(circles.findIndex(c => c.family === f)) }
   const c = circles[i]
   return <div className="ringbox">
     <div className="chips" role="group" aria-label="Filter circles">{fams.map(f => <button key={f} aria-pressed={fam === f} onClick={() => pick(f)}>{f}</button>)}<button className="aslist" aria-pressed={list} onClick={() => setList(!list)}>{list ? 'Show the ring' : 'Show as a list'}</button></div>
-    {list ? <ul className="circlelist">{circles.filter(x => fam === 'All' || x.family === fam).map(x => <li key={x.id}><img src={media(`circles/${x.id}.webp`)} alt="" width="560" height="316" loading="lazy" /><div><h3>{x.name}</h3><p>{x.line} {x.more}</p><p className="meta">{x.rhythm}. {x.cost}.</p></div><Out className="btn light" href={x.apply}>{x.cta}</Out></li>)}</ul> : <>
+    {list ? <ul className="circlelist">{circles.filter(x => fam === 'All' || x.family === fam).map(x => <li key={x.id}><img src={media(`circles/${x.id}.webp`)} alt="" width="560" height="316" loading="lazy" decoding="async" /><div><h3>{x.name}</h3><p>{x.line} {x.more}</p><p className="meta">{x.rhythm}. {x.cost}.</p></div><Out className="btn light" href={x.apply}>{x.cta}</Out></li>)}</ul> : <>
       <div ref={wrap} className="ring" role="region" aria-label="Circles. Use the left and right arrow keys to turn the ring." tabIndex={0} onKeyDown={e => { if (e.key === 'ArrowRight') turn(1); if (e.key === 'ArrowLeft') turn(-1) }} onDragStart={e => e.preventDefault()}>
-        <div ref={drum} className="drum">{circles.map((x, k) => <figure key={x.id} data-k={k} className={`${k === i ? 'front' : ''} ${fam !== 'All' && x.family !== fam ? 'dim' : ''}`}><img src={media(`circles/${x.id}.webp`)} alt="" loading="lazy" draggable={false} /><video data-src={media(`circles/${x.id}.mp4`)} muted loop playsInline preload="none" /><figcaption>{x.name}</figcaption></figure>)}</div>
+        <div ref={drum} className="drum">{circles.map((x, k) => <figure key={x.id} data-k={k} className={`${k === i ? 'front' : ''} ${fam !== 'All' && x.family !== fam ? 'dim' : ''}`}><img src={media(`circles/${x.id}.webp`)} alt="" decoding="async" draggable={false} /><video data-src={media(`circles/${x.id}.mp4`)} muted loop playsInline preload="none" /><figcaption>{x.name}</figcaption></figure>)}</div>
       </div>
       <div className="ringinfo">
         <button className="round" onClick={() => turn(-1)} aria-label="Previous circle"><span className="flip"><Arrow /></span></button>

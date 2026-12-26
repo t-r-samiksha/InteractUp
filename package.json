@@ -6,8 +6,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "build:single": "VITE_HASH=1 vite build --mode single && node scripts/inline.mjs",
+    "facts": "node scripts/facts.mjs",
+    "build": "node scripts/facts.mjs && tsc --noEmit && vite build",
+    "build:single": "vite build --mode single && node scripts/inline.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -19,6 +20,7 @@
     "three": "^0.188.0"
   },
   "devDependencies": {
+    "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.188.0",

@@ -51,7 +51,6 @@ export const quotes = [
 export const news = [
   ['Fluency batches: Monday and Wednesday slots open', 'Mrs. Shweta Shukla opened 2 more places in her impromptu speaking batches, capped at 4 people.', 'https://forms.gle/SZy3e6jAoV2F4b1NA', 'Book a slot'],
   ['Connect Circle Bangalore meetup', 'An offline mixer for students and professionals across all streams: referrals, CV feedback and real support.', 'https://forms.gle/VrsZXdP883nYTSEh6', 'Request an invite'],
-  ['5,000 members and counting', 'The community passed 5,000 members in May, with 400+ business cases solved and 300+ students past their stage fear.', '', ''],
 ]
 export type Shot = { f: string; c: 'Talks' | 'Battles' | 'Workshops' | 'Reels'; t: string; d: string; video?: boolean }
 export const shots: Shot[] = [
