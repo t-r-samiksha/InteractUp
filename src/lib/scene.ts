@@ -14,12 +14,15 @@ export function useScene<T extends Scene3>(load: () => Promise<{ default: new (c
     const tick = (_: number, d: number) => { if (s && seen && !document.hidden) s.frame(Math.min(0.05, d / 1000)) }
     const io = new IntersectionObserver(([e]) => {
       seen = e.isIntersecting
-      if (!seen || asked) return
-      asked = true
-      ld.current().then(m => { if (dead) return; s = new m.default(cv.current!); scene.current = s; s.start(); rd.current?.(s); s.frame(0.001); gsap.ticker.add(tick); setSt('on') }).catch(() => { if (!dead) setSt('off') })
     }, { rootMargin: '120px' })
-    io.observe(cv.current!)
-    return () => { dead = true; io.disconnect(); gsap.ticker.remove(tick); s?.dispose(); scene.current = null }
+    // load and prepare it well before it scrolls into view
+    const early = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting || asked) return
+      asked = true; early.disconnect()
+      ld.current().then(async m => { if (dead) return; s = new m.default(cv.current!); s.start(); await s.prepare(); if (dead) return; scene.current = s; rd.current?.(s); s.frame(0.001); gsap.ticker.add(tick); setSt('on') }).catch(() => { if (!dead) setSt('off') })
+    }, { rootMargin: '900px' })
+    io.observe(cv.current!); early.observe(cv.current!)
+    return () => { dead = true; io.disconnect(); early.disconnect(); gsap.ticker.remove(tick); s?.dispose(); scene.current = null }
   }, [])
   return [cv, scene, st] as const
 }

@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Arrow, Page } from '../components/Bits'
 import { Audit } from '../components/Audit'
-import { Out } from '../lib/router'
+import { Go, Out } from '../lib/router'
 import { calm, goTo, gsap } from '../lib/motion'
-import { linkedin, media, wa } from '../data/links'
+import { wa } from '../data/links'
 import { cities, tracks } from '../data/partners'
 import { fame, metrics } from '../data/people'
 
@@ -26,10 +26,10 @@ function Brief() {
 }
 export default function Companies() {
   return <Page label="For companies">
-    <section className="hero coralbg duo"><div className="heroin"><h1 className="h1" data-say data-w="125">Hear what young India really thinks.</h1><p className="lead">Trained student teams for audits, research, activations and national contests.</p><div className="row"><button className="btn dark" onClick={() => goTo('brief', 0)}>Write a brief <Arrow /></button><button className="btn lineDark" onClick={() => goTo('impact', 0)}>See the impact</button></div></div><Audit /></section>
+    <section className="hero coralbg duo"><div className="heroin"><h1 className="h1" data-say data-w="125">Hear what young India really thinks.</h1><p className="lead">Student teams go where your customers are and tell you what they find.</p><div className="row"><button className="btn dark" onClick={() => goTo('brief', 0)}>Write a brief <Arrow /></button><button className="btn lineDark" onClick={() => goTo('impact', 0)}>See the impact</button></div></div><Audit /></section>
     <Brief />
-    <section className="band pink" id="impact"><h2 className="h2" data-say>Why it gets heard</h2><dl className="metrics">{metrics.map(([n, l], i) => <div key={l} data-up={i}><dt>{n}</dt><dd>{l}</dd></div>)}</dl><p className="sub">Figures as published by InteractUp.</p></section>
+    <section className="band pink" id="impact"><h2 className="h2" data-say>Why it gets heard</h2><dl className="metrics">{metrics.slice(3).map(([n, l], i) => <div key={l} data-up={i}><dt>{n}</dt><dd>{l}</dd></div>)}</dl><p className="sub">Figures as published by InteractUp.</p></section>
     <section className="band white"><h2 className="h2" data-say>Work we’re proud of</h2><div className="fame">{fame.map(([t, d, k]) => <article key={t} data-up><h3>{t}</h3><p>{d}</p><small>{k}</small></article>)}</div></section>
-    <section className="band lemonbg"><div className="split"><div><h2 className="h2" data-say>Leaders already speak here</h2><p className="lead">Guests from Bain & Company, Paytm and Volvo have taken questions from our members. Lend your team’s voice next.</p><div className="row"><Out className="btn dark" href={wa("Hi InteractUp! I'd like to offer a speaker for an InspireTalk session.")}>Offer a speaker <Arrow /></Out><Out className="btn lineDark" href={linkedin}>Follow on LinkedIn</Out></div></div><div className="fan">{['volvo_talk', 'paytm_talk', 'bain_talk'].map((f, i) => <img key={f} src={media(`gallery/${f}.webp`)} alt={['Aravind Warrier, HR Lead, Volvo', 'Ashish Agarwal, Vice President, Paytm', 'Shailendra Singh, Vice President, Bain & Company'][i]} loading="lazy" decoding="async" />)}</div></div></section>
+    <section className="band lemonbg"><div className="split"><div><h2 className="h2" data-say>Leaders already speak here</h2><p className="lead">They came, they talked and they took questions from our members. Lend your team’s voice next.</p><div className="row"><Out className="btn dark" href={wa("Hi InteractUp! I'd like to offer a speaker for an InspireTalk session.")}>Offer a speaker <Arrow /></Out><Go className="btn lineDark" to="people" at="wall">See their nights in the museum</Go></div></div><ul className="guests"><li>Bain & Company</li><li>Paytm</li><li>Volvo</li></ul></div></section>
   </Page>
 }

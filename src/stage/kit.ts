@@ -23,6 +23,13 @@ export abstract class Scene3 {
     addEventListener('pointermove', this.move, { passive: true })
   }
   start() { this.size(); this.ro.observe(this.c) }
+  /** Builds the shaders in the background, so the first drawn frame does not freeze the page. */
+  async prepare() {
+    this.step(0.001); const ms = this.r.compile(this.s, this.cam), end = performance.now() + 4000
+    const ready = () => [...ms].every(m => { const g = (this.r.properties.get(m) as { currentProgram?: { isReady(): boolean } }).currentProgram; return !g || g.isReady() })
+    do await new Promise(f => setTimeout(f, 30)); while (this.alive_ && performance.now() < end && !ready())
+  }
+  private alive_ = true
   abstract layout(): void
   abstract step(dt: number): void
   private move = (e: PointerEvent) => { this.px = (e.clientX / innerWidth) * 2 - 1; this.py = (e.clientY / innerHeight) * 2 - 1 }
@@ -45,7 +52,7 @@ export abstract class Scene3 {
     this.step(dt); this.r.render(this.s, this.cam)
   }
   dispose() {
-    this.ro.disconnect(); removeEventListener('pointermove', this.move)
+    this.alive_ = false; this.ro.disconnect(); removeEventListener('pointermove', this.move)
     this.s.traverse(o => { const m = o as THREE.Mesh; m.geometry?.dispose(); if (m.material) (Array.isArray(m.material) ? m.material : [m.material]).forEach(x => { (x as THREE.MeshStandardMaterial).map?.dispose(); x.dispose() }); if (o instanceof THREE.InstancedMesh) o.dispose() })
     this.s.environment?.dispose(); this.r.dispose(); this.r.forceContextLoss()
   }
@@ -126,3 +133,12 @@ export function miniMic() {
   return g
 }
 export function box(w: number, h: number, d: number, m: THREE.Material, x: number, y: number, z: number, p: THREE.Object3D) { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; p.add(o); return o }
+/** A flat sign drawn with the site's own typeface. */
+export function sign(text: string, w: number, h: number, bg: string, fg: string, px = 128) {
+  const cv = document.createElement('canvas'); cv.width = Math.round((w / h) * px); cv.height = px; const g = cv.getContext('2d')!
+  g.fillStyle = bg; g.fillRect(0, 0, cv.width, px); g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; const lines = text.split('\n'); let s = (px * 0.66) / lines.length
+  g.font = `800 ${s}px "Archivo Variable",sans-serif`; const wide = Math.max(...lines.map(l => g.measureText(l).width)); if (wide > cv.width * 0.88) { s *= (cv.width * 0.88) / wide; g.font = `800 ${s}px "Archivo Variable",sans-serif` }
+  lines.forEach((l, i) => g.fillText(l, cv.width / 2, px / 2 + (i - (lines.length - 1) / 2) * s * 1.08 + s * 0.05))
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4
+  return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, toneMapped: false }))
+}

@@ -8,7 +8,7 @@ import { Pass } from './Next'
 
 const menu = [['speak', 'Speak'], ['circles', 'Circles'], ['colleges', 'Colleges'], ['companies', 'Companies'], ['people', 'People']]
 
-export function Header({ page, onPass }: { page: string; onPass: () => void }) {
+export function Header({ page, onPass, onMap }: { page: string; onPass: () => void; onMap: () => void }) {
   const got = usePass()
   const [open, setOpen] = useState(false), ref = useRef<HTMLElement>(null)
   useEffect(() => setOpen(false), [page])
@@ -20,7 +20,7 @@ export function Header({ page, onPass }: { page: string; onPass: () => void }) {
   }, [])
   return <header ref={ref} className={`hdr p-${page} ${open ? 'open' : ''}`}>
     <Go to="home" className="brand" aria-label="InteractUp home"><Mark /><b>InteractUp</b></Go>
-    <nav id="menu" aria-label="Main">{menu.map(([p, n], i) => <Go key={p} to={p} aria-current={page === p ? 'page' : undefined} style={{ transitionDelay: open ? `${80 + i * 50}ms` : '0ms' }} onClickCapture={() => setOpen(false)}>{n}</Go>)}</nav>
+    <nav id="menu" aria-label="Main"><button className="mapbtn" onClick={() => { setOpen(false); onMap() }}>Map</button>{menu.map(([p, n], i) => <Go key={p} to={p} aria-current={page === p ? 'page' : undefined} style={{ transitionDelay: open ? `${80 + i * 50}ms` : '0ms' }} onClickCapture={() => setOpen(false)}>{n}</Go>)}</nav>
     <button className="say" aria-label={`Your night: ${got.length} of ${stamps.length} stamps`} onClick={() => { setOpen(false); lenis?.start(); onPass() }}><span>Your night</span><i className="pips" aria-hidden="true">{stamps.map(s => <i key={s.id} className={got.includes(s.id) ? 'y' : ''} />)}</i></button>
     <button className="burger" aria-expanded={open} aria-controls="menu" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}><i /><i /></button>
   </header>

@@ -3,10 +3,10 @@ import { Go, Out } from '../lib/router'
 import { calm, gsap } from '../lib/motion'
 import { voice } from '../lib/voice'
 import { Arrow, LoudText, MicIcon, Page } from '../components/Bits'
+import { Theatre } from '../components/Theatre'
 import { Ums } from '../components/Ums'
 import { events } from '../data/circles'
 import { faq, quotes } from '../data/people'
-import { media } from '../data/links'
 
 function Story() {
   const root = useRef<HTMLDivElement>(null), cv = useRef<HTMLCanvasElement>(null), map = useRef<HTMLDivElement>(null)
@@ -58,17 +58,8 @@ function Story() {
   </div>
 }
 
-const doors = [
-  { to: 'circles', n: 'Students and professionals', d: 'Beat stage fear, sharpen your skills and get real project experience. Free, in any stream.', c: 'Start with three questions', img: 'fluency' },
-  { to: 'colleges', n: 'Colleges', d: 'Open a chapter, bring live projects and internships to campus, or plan a New Delhi immersion.', c: 'Plan with us', img: 'core-community' },
-  { to: 'companies', n: 'Companies and brands', d: 'Put trained student teams on audits, research, activations and national contests.', c: 'Write a brief', img: 'live-projects' },
-  { to: 'circles', at: 'startup', n: 'Founders and communities', d: 'Test your idea with real users, find a co-founder and practise your pitch every weekend.', c: 'Bring your idea', img: 'startup-group' },
-]
 function Doors() {
-  const [on, setOn] = useState(0)
-  return <section className="band pink over" id="doors"><h2 className="h2" data-say>Who’s walking in?</h2>
-    <div className="doors">{doors.map((d, i) => <Go key={d.n} to={d.to} at={d.at} className={`door ${on === i ? 'on' : ''}`} onPointerEnter={() => setOn(i)} onFocus={() => setOn(i)}>
-      <strong>{d.n}</strong><span className="fold"><span><span className="foldin"><span>{d.d}</span><em>{d.c} <Arrow /></em></span></span></span><img src={media(`circles/${d.img}.webp`)} alt="" width="560" height="316" loading="lazy" decoding="async" /></Go>)}</div></section>
+  return <section className="band pink over" id="doors"><div className="headrow"><h2 className="h2" data-say>Who’s walking in?</h2><p>Every room is a page. Light one up, then step inside.</p></div><Theatre /></section>
 }
 
 function Quotes() {

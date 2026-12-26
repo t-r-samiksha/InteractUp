@@ -3,6 +3,7 @@ import { Nav, href, read } from './lib/router'
 import { ScrollTrigger, calm, goTo, gsap, lenis, toTop } from './lib/motion'
 import { Footer, Header } from './components/Shell'
 import { Next } from './components/Next'
+import { MapDialog } from './components/Theatre'
 import { Mika } from './components/Mika'
 import Home from './pages/Home'
 
@@ -22,7 +23,7 @@ function hold(anchor: string) {
 }
 
 export default function App() {
-  const [page, setPage] = useState(() => known(read()))
+  const [page, setPage] = useState(() => known(read())), [map, setMap] = useState(false)
   const cur = useRef<HTMLDivElement>(null), busy = useRef(false), at = useRef<string | undefined>(undefined), now = useRef(page)
   now.current = page
 
@@ -72,8 +73,9 @@ export default function App() {
   const P = pages[page]
   return <Nav.Provider value={show}>
     <a className="skip" href="#main" onClick={e => { e.preventDefault(); document.getElementById('main')?.focus() }}>Skip to content</a>
-    <Header page={page} onPass={() => goTo('pass')} />
+    <Header page={page} onPass={() => goTo('pass')} onMap={() => setMap(true)} />
     <Suspense fallback={<div style={{ height: '100vh' }} />}><P key={page} /><Next key={'n' + page} page={page} /><FooterKey key={'f' + page} /></Suspense>
+    <MapDialog open={map} close={() => setMap(false)} />
     <Mika page={page} />
     <div ref={cur} className="curtain" aria-hidden="true"><div className="half l" /><div className="half r" /><b>InteractUp</b></div>
   </Nav.Provider>

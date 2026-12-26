@@ -10,12 +10,18 @@ InteractUp helps people go from nervous to heard, so the website does the same t
 
 | Page | Interactive parts |
 | --- | --- |
-| Home | A 3D story in five scenes, a pop-the-filler-words game, a door for each kind of visitor |
+| Home | A 3D story in five scenes, a pop-the-filler-words game, a cutaway theatre where every room is a page |
 | Speak | A 3D audience of 4, 12 or 120 that follows your voice, Turncoat mode, an explained score, a voiceprint poster, a dare link for a friend, the streak ladder, a LinkedIn post builder |
-| Circles | Three questions that fill a 3D circle of seats and match you, a draggable ring of 13 circles, the learning timer |
+| Circles | Three questions that fill a 3D circle of seats and match you, a draggable ring of 13 circles, the learning timer, an elevator pitch in a lift that climbs only while you talk |
 | Colleges | Blind Commander: guide a blindfolded teammate by voice, buttons or arrow keys. Then a New Delhi immersion planner with a live cost |
 | Companies | Mystery shopper: find five problems in a 3D shop. The findings start your project brief |
-| People | The core committee, the event wall with clips, volunteering, news |
+| People | A first-person walk through a museum of past events, the core committee, volunteering, news |
+
+The Map button in the header opens the theatre from any page.
+
+In the museum, scroll or use the left and right arrow keys to walk, and drag to look around. There are 19 posters and clips in four halls. "Show as a list" gives the same pieces without the walk.
+
+The lift has three questions and 60 seconds. You can type instead of talking. At the end you can edit your words, save them as a card or send them on WhatsApp.
 
 A velvet curtain opens between pages as you scroll, so the site reads as one night on stage. One activity on each page earns a stamp, and five stamps unlock a poster. Stamps and scores stay on the visitor's device. Dare links carry the topic and the score, which is not verified.
 

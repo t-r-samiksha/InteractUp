@@ -6,7 +6,7 @@ export const stamps = [
   { id: 'circle', t: 'Found a circle', page: 'circles', at: 'match', todo: 'Take your seat' },
   { id: 'command', t: 'Led the way', page: 'colleges', at: 'command', todo: 'Guide a blindfolded teammate' },
   { id: 'audit', t: 'Spotted the problems', page: 'companies', at: 'audit', todo: 'Audit a shop' },
-  { id: 'wall', t: 'Met the room', page: 'people', at: 'wall', todo: 'Open a past event' },
+  { id: 'wall', t: 'Met the room', page: 'people', at: 'wall', todo: 'Look closer in the museum' },
 ] as const
 export type Stamp = (typeof stamps)[number]['id']
 let got: string[] = []; try { const x = JSON.parse(localStorage.getItem('iu-pass') ?? '[]'); if (Array.isArray(x)) got = x.filter(i => stamps.some(s => s.id === i)) } catch {}

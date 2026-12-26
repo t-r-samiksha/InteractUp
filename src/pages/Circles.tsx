@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Arrow, Page } from '../components/Bits'
+import { Pitch } from '../components/Pitch'
 import { Ring } from '../components/Ring'
 import { Out } from '../lib/router'
 import { calm, gsap } from '../lib/motion'
@@ -24,8 +25,8 @@ export default function Circles() {
   const s = byId('startup-group'), m = byId('mind-nutrients')
   return <Page label="Circles"><Match />
     <section className="band wine over" id="ring"><h2 className="h2 center" data-say>Or walk around the room yourself</h2><Ring start={10} /></section>
-    <section className="band lemonbg" id="startup"><div className="split"><div><h2 className="h2" data-say>Got an idea? Bring it on Saturday.</h2><p className="lead">{s.more}</p><div className="row"><Out className="btn dark" href={wa("Hi! I'd like to submit a pitch deck to the InteractUp Startup Launchpad.")}>Send a pitch deck <Arrow /></Out><Out className="btn lineDark" href={byId('blueprint-syndicate').apply}>Co-create with the core team</Out></div></div>
-      <ol className="steps"><li data-up><b>Test it</b>Put a simple working mock-up in front of the community.</li><li data-up="1"><b>Find your other half</b>Match with builders in engineering, medicine, law, design and business who are good at what you are not.</li><li data-up="2"><b>Pitch it</b>Share outlines and decks in safe weekend showcases before the real ones.</li></ol></div></section>
+    <section className="band lemonbg" id="startup"><div className="split"><div><h2 className="h2" data-say>Got an idea? Bring it on Saturday.</h2><p className="lead">{s.more}</p><div className="row"><Out className="btn dark" href={wa("Hi! I'd like to submit a pitch deck to the InteractUp Startup Launchpad.")}>Send a pitch deck <Arrow /></Out><Out className="btn lineDark" href={byId('blueprint-syndicate').apply}>Co-create with the core team</Out></div></div><Pitch /></div>
+      <ol className="steps"><li data-up><b>Test it</b>Put a simple working mock-up in front of the community.</li><li data-up="1"><b>Find your other half</b>Match with builders in engineering, medicine, law, design and business who are good at what you are not.</li><li data-up="2"><b>Pitch it</b>Share outlines and decks in safe weekend showcases before the real ones.</li></ol></section>
     <section className="band coralbg" id="nutrients"><div className="split rev"><Timer /><div><h2 className="h2" data-say>Learn it. Teach it. Ten minutes.</h2><p className="lead">{m.more}</p><p>It sharpens your structure under a strict timer, and you learn five other topics by listening. Batches are invite only: come to a weekend showcase first to earn yours.</p><Out className="btn dark" href={m.apply}>Apply for an invite <Arrow /></Out></div></div></section>
     <section className="band white"><h2 className="h2" data-say>More open doors</h2><ul className="plain">{alsoOpen.map(x => <li key={x.name}><Out href={x.url}>{x.name}<Arrow /></Out></li>)}</ul></section>
   </Page>
