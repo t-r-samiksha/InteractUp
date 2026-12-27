@@ -26,7 +26,7 @@ export function Command() {
   useEffect(() => deaf, [])
   const start = () => { const s = scene.current; if (!s) return; if (st !== 'ready') s.reset(); setEv(null); setMsg('Your teammate faces the right wall. Start with “forward”.'); s.go(); setSt('live'); box.current?.focus({ preventScroll: true }) }
   // the 3D room is fetched only when somebody wants to play
-  const play = () => { if (ok === 'on') return start(); want.current = true; load() }
+  const play = () => { if (box.current) goTo(box.current, -84); if (ok === 'on') return start(); want.current = true; load() }
   useEffect(() => { if (ok === 'on' && want.current) { want.current = false; start() } }, [ok])
   const tell = (m: Move) => { if (st === 'live') scene.current?.tell(m) }
   const listen = () => {

@@ -15,10 +15,10 @@ export const cycle = [
 ]
 export const arenas = [
   ['The Real Delhi Market Challenge', 'Teams get a seed amount and multiply it in a live market through pricing, customer discovery and negotiation.'],
-  ['AdMack', 'Turn an unexpected product brief into a persuasive campaign.'],
+  ['AdMack', 'An advertising contest: turn an unexpected product brief into a persuasive campaign.'],
   ['Business Pitch', 'Shape a raw concept into a defensible pitch against the clock.'],
   ['The Spotlight Arena & Creative Showdown', 'Spontaneous speaking on stage and unusual team challenges.'],
-  ['Personality & Leadership Workshops', 'Expert-led sessions on self-awareness and executive presence.'],
+  ['Personality & Leadership Workshops', 'Expert-led sessions on personality development, youth empowerment, soft skills, self-awareness and executive presence.'],
 ]
 export type Game = { t: string; f: string; fit: string; d: string }
 export const games: Game[] = [
@@ -58,11 +58,16 @@ export const competencies = ['Leadership and decisions', 'Teamwork', 'Critical t
 export const outcomes = ['Stronger confidence and public communication', 'Practical teamwork and leadership', 'Sharper analytical decisions', 'Ease in unfamiliar environments', 'Entrepreneurial and quantitative thinking', 'A clear view of personal strengths', 'Cross-campus and big-city exposure', 'Access to future summits and arenas']
 
 export const tracks = [
-  { id: 'mystery', t: 'Mystery audit', past: true, by: 'Pan-India multidisciplinary cohort', d: 'Trained student observers visit your stores or branches as ordinary customers, then report on service quality, experience and compliance.' },
+  { id: 'mystery', t: 'Secret shopper check (mystery audit)', past: true, by: 'Pan-India multidisciplinary cohort', d: 'Trained student observers visit your stores or branches as ordinary customers, then report on service quality, experience and compliance.' },
   { id: 'asset', t: 'Fixed asset audit', past: true, by: 'Pan-India audit and operations taskforce', d: 'Asset verification, tagging, serial reconciliation and condition reports across offices, clinics and retail sites.' },
   { id: 'stock', t: 'Stock audit', past: true, by: 'Trained field audit teams', d: 'Inventory counts, SKU-level reconciliation, expiry and damage checks, and warehouse verification across regional hubs.' },
   { id: 'research', t: 'Market and youth research', past: false, by: '45+ campus research network', d: 'Field surveys, shelf checks, competitor benchmarking and honest Gen Z insight from Tier 1, 2 and 3 cities.' },
   { id: 'activation', t: 'Campus activation', past: false, by: 'National corporate and skill teams', d: 'Awareness campaigns, ambassador sprints, product sampling and workshops that reach 6,000+ community members.' },
   { id: 'contest', t: 'Managed competitions', past: false, by: 'Turnkey competition operations', d: 'National case challenges, pitch battles and talent hunts run end to end, from problem design to industry jury.' },
 ]
-export const cities = ['Delhi NCR', 'Mumbai', 'Bengaluru', 'Pune', 'Kolkata', 'Tier 2 and 3 hubs']
+export const cities = ['Delhi NCR', 'Mumbai', 'Bengaluru', 'Pune', 'Kolkata', 'Smaller cities (Tier 2 and 3)']
+export const partnerWays = [
+  { t: 'Sponsor an event', who: 'Companies and brands', give: 'Support a debate, competition or youth summit. No price is published, so you agree with the team how you will help.', get: 'Your name in front of the students who take part.', ask: 'sponsor an InteractUp event' },
+  { t: 'Offer internships or projects', who: 'Any employer', give: 'Share real work that students can do.', get: 'Interested students from every stream.', ask: 'offer internships or live projects to your members' },
+  { t: 'Run a programme together', who: 'Colleges, NGOs and international groups', give: 'Plan a leadership, startup or exchange programme with InteractUp.', get: 'A joint programme for your young people.', ask: 'run a programme together' },
+]

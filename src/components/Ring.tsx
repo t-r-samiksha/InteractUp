@@ -53,13 +53,13 @@ export function Ring({ start = 0 }: { start?: number }) {
   const c = circles[i]
   return <div className="ringbox">
     <div className="chips" role="group" aria-label="Filter circles">{fams.map(f => <button key={f} aria-pressed={fam === f} onClick={() => pick(f)}>{f}</button>)}<button className="aslist" aria-pressed={list} onClick={() => setList(!list)}>{list ? 'Show the ring' : 'Show as a list'}</button></div>
-    {list ? <ul className="circlelist">{circles.filter(x => fam === 'All' || x.family === fam).map(x => <li key={x.id}><img src={media(`circles/${x.id}.webp`)} alt="" width="560" height="316" loading="lazy" decoding="async" /><div><h3>{x.name}</h3><p>{x.line} {x.more}</p><p className="meta">{x.rhythm}. {x.cost}.</p></div><Out className="btn light" href={x.apply}>{x.cta}</Out></li>)}</ul> : <>
+    {list ? <ul className="circlelist">{circles.filter(x => fam === 'All' || x.family === fam).map(x => <li key={x.id}><img src={media(`circles/${x.id}.webp`)} alt="" width="560" height="316" loading="lazy" decoding="async" /><div><h3>{x.name}</h3><p>{x.line} {x.more}</p><p><b>You get:</b> {x.get}</p><p className="meta">{x.rhythm}. {x.cost}.</p></div><Out className="btn light" href={x.apply}>{x.cta}</Out></li>)}</ul> : <>
       <div ref={wrap} className="ring" role="region" aria-label="Circles. Use the left and right arrow keys to turn the ring." tabIndex={0} onKeyDown={e => { if (e.key === 'ArrowRight') turn(1); if (e.key === 'ArrowLeft') turn(-1) }} onDragStart={e => e.preventDefault()}>
         <div ref={drum} className="drum">{circles.map((x, k) => <figure key={x.id} data-k={k} className={`${k === i ? 'front' : ''} ${fam !== 'All' && x.family !== fam ? 'dim' : ''}`}><img src={media(`circles/${x.id}.webp`)} alt="" loading="lazy" decoding="async" draggable={false} /><video data-src={media(`circles/${x.id}.mp4`)} muted loop playsInline preload="none" /><figcaption>{x.name}</figcaption></figure>)}</div>
       </div>
       <div className="ringinfo">
         <button className="round" onClick={() => turn(-1)} aria-label="Previous circle"><span className="flip"><Arrow /></span></button>
-        <div ref={info} aria-live="polite"><h3>{c.name}</h3><p className="big">{c.line}</p><p>{c.more}</p><p>{c.get}</p><p className="meta"><b>{c.rhythm}</b><b>{c.cost}</b></p><Out className="btn coral" href={c.apply}>{c.cta} <Arrow /></Out></div>
+        <div ref={info} aria-live="polite"><h3>{c.name}</h3><p className="big">{c.line}</p><p>{c.more}</p><p><b>You get:</b> {c.get}</p><p className="meta"><b>{c.rhythm}</b><b>{c.cost}</b></p><Out className="btn coral" href={c.apply}>{c.cta} <Arrow /></Out></div>
         <button className="round" onClick={() => turn(1)} aria-label="Next circle"><Arrow /></button>
       </div></>}
   </div>

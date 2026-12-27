@@ -7,6 +7,8 @@ import { Arrow, LoudText, MicIcon, Page, Show3D, Still } from '../components/Bit
 import { Theatre } from '../components/Theatre'
 import { Ums } from '../components/Ums'
 import { events } from '../data/circles'
+import { offers } from '../data/offers'
+import { community, membership } from '../data/links'
 import { faq, quotes } from '../data/people'
 
 function Story() {
@@ -49,20 +51,30 @@ function Story() {
     <section className="act a0"><div className="in">
       <LoudText className="loud" lines={['Find your', 'voice.']} />
       <div className="herofoot"><p>InteractUp is a free public speaking and leadership community for students and professionals, run by a registered national NGO.</p>
-        <div className="row"><button className={`btn coral mic ${live ? 'on' : ''}`} onClick={speak}><MicIcon />{live ? 'Stop listening' : 'Make some noise'}</button><Show3D st={td} load={() => begin.current()} /></div>
+        <div className="row"><Go className="btn coral" to="speak" at="booth"><MicIcon />Practise speaking now</Go><Go className="btn lemon" to="home" at="offers">See everything we do</Go><button className={`btn line mic ${live ? 'on' : ''}`} onClick={speak}>{live ? 'Stop listening' : 'Move the stage with my voice'}</button><Show3D st={td} load={() => begin.current()} /></div>
         <p className="note" role="status">{msg}</p></div>
     </div></section>
     <section className="act a1"><div className="in full"><Ums /></div></section>
     <section className="act a2"><div className="in mid"><h2 className="h2">Thirty seconds is enough to begin.</h2><div className="stepup"><p>One surprise topic. A room that listens back.</p><Go className="btn coral" to="speak" at="booth">Take the stage <Arrow /></Go></div></div></section>
-    <section className="act a3"><div className="in side"><h2 className="h2">Then strangers become your people.</h2><p>Connect Circles hold 10 to 12 peers. Fluency batches stop at 4. Small enough that somebody notices when you go quiet.</p><Go className="btn lemon" to="circles" at="match">Find your circle <Arrow /></Go></div></section>
+    <section className="act a3"><div className="in side"><h2 className="h2">Then strangers become your people.</h2><p>Connect Circles hold about 7 to 12 peers. Fluency batches stop at 4. Small enough that somebody notices when you go quiet.</p><Go className="btn lemon" to="circles" at="match">Find your circle <Arrow /></Go></div></section>
     <section className="act a4"><div className="in side"><h2 className="h2">And the room becomes a country.</h2>
       <dl className="nums"><div><dt>6,000+</dt><dd>members</dd></div><div><dt>45+</dt><dd>campuses</dd></div><div><dt>120+</dt><dd>national showcases</dd></div></dl>
-      <p>Live projects have run in these cities and in Tier 2 and 3 hubs. Monthly global meets take it further.</p></div></section>
+      <p>Live projects have run in these cities and in smaller ones too. Monthly international meets take it further.</p></div></section>
   </div>
 }
 
 function Doors() {
-  return <section className="band pink over" id="doors"><div className="headrow"><h2 className="h2" data-say>Who’s walking in?</h2><p>Every room is a page. Light one up, then step inside.</p></div><Theatre /></section>
+  return <section className="band pink over" id="doors"><div className="headrow"><h2 className="h2" data-say>Choose where to go</h2><p>Each room in this building is one page of the site. Tap a room to open it.</p></div><Theatre /></section>
+}
+
+function Offers() {
+  return <section className="band lemonbg" id="offers"><div className="headrow"><h2 className="h2" data-say>Everything InteractUp does</h2><p>Everything in one list. Tap a line to go straight to it.</p></div>
+    <ul className="offers">{offers.map(o => <li key={o.t}><Go to={o.to} at={o.at}><b>{o.t}</b><span>{o.d}</span><Arrow /></Go></li>)}</ul></section>
+}
+
+function Join() {
+  return <section className="band coralbg" id="join"><h2 className="h2" data-say>Join free in two steps</h2><p className="lead">Come for skills, placements, networking, friends or business opportunities. Any stream, any profession.</p>
+    <ol className="how joins"><li><b>1. Fill the membership form</b>Your name, city, WhatsApp number and what you hope to get. Nine short questions.<Out className="btn dark" href={membership}>Open the form <Arrow /></Out></li><li><b>2. Join the WhatsApp group</b>Event dates, session links and news are shared there.<Out className="btn dark" href={community}>Join the group <Arrow /></Out></li></ol></section>
 }
 
 function Quotes() {
@@ -75,10 +87,11 @@ function Quotes() {
 
 export default function Home() {
   return <Page label="InteractUp home" className="home">
-    <Story /><Doors />
-    <section className="band white"><div className="headrow"><h2 className="h2" data-say>Open right now</h2><p>Pick one. You only need to turn up.</p></div>
-      <div className="now">{events.map((e, i) => <Out key={e.title} href={e.url} className={`bubble ev e${i}`} data-up={i}><small>{e.kind}</small><h3>{e.title}</h3><p>{e.text}</p><em>{e.cta} <Arrow /></em></Out>)}</div></section>
+    <Story /><Doors /><Offers />
+    <section className="band white" id="events"><div className="headrow"><h2 className="h2" data-say>Upcoming events</h2><p>To attend: join the WhatsApp group, watch for the date there, then reply to take part.</p></div>
+      <div className="now">{events.map((e, i) => <Out key={e.title} href={e.url} className={`bubble ev e${i % 3}`} data-up={i % 3}><small>{e.kind}</small><h3>{e.title}</h3><p><b>When:</b> {e.when}</p><p>{e.text}</p><em>{e.cta} <Arrow /></em></Out>)}</div></section>
+    <Join />
     <Quotes />
-    <section className="band white faq"><h2 className="h2" data-say>Before you ask out loud</h2><div>{faq.map(([q, a]) => <details key={q} name="faq"><summary>{q}<i /></summary><p>{a}</p></details>)}</div></section>
+    <section className="band white faq" id="faq"><h2 className="h2" data-say>Common questions</h2><div>{faq.map(([q, a]) => <details key={q} name="faq"><summary>{q}<i /></summary><p>{a}</p></details>)}</div></section>
   </Page>
 }

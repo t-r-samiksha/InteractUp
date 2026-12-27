@@ -1,6 +1,6 @@
 # Find your voice
 
-A reimagined website for [InteractUp](https://interactup.in), a public speaking and leadership community. Made for the InteractUp Nexus National Hackathon, Round 1. This is a concept redesign and not the official site.
+A reimagined website for InteractUp, a public speaking and leadership community. Made for the InteractUp Nexus National Hackathon, Round 1. This is a concept redesign and not the official site.
 
 ## The idea
 
@@ -64,6 +64,8 @@ Import the repository in Vercel and keep the detected Vite settings. `vercel.jso
 To turn on Mika's AI, create a free key at https://console.groq.com/keys, add it as `GROQ_API_KEY` in the Vercel project's environment variables and deploy again. Stay on Groq's free plan and do not add a payment method. When the free limit is used up, Mika goes back to the built-in answers. `MIKA_MODEL` changes the model.
 
 The microphone needs HTTPS, which Vercel provides.
+
+The build writes a description for each page, `robots.txt`, `sitemap.xml` and full addresses for link previews. On Vercel it finds the address by itself. For a custom domain or another host, set `SITE_URL`, for example `SITE_URL=https://example.org`, and build again.
 
 ## How it stays quick
 

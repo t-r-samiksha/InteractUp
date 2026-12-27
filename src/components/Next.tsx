@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { calm, gsap } from '../lib/motion'
-import { Go, Out } from '../lib/router'
-import { community } from '../data/links'
+import { Go } from '../lib/router'
 import { drawPass, stamps, usePass } from '../lib/pass'
 import { Arrow } from './Bits'
 
@@ -32,7 +31,7 @@ export function Next({ page }: { page: string }) {
 }
 export function Pass() {
   const got = usePass(), all = got.length === stamps.length
-  return <div className="pass" id="pass"><div><h2 data-say data-w="118">{all ? 'You found your voice.' : got.length ? 'Your night so far' : 'Collect the whole night'}</h2><p className="lead">{all ? 'Five stamps. Now come and do it with real people.' : 'Do one thing on each page and collect five stamps.'}</p>
-    <div className="row"><Out className="btn dark" href={community}>Join on WhatsApp <Arrow /></Out>{all && <button className="btn lineDark" onClick={drawPass}>Save my poster</button>}</div></div>
+  return <div className="pass" id="pass"><div><h2 data-say data-w="118">{all ? 'You found your voice.' : got.length ? 'Your stamps so far' : 'Collect five stamps'}</h2><p className="lead">{all ? 'Five stamps. Now come and do it with real people.' : 'Just for fun: try one activity on five pages. Each gives you a stamp, and all five unlock a poster you can save.'}</p>
+    <div className="row"><Go className="btn dark" to="home" at="join">Join free <Arrow /></Go>{all && <button className="btn lineDark" onClick={drawPass}>Save my poster</button>}</div></div>
     <ul>{stamps.map(s => { const y = got.includes(s.id); return <li key={s.id}><Go to={s.page} at={s.at} className={y ? 'y' : ''}><b>{y ? s.t : s.todo}</b></Go></li> })}</ul></div>
 }

@@ -36,7 +36,7 @@ export function voiceprint(c: HTMLCanvasElement, r: Result) {
   const n = 180, bars = Array.from({ length: n }, (_, i) => { const a = Math.floor((i / n) * lv.length), b = Math.max(a + 1, Math.floor(((i + 1) / n) * lv.length)); return Math.max(...lv.slice(a, b)) })
   g.lineCap = 'round'
   bars.forEach((v, i) => { const a = (i / n) * Math.PI * 2 - Math.PI / 2, r0 = 185, r1 = r0 + 14 + v * 235; g.strokeStyle = v > 0.55 ? '#f3ee6b' : v > 0.25 ? '#ffffff' : '#2b0616'; g.lineWidth = 8; g.beginPath(); g.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); g.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); g.stroke() })
-  g.fillStyle = '#2b0616'; g.textAlign = 'center'; f(150, 850, 120); g.fillText(r.score ? String(r.score) : 'Hi', cx, cy + (r.score ? 34 : 52)); if (r.score) { f(32, 650); g.fillText('out of 100', cx, cy + 92) }
+  g.fillStyle = '#2b0616'; g.textAlign = 'center'; f(r.score ? 150 : 58, 850, 120); g.fillText(r.score ? String(r.score) : 'Try again', cx, cy + (r.score ? 34 : 18)); if (r.score) { f(32, 650); g.fillText('out of 100', cx, cy + 92) }
   g.textAlign = 'left'; f(46, 750); const words = r.topic.split(' '); let line = '', y = 1080
   for (const w of words) { if (g.measureText(line + w).width > W - 140) { g.fillText(line, 70, y); y += 54; line = '' } line += w + ' ' } g.fillText(line, 70, y)
   g.fillStyle = '#fff'; f(34, 600); g.fillText([r.wpm && `${r.wpm} words a minute`, r.words && `${r.fillN} fillers`, r.typed ? 'typed' : `${Math.round(r.secs)} seconds`].filter(Boolean).join('   '), 70, H - 70)
