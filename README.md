@@ -11,7 +11,7 @@ InteractUp helps people go from nervous to heard, so the website does the same t
 | Page | Interactive parts |
 | --- | --- |
 | Home | A 3D story in five scenes, a pop-the-filler-words game, a cutaway theatre where every room is a page |
-| Speak | Solo practice in front of a 3D audience of 4, 12 or 120 that reacts to your voice, an explained score, a voiceprint poster, a dare link for a friend, the streak ladder, a LinkedIn post builder |
+| Speak | Solo practice in front of a 3D audience of 4, 12 or 120 that reacts to your voice, an explained score, a voiceprint poster, a dare link for a friend, practice levels earned with real scores and a downloadable certificate, a Streak Arena map played with rounds and AI debates, a LinkedIn post builder |
 | Open Floor | A first-person hall with five AI people. Talk to any of them, win a debate, join a group discussion with feedback, or tell a story together |
 | Circles | Three questions that fill a circle of seats and match you, a draggable ring of 13 circles, the learning timer, an elevator pitch in a lift that climbs only while you talk |
 | Colleges | Blind Commander: guide a blindfolded teammate by voice, buttons or arrow keys. Then a New Delhi immersion planner with a live cost |

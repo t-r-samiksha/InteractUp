@@ -1,7 +1,7 @@
 import { circles, events } from './circles'
 import { intern, faq, gains, metrics, mission, motto, news, perks, quotes, shots, team, who } from './people'
 import { arenas, chapterBenefits, covers, partnerWays, places as delhi, tracks } from './partners'
-import { formats, levels, ranking } from './speak'
+import { formats, levels, ranking, minWords, targets } from './speak'
 import { phone } from './links'
 
 /** Every spot on the site Mika can walk someone to. */
@@ -61,8 +61,8 @@ export const notes: Note[] = [
   { id: 'events', k: 'museum gallery past talk talks speakers photos videos reels debate jam extempore', say: 'Guests from Bain, Paytm and Volvo have spoken here, and members battle it out in JAM, turncoat and mock press. You can walk past the posters and clips in the museum.', go: 'wall', next: ['What is turncoat?', 'How do I join?'] },
   { id: 'upcoming', k: 'event events upcoming next date dates when schedule summit meet', say: 'Five are listed on the front page: debates, the Connect Circle mixer, a business challenge, monthly international meets and the yearly youth summit. Exact dates are shared in the WhatsApp community.', go: 'upcoming', next: ['How do I join?', 'See past events'] },
   { id: 'turncoat', k: 'turncoat rules', say: 'You argue for a topic, and halfway through you must argue against it. It is chaos, and it is the fastest way to learn to think on your feet. To try it, win a debate on the Open Floor, then press Argue the other side.', go: 'floor', next: ['Take me there', 'Practise an interview'] },
-  { id: 'streak', k: 'streak ladder certificate certificates verify rank bronze silver gold', say: 'You climb six certificate levels by winning speaking contests, from Bronze 2 up to Gold 1. Losing pauses you but never sends you back down. To check a certificate, type its ID on the same page and the team replies on WhatsApp.', go: 'ladder', next: ['Try the booth', 'How do I join?'] },
-  { id: 'arena', k: 'arena streak arena block blocks land map challenge central event', say: 'The Streak Arena is a competition map with up to 10,000 blocks. Win a Central Event to get a new block, or win a one-on-one challenge to take one. There is a small practice map to try.', go: 'arena', next: ['How do certificates work?', 'How do I join?'] },
+  { id: 'streak', k: 'streak ladder certificate certificates verify rank bronze silver gold', say: 'You climb six certificate levels by winning speaking contests, from Bronze 2 up to Gold 1. Losing never sends you back down. You can practise the climb here: score well in a 30-second round, move up, and download a practice certificate. Official ones come from InteractUp events.', go: 'ladder', next: ['Try the booth', 'How do I join?'] },
+  { id: 'arena', k: 'arena streak arena block blocks land map challenge central event', say: 'The Streak Arena is a competition map with up to 10,000 blocks. Win a Central Event to get a new block, or win a one-on-one challenge to take one. Here you can practise against the AI team: speaking rounds win new blocks, and debates on the Open Floor take theirs.', go: 'arena', next: ['How do certificates work?', 'How do I join?'] },
   { id: 'offers', k: 'offer offers everything services features provide list all', say: 'The front page has a plain list of everything you can do here, from speaking practice to college chapters and company projects. Tap one to go straight to it.', go: 'offers', next: ['How do I join?', 'Is it really free?'] },
   { id: 'linkedin', k: 'linkedin post personal branding profile online presence', say: 'There is a post builder right here: pick what you did, add one honest line, and copy the draft. For the long game, the LinkedIn circle does profile audits and weekly prompts.', go: 'post', next: ['Is it really free?'] },
   { id: 'news', k: 'news latest announcement announcements update new', say: 'The last news here is from May 2026: fluency batch slots, a Bangalore meetup, and passing 5,000 members. Check the dates with the team on WhatsApp before you plan around them.', go: 'news', next: ['See past events'] },
@@ -100,7 +100,7 @@ export const factSheet = () => [
   'COMPANY WORK\n' + tracks.map(t => `- ${t.t}: ${t.d}`).join('\n'),
   'WAYS TO PARTNER\n' + partnerWays.map(w => `- ${w.t} (${w.who}). You do: ${w.give} You get: ${w.get}`).join('\n'),
   'SPEAKING FORMATS\n' + formats.map(([a, b]) => `- ${a}: ${b}`).join('\n'),
-  `STREAK LADDER\n- ${levels.join(', ')}. A loss never resets the level.\nSTREAK ARENA\n- A competition map of up to 10,000 blocks. Winning a Central Event adds one new block. Winning a one-on-one challenge takes a block from the opponent. Rank order: ${ranking.join(', then ')}. Players open their account with the code on their event certificate.`,
+  `STREAK LADDER\n- ${levels.join(', ')}. A loss never resets the level. On this site people climb the same levels for practice with scored 30-second rounds (needs ${targets.join(', ')} out of 100, at least ${minWords} words) and download a practice certificate, which is not an official one.\nSTREAK ARENA\n- A competition map of up to 10,000 blocks. Winning a Central Event adds one new block. Winning a one-on-one challenge takes a block from the opponent. Rank order: ${ranking.join(', then ')}. Players open their account with the code on their event certificate.`,
   'NUMBERS\n' + metrics.map(([a, b, c]) => `- ${a} ${b}. ${c}.`).join('\n'),
   'CORE COMMITTEE\n' + team.map(t => `- ${t.n}, ${t.r}`).join('\n'),
   'VOLUNTEER BENEFITS (as stated by InteractUp, ask the team for exact terms, never promise money)\n' + perks.map(([a, b]) => `- ${a}: ${b}`).join('\n'),

@@ -82,8 +82,8 @@ export default function App() {
   const P = pages[page]
   return <Nav.Provider value={show}>
     <a className="skip" href="#main" onClick={e => { e.preventDefault(); document.getElementById('main')?.focus() }}>Skip to content</a>
-    <Header page={page} onPass={() => goTo('pass')} onMap={() => setMap(true)} />
-    <Safe key={'s' + page}><Suspense fallback={<div style={{ height: '100vh' }} />}><P key={page} /><Next key={'n' + page} page={page} /><FooterKey key={'f' + page} /></Suspense></Safe>
+    <Header page={page} onPass={() => show('home', 'pass')} onMap={() => setMap(true)} />
+    <Safe key={'s' + page}><Suspense fallback={<div style={{ height: '100vh' }} />}><P key={page} /><Next key={'n' + page} page={page} /><FooterKey key={'f' + page} page={page} /></Suspense></Safe>
     <MapDialog open={map} close={() => setMap(false)} />
     <Mika page={page} />
     <Offline />
@@ -91,4 +91,4 @@ export default function App() {
   </Nav.Provider>
 }
 import { reveal } from './lib/motion'
-function FooterKey() { const r = useRef<HTMLDivElement>(null); useEffect(() => reveal(r.current!), []); return <div ref={r}><Footer /></div> }
+function FooterKey({ page }: { page: string }) { const r = useRef<HTMLDivElement>(null); useEffect(() => reveal(r.current!), []); return <div ref={r}><Footer page={page} /></div> }

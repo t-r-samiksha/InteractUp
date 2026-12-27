@@ -22,6 +22,8 @@ export const formats = [
 /** How the Streak Arena ranks players, first rule first. */
 export const ranking = ['Blocks owned', 'Different opponents beaten', 'Central Events won']
 export const levels = ['Newcomer', 'Bronze 2', 'Bronze 1', 'Silver 2', 'Silver 1', 'Gold 2', 'Gold 1']
+/** The score out of 100 that wins each practice level, Bronze 2 first, and the fewest words a round may have. */
+export const targets = [50, 55, 60, 70, 80, 90], minWords = 40
 export const posts: { label: string; make: (w: string) => string }[] = [
   { label: 'Finished a fluency debate session', make: w => `I used to freeze when someone handed me a microphone. Today was different.\n\n"${w}"\n\nThe weekly fluency batches with Mrs. Shweta Shukla at InteractUp have only 4 people in them, so the feedback is personal. The community is free for students, professionals and creatives in every stream.\n\n#InteractUp #PublicSpeaking #StageFear #Confidence` },
   { label: 'Earned a Streak Rewards certificate', make: w => `Consistency beats talent. I just earned a verified rank on the InteractUp Streak Rewards ladder.\n\n"${w}"\n\nMy favourite part: losing a match doesn't reset your rank, so you keep practising instead of worrying.\n\n#InteractUp #SoftSkills #CareerGrowth #Discipline` },

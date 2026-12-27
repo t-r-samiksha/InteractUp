@@ -167,8 +167,8 @@ export function review(a: string, secs: number) {
   const n = words(a).length, um = fillers.filter(f => !['so', 'like', 'right'].includes(f)).reduce((s, f) => s + (a.match(new RegExp(`\\b${f.replace(/ /g, '\\s+')}\\b`, 'gi'))?.length ?? 0), 0)
   const story = /\b(for example|for instance|once|last (year|month|week|semester)|when i|i (built|led|made|ran|started|organi[sz]ed|learn(ed|t)|fixed|designed|wrote))\b/i.test(a), number = /\d|\b(two|three|four|five|six|ten|twenty|hundred|thousand)\b/i.test(a), why = /\b(because|so that|which meant|as a result|therefore)\b/i.test(a)
   const wpm = secs > 5 ? Math.round((n / secs) * 60) : 0
-  if (n < 12) return { good: 0, say: 'That was short. Give me one real moment: what happened, what you did, and what changed.' }
+  if (n < 12) return { good: 0, plus: 'You said something, and starting is the hardest part.', fix: 'Say a little more next time. Give one real moment: what happened, what you did, and what changed.', say: 'That was short. Give me one real moment: what happened, what you did, and what changed.' }
   const plus = story ? 'You gave me a real moment, so I believe you.' : number ? 'You used a number, and numbers stick.' : why ? 'You explained why, which most people skip.' : 'You answered directly and kept going.'
   const fix = !story ? 'Next time, add one real example.' : um > 2 ? `I caught ${um} filler words. Try a silent breath instead.` : wpm > 170 ? `You ran at ${wpm} words a minute. Slow down at the full stops.` : !number ? 'Now add one number, so the size of it is clear.' : !why ? 'Now finish with the result, using the word because.' : n > 170 ? 'Strong. Now try it in half the words.' : 'I would hire that answer. Keep it.'
-  return { good: [story, number, why, um < 3, n < 171].filter(Boolean).length, say: `${plus} ${fix}` }
+  return { good: [story, number, why, um < 3, n < 171].filter(Boolean).length, plus, fix, say: `${plus} ${fix}` }
 }

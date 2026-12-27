@@ -33,12 +33,15 @@ export const murmurs: Record<Guest, string[]> = {
 
 /** Group discussion. `lines` keep it moving when nobody jumps in. Tara and Omi stay quiet until somebody asks them. */
 export type Line = readonly [by: Guest, say: string]
-export const talks: { t: string; lines: Line[]; asked: Partial<Record<Guest, string>> }[] = [
+export const talks: { t: string; lines: Line[]; close: string; asked: Partial<Record<Guest, string>> }[] = [
   { t: 'Should class attendance be compulsory?', lines: [['kabir', 'Let me start. If a class is good, people come. Compulsory attendance only protects bad classes.'], ['leela', 'I hire people. Turning up on dull days is half of any job, so I see some value in the habit.'], ['zoya', 'What if you could swap ten classes for one real project? Same hours, better proof.'], ['kabir', 'A habit you are forced into disappears the day the rule does.'], ['leela', 'So who decides which students have earned that freedom?']],
+    close: 'The group agreed on one thing: a class should be worth turning up for. How much freedom students should get is still open.',
     asked: { tara: 'Oh. Well, I travel two hours each way. When a class is cancelled at the door, nobody marks that as absent.', omi: 'I skipped the lecture that would have explained my whole career. I would have liked a small push.' } },
   { t: 'Is a side project worth more than an internship?', lines: [['zoya', 'Side project, easily. Nobody gives an intern the hard part.'], ['leela', 'An internship shows me you can work with people you did not choose.'], ['kabir', 'Half of all internships are making slides nobody opens. Is that experience?'], ['zoya', 'With a project, you fail in public. You learn faster than with a certificate.'], ['leela', 'I would ask one thing about either: what changed because you were there?']],
+    close: 'Both can be worth a lot. The group ended on one test for either: what changed because you were there?',
     asked: { tara: 'I could not afford an unpaid internship, so I made a small website for my aunt’s shop. Does that count?', omi: 'At the radio station we remembered the intern who fixed the clock. Nobody had asked for it.' } },
   { t: 'Does social media help students or hurt them?', lines: [['leela', 'It helped me find good people I would never have met. So I start on the side of help.'], ['kabir', 'It also sells their attention by the minute. That is not help, that is rent.'], ['zoya', 'I found my first ten customers there in one weekend, for free.'], ['kabir', 'And how many hours did you lose the weekend after?'], ['leela', 'Maybe the question is who is choosing: you, or the feed.']],
+    close: 'It can do both. The group ended by asking who is choosing: you, or the feed.',
     asked: { tara: 'I practise speaking to my phone camera and never post it. It is the only audience I am not afraid of.', omi: 'We had one letter a week from listeners, and I read each one twice. I wonder who reads anything twice now.' } },
 ]
 /** What people say after you speak, when there is no AI. */
@@ -50,6 +53,11 @@ export const nods: Record<Guest, string[]> = {
   omi: ['You said that simply, and simple travels far.', 'There is a story under that. Tell us the short version.'],
 }
 
-/** Story relay. One line each. `next` works after almost any line, for when there is no AI. */
-export const openers = ['The last bus had left, and the only light on the street came from a phone that was not mine.', 'On the morning of the competition, somebody had glued every chair to the floor.', 'My grandmother’s radio had been silent for nine years. On Tuesday, it said my name.']
-export const relay: Line[] = [['zoya', 'That was when I saw the sign: free tea, if you can keep a secret.'], ['kabir', 'Everybody said it was a coincidence. I counted three coincidences before breakfast.'], ['leela', 'There was one person who had not spoken all evening, and now they stood up.'], ['tara', 'And nobody was afraid any more, because the worst thing had already turned out to be quite funny.']]
+/** Story relay. The visitor adds four lines, and each has a job, so the story has a shape and an end. */
+export const beats = ['Say what happens next', 'Add a problem', 'Bring in a surprise', 'Lead us to the ending']
+/** `lines` and `end` are for when there is no AI. They work after almost any line, and the end goes back to the opening. */
+export const stories: { open: string; title: string; lines: Line[]; end: Line }[] = [
+  { open: 'The last bus had left, and the only light on the street came from a phone that was not mine.', title: 'The phone at the bus stop', lines: [['zoya', 'Then the phone lit up again, and the message said: please do not go home yet.'], ['kabir', 'I do not believe in luck, so I read it twice and looked behind me.'], ['leela', 'Somebody was standing under the broken street lamp, waiting to see what I would do.']], end: ['tara', 'It was the owner, who had been too shy to come and ask for the phone. We both laughed, and since the last bus had gone, we shared the walk home.'] },
+  { open: 'On the morning of the competition, somebody had glued every chair to the floor.', title: 'The morning nobody sat down', lines: [['zoya', 'A note on the first chair said: today, everybody stands.'], ['kabir', 'I asked who wrote it, and for once nobody wanted to argue.'], ['leela', 'Then the quietest student in the school slowly put up a hand.']], end: ['tara', 'So everyone stood up to speak that morning, even the judges. It was the best competition we ever had, and the chairs are still stuck there today.'] },
+  { open: 'My grandmother’s radio had been silent for nine years. On Tuesday, it said my name.', title: 'The radio that knew my name', lines: [['zoya', 'I turned the dial, and it said my name again, a little louder.'], ['kabir', 'There had to be a reason, so I checked the back. The wire had been cut years ago.'], ['leela', 'My grandmother did not look surprised at all. She pulled up a second chair.']], end: ['tara', 'We listened together until the song ended and the radio went quiet again. She smiled and said it had only been waiting for somebody to sit down with her.'] },
+]

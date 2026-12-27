@@ -7,11 +7,11 @@ import { Mark } from './Bits'
 import { Pass } from './Next'
 
 const menu: [string, string, string?][] = [['speak', 'Speak'], ['floor', 'Open Floor'], ['circles', 'Circles'], ['colleges', 'Colleges'], ['companies', 'Companies'], ['home', 'Events', 'events'], ['about', 'About']]
-/** Every feature by its plain name, grouped by who needs it. */
+/** The few things people look for at the end of a page. The full list is on the front page, at #offers. */
 const foot: [string, [string, string, string?][]][] = [
-  ['For students', [['speak', 'Practise speaking', 'booth'], ['floor', 'Practise with AI people'], ['circles', 'Find a circle', 'match'], ['circles', 'See all 13 circles', 'ring'], ['home', 'Upcoming events', 'events'], ['speak', 'Certificates and levels', 'ladder'], ['speak', 'Streak Arena', 'arena'], ['speak', 'LinkedIn post builder', 'post'], ['circles', 'Startup help', 'startup']]],
-  ['Colleges and partners', [['colleges', 'Open a college chapter', 'chapter'], ['colleges', 'New Delhi study trip', 'planner'], ['companies', 'Partner with us', 'partner'], ['companies', 'Give a student team a project', 'brief'], ['companies', 'Offer a speaker', 'speakers']]],
-  ['About InteractUp', [['about', 'Who we are', 'who'], ['about', 'Impact numbers', 'numbers'], ['about', 'The team', 'team'], ['about', 'Museum of past nights', 'wall'], ['about', 'Volunteer', 'volunteer'], ['about', 'Internship', 'intern'], ['about', 'Past news', 'news'], ['home', 'Common questions and costs', 'faq']]],
+  ['For students', [['speak', 'Practise speaking', 'booth'], ['floor', 'Practise with AI people'], ['circles', 'Find a circle', 'match'], ['home', 'Upcoming events', 'events'], ['speak', 'Contest certificates', 'ladder']]],
+  ['Colleges and partners', [['colleges', 'Open a college chapter', 'chapter'], ['colleges', 'New Delhi study trip', 'planner'], ['companies', 'Partner with us', 'partner'], ['companies', 'Give a student team a project', 'brief']]],
+  ['About InteractUp', [['about', 'Who we are', 'who'], ['about', 'The team', 'team'], ['about', 'Museum of past nights', 'wall'], ['about', 'Volunteer', 'volunteer'], ['about', 'Internship', 'intern'], ['home', 'Questions and costs', 'faq']]],
 ]
 
 export function Header({ page, onPass, onMap }: { page: string; onPass: () => void; onMap: () => void }) {
@@ -32,15 +32,15 @@ export function Header({ page, onPass, onMap }: { page: string; onPass: () => vo
   </header>
 }
 
-export function Footer() {
+export function Footer({ page }: { page: string }) {
   return <footer className="foot">
-    <Pass />
+    {page === 'home' && <Pass />}
     <div className="end">
-      <div className="endlogo"><img src={media('logo.webp')} alt="InteractUp logo: a speaker's podium and two speech bubbles" width="240" height="200" loading="lazy" decoding="async" /><p>A registered national-level NGO helping young people speak, lead and grow.</p></div>
+      <div className="endlogo"><img src={media('logo.webp')} alt="InteractUp logo: a speaker's podium and two speech bubbles" width="240" height="200" loading="lazy" decoding="async" /><p>A registered national-level NGO helping young people speak, lead and grow.</p><Go className="btn coral" to="home" at="join">Join free</Go><Go className="alloffers" to="home" at="offers">See everything we do</Go></div>
       {foot.map(([t, l]) => <nav key={t} aria-label={t}><b>{t}</b>{l.map(([p, n, at]) => <Go key={n} to={p} at={at}>{n}</Go>)}</nav>)}
-      <nav aria-label="Contact"><b>Contact</b><Go to="home" at="join">How to join free</Go><Out href={wa('Hi InteractUp! I have a question.')}>Message {phone}</Out><Out href={linkedin}>LinkedIn</Out><Out href={instagram}>Instagram</Out><button className="flink" onClick={() => dispatchEvent(new Event('mika'))}>Ask Mika, the site guide</button></nav>
+      <nav aria-label="Contact"><b>Contact</b><Out href={wa('Hi InteractUp! I have a question.')}>WhatsApp {phone}</Out><Out href={linkedin}>LinkedIn</Out><Out href={instagram}>Instagram</Out></nav>
     </div>
-    <details className="privacy"><summary>Your privacy on this site<i /></summary><p>This site does not record your voice and has no tracking. The sound meter runs on your own device. Turning speech into text is done by your browser, which may use its own online service to do it.</p><p>What you say to Mika and on the Open Floor is sent as text to an AI service, Groq, to get a reply. This site does not save it, but please keep private details out of it.</p><p>The forms here do not store anything. They open WhatsApp with your message ready, and you decide whether to send it. Your stamps are kept only on this device.</p></details>
+    <details className="privacy"><summary>Your privacy on this site<i /></summary><p>This site does not record your voice and has no tracking. The sound meter runs on your own device. Turning speech into text is done by your browser, which may use its own online service to do it.</p><p>What you say to Mika and on the Open Floor is sent as text to an AI service, Groq, to get a reply. This site does not save it, but please keep private details out of it.</p><p>The forms here do not store anything. They open WhatsApp with your message ready, and you decide whether to send it. Your stamps, practice levels and scores are kept only on this device.</p></details>
     <p className="fine">© 2026 InteractUp Community. A concept redesign made for the InteractUp Nexus National Hackathon, not the official site. Map outline: @svg-maps/india, CC BY 4.0.</p>
   </footer>
 }

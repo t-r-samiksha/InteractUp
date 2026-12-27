@@ -10,6 +10,7 @@ import type { Room } from '../stage/Hall'
 import { usePlaying, useScene } from '../lib/scene'
 import { applause } from '../lib/sound'
 import { stamp } from '../lib/pass'
+import { round, useRank } from '../lib/rank'
 
 type State = 'ready' | 'asking' | 'count' | 'live' | 'type' | 'done'
 const SECS = 30
@@ -26,6 +27,7 @@ export function Booth() {
   const [st, setSt] = useState<State>('ready'), [left, setLeft] = useState(SECS), [n, setN] = useState(3), [text, setText] = useState(''), [typed, setTyped] = useState(''), [res, setRes] = useState<Result | null>(null), [log, setLog] = useState(readLog), [note, setNote] = useState('')
   const run = useRef({ t0: 0, levels: [] as number[], text: '', timer: 0, rec: null as any, live: false }), ring = useRef<SVGCircleElement>(null), print = useRef<HTMLCanvasElement>(null), card = useRef<HTMLDivElement>(null), tt = useRef<HTMLParagraphElement>(null)
 
+  const rank = useRank()
   const quiet = () => { const r = run.current; r.live = false; clearInterval(r.timer); try { r.rec?.stop() } catch {} voice.stop() }
   useEffect(() => quiet, [])
   usePlaying(st === 'live' || st === 'count')
@@ -34,7 +36,7 @@ export function Booth() {
   const newTopic = () => { const k = topics.filter(t => t !== topic); const t = k[Math.floor(Math.random() * k.length)]; if (calm) return setTopic(t); gsap.to(tt.current, { yPercent: -40, autoAlpha: 0, duration: 0.16, onComplete: () => { setTopic(t); gsap.fromTo(tt.current, { yPercent: 40, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.6, ease: 'elastic.out(1,.7)' }) } }) }
 
   const finish = useCallback((r: Result) => {
-    setRes(r); setSt('done'); if (r.words >= 5) stamp('speak')
+    setRes(r); setSt('done'); if (r.words >= 5) { stamp('speak'); round(r) }
     const h = hall.current; if (h) { setKept(r.typed || !h.kept ? null : h.kept); if (r.words >= 5) { h.finish(r.score / 100); applause(h.room, r.score / 100) } else h.act = 'idle' }
     if (r.words >= 5) { const l = [...readLog(), { d: new Date().toLocaleDateString('en-CA'), s: r.score, w: r.wpm }].slice(-30); try { localStorage.setItem('iu-voice', JSON.stringify(l)) } catch {} setLog(l) }
   }, [])
@@ -89,7 +91,7 @@ export function Booth() {
     </section>
     {res && <section className="band pink over result" ref={card}><div className="resgrid">
       <div className="print"><canvas ref={print} role="img" aria-label="Your result card" /><div className="row"><button className="btn dark" onClick={save}>Save my result card</button><Out className="btn lineDark" href={`https://wa.me/?text=${encodeURIComponent(share!)}`}>Dare a friend</Out></div></div>
-      <div><h2 className="h2">{res.words < 5 ? 'That was a start.' : res.score >= 80 ? 'They would listen to you.' : res.score >= 55 ? 'You have something here.' : 'The hard part is done.'}</h2>{dare && dare.t === res.topic && res.words >= 5 && <p className="lead">{res.score > dare.s ? `You beat the dare, ${res.score} to ${dare.s}.` : `The score to beat is ${dare.s}. You are at ${res.score}.`}</p>}{kept !== null && <p className="lead">On average, {kept}% of the room was with you.</p>}{res.words >= 5 && <p className="lead"><b>{res.score} out of 100.</b> That is the points below, added up and turned into a score out of 100.</p>}<p className="tip">{res.tip}</p>
+      <div><h2 className="h2">{res.words < 5 ? 'That was a start.' : res.score >= 80 ? 'They would listen to you.' : res.score >= 55 ? 'You have something here.' : 'The hard part is done.'}</h2>{dare && dare.t === res.topic && res.words >= 5 && <p className="lead">{res.score > dare.s ? `You beat the dare, ${res.score} to ${dare.s}.` : `The score to beat is ${dare.s}. You are at ${res.score}.`}</p>}{kept !== null && <p className="lead">On average, {kept}% of the room was with you.</p>}{res.words >= 5 && <p className="lead"><b>{res.score} out of 100.</b> That is the points below, added up and turned into a score out of 100.</p>}{res.words >= 5 && <p className="lvl"><b>Practice level.</b> {rank.say} <Go to="speak" at="ladder">{rank.lv ? 'See my level and certificate' : 'See the levels'}</Go></p>}<p className="tip">{res.tip}</p>
         <div className="bars">{res.parts.map(([k, v, m, w]) => <div key={k}><p><b>{k}</b><span>{v} of {m}</span></p><div className="bar"><i data-b style={{ width: `${(v / m) * 100}%` }} /></div><p className="why">{w}</p></div>)}</div>
         {!!res.fill.length && <p className="caught">Caught: {res.fill.map(([f, c]) => <span key={f} className="um">{f}{c > 1 ? ` × ${c}` : ''}</span>)}</p>}
         {note && <p className="note">{note}</p>}
