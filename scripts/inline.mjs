@@ -9,6 +9,6 @@ for (const f of readdirSync(root, { recursive: true, withFileTypes: true })) {
   map[relative(root, p).replaceAll('\\', '/')] = `data:${type[extname(f.name)]};base64,${readFileSync(p, 'base64')}`
 }
 const out = 'dist-single/index.html', html = readFileSync(out, 'utf8'), icon = `data:image/svg+xml;base64,${readFileSync('public/icon.svg', 'base64')}`
-writeFileSync(out, html.replace('href="/icon.svg"', () => `href="${icon}"`).replace('<head>', () => `<head>\n<script>window.__media=${JSON.stringify(map)}</script>`))
+writeFileSync(out, html.replace(/<link rel="preload"[^>]*>\s*/, '').replace('href="/icon.svg"', () => `href="${icon}"`).replace('<head>', () => `<head>\n<script>window.__media=${JSON.stringify(map)}</script>`))
 rmSync('dist-single/media', { recursive: true, force: true })
 console.log(`${out}: ${Object.keys(map).length} media files packed`)

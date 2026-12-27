@@ -23,9 +23,9 @@ export function Next({ page }: { page: string }) {
         .fromTo(q('.nextin'), { scale: 0.72, y: 40 }, { scale: 1, y: 0, duration: 1, ease: 'power2.out' }, 0)
         .fromTo(q('.nextbeam'), { scaleX: 0.25, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.7 }, 0.3)
     // read the position every frame, so late images above can never put it out of step
-    let p = 0; tl.progress(0.0001)
-    const tick = (_: number, d: number) => { const b = el.getBoundingClientRect(), H = innerHeight; if (b.top > H || b.bottom < 0) return; const want = Math.min(1, Math.max(0, (H * 0.45 - b.top) / (b.height - H * 0.62))); if (Math.abs(want - p) < 0.0005) return; p += (want - p) * (1 - Math.exp(-d / 110)); tl.progress(p) }
-    gsap.ticker.add(tick); return () => { gsap.ticker.remove(tick); tl.kill() }
+    let p = 0, seen = false; tl.progress(0.0001); const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting }); io.observe(el)
+    const tick = (_: number, d: number) => { if (!seen) return; const b = el.getBoundingClientRect(), H = innerHeight; if (b.top > H || b.bottom < 0) return; const want = Math.min(1, Math.max(0, (H * 0.45 - b.top) / (b.height - H * 0.62))); if (Math.abs(want - p) < 0.0005) return; p += (want - p) * (1 - Math.exp(-d / 110)); tl.progress(p) }
+    gsap.ticker.add(tick); return () => { gsap.ticker.remove(tick); io.disconnect(); tl.kill() }
   }, [])
   return <section ref={ref} className={`next ${calm ? 'still' : ''}`} aria-label="Next chapter"><div className="nextpin"><div className="nextbeam" aria-hidden="true" /><div className="nextin"><h2>{n.line}</h2><Go className="btn lemon" to={n.to}>{n.cta} <Arrow /></Go></div><div className="half l" aria-hidden="true" /><div className="half r" aria-hidden="true" /></div></section>
 }

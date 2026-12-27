@@ -5,6 +5,8 @@ import { Footer, Header } from './components/Shell'
 import { Next } from './components/Next'
 import { MapDialog } from './components/Theatre'
 import { Mika } from './components/Mika'
+import { Offline, Safe } from './components/Safe'
+import { saver } from './lib/device'
 import Home from './pages/Home'
 
 const load = { speak: () => import('./pages/Speak'), circles: () => import('./pages/Circles'), colleges: () => import('./pages/Colleges'), companies: () => import('./pages/Companies'), people: () => import('./pages/People') }
@@ -40,9 +42,11 @@ export default function App() {
     if (next === now.current) { anchor ? goTo(anchor) : lenis ? lenis.scrollTo(0) : toTop(); return }
     if (busy.current) return
     busy.current = true; at.current = anchor
-    const pre = load[next as keyof typeof load]?.()
+    const pre = load[next as keyof typeof load]?.().then(() => true, () => false)
     if (!calm) { cur.current!.querySelector('b')!.textContent = names[next]; await curtain(true) }
-    await pre; if (push) history.pushState(null, '', href(next)); setPage(next)
+    // the file is missing, often because a new version was released: open the page afresh, once
+    if ((await pre) === false && navigator.onLine) try { const k = 'iu-try-' + next; if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, '1'); location.assign(href(next)); return } } catch {}
+    if (push) history.pushState(null, '', href(next)); setPage(next)
   }, [curtain])
 
   const first = useRef(true)
@@ -66,7 +70,7 @@ export default function App() {
     const back = () => { const p = known(read()); if (p !== now.current) show(p, undefined, false) }
     const key = (e: KeyboardEvent) => { const t = e.target as HTMLElement; if (((e.metaKey || e.ctrlKey) && e.key === 'k') || (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(t.tagName))) { e.preventDefault(); dispatchEvent(new Event('mika')) } }
     addEventListener('popstate', back); addEventListener('hashchange', back); addEventListener('keydown', key)
-    const idle = setTimeout(() => Object.values(load).forEach(f => f()), 3500)
+    const idle = setTimeout(() => { if (!saver()) Object.values(load).forEach(f => f().catch(() => {})) }, 3500)
     return () => { removeEventListener('popstate', back); removeEventListener('hashchange', back); removeEventListener('keydown', key); clearTimeout(idle) }
   }, [show])
 
@@ -74,9 +78,10 @@ export default function App() {
   return <Nav.Provider value={show}>
     <a className="skip" href="#main" onClick={e => { e.preventDefault(); document.getElementById('main')?.focus() }}>Skip to content</a>
     <Header page={page} onPass={() => goTo('pass')} onMap={() => setMap(true)} />
-    <Suspense fallback={<div style={{ height: '100vh' }} />}><P key={page} /><Next key={'n' + page} page={page} /><FooterKey key={'f' + page} /></Suspense>
+    <Safe key={'s' + page}><Suspense fallback={<div style={{ height: '100vh' }} />}><P key={page} /><Next key={'n' + page} page={page} /><FooterKey key={'f' + page} /></Suspense></Safe>
     <MapDialog open={map} close={() => setMap(false)} />
     <Mika page={page} />
+    <Offline />
     <div ref={cur} className="curtain" aria-hidden="true"><div className="half l" /><div className="half r" /><b>InteractUp</b></div>
   </Nav.Provider>
 }

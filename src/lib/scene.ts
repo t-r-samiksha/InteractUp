@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap } from './motion'
+import { quiet, saver, weak } from './device'
 import type { Scene3 } from '../stage/kit'
 
 /** Mika steps aside while someone is playing or speaking. */
@@ -10,8 +11,9 @@ export function useScene<T extends Scene3>(load: () => Promise<{ default: new (c
   const cv = useRef<HTMLCanvasElement>(null), scene = useRef<T | null>(null), [st, setSt] = useState<'wait' | 'on' | 'off'>('wait'), rd = useRef(ready), ld = useRef(load)
   rd.current = ready
   useEffect(() => {
-    let dead = false, asked = false, seen = false, s: T | undefined
-    const tick = (_: number, d: number) => { if (s && seen && !document.hidden) s.frame(Math.min(0.05, d / 1000)) }
+    let dead = false, asked = false, seen = false, s: T | undefined, acc = 0
+    const get = () => ld.current().catch(() => new Promise<void>(r => setTimeout(r, 2500)).then(() => ld.current()))
+    const tick = (_: number, d: number) => { acc += d; if (!s || !seen || document.hidden || (weak() && acc < 30)) return; s.frame(Math.min(0.07, acc / 1000)); acc = 0 }
     const io = new IntersectionObserver(([e]) => {
       seen = e.isIntersecting
     }, { rootMargin: '120px' })
@@ -19,8 +21,8 @@ export function useScene<T extends Scene3>(load: () => Promise<{ default: new (c
     const early = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting || asked) return
       asked = true; early.disconnect()
-      ld.current().then(async m => { if (dead) return; s = new m.default(cv.current!); s.start(); await s.prepare(); if (dead) return; scene.current = s; rd.current?.(s); s.frame(0.001); gsap.ticker.add(tick); setSt('on') }).catch(() => { if (!dead) setSt('off') })
-    }, { rootMargin: '900px' })
+      get().then(async m => { await quiet(); if (dead) return; s = new m.default(cv.current!); s.start(); await s.prepare(); if (dead) return; scene.current = s; rd.current?.(s); s.frame(0.001); gsap.ticker.add(tick); setSt('on') }).catch(() => { if (!dead) setSt('off') })
+    }, { rootMargin: saver() ? '0px' : '900px' })
     io.observe(cv.current!); early.observe(cv.current!)
     return () => { dead = true; io.disconnect(); early.disconnect(); gsap.ticker.remove(tick); s?.dispose(); scene.current = null }
   }, [])

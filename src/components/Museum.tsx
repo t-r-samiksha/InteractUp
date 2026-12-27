@@ -27,14 +27,15 @@ function Walk({ open, flat }: { open: (s: Shot) => void; flat: () => void }) {
   const [cv, scene, ok] = useScene<MuseumScene>(() => import('../stage/Museum'), s => { s.onNear = setK })
   useEffect(() => { if (ok === 'off') flat() }, [ok])
   useEffect(() => {
+    let seen = false; const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting }); io.observe(root.current!)
     const tick = () => {
-      const el = root.current; if (!el) return; const b = el.getBoundingClientRect(); if (b.top > innerHeight || b.bottom < 0) return
+      const el = root.current; if (!el || !seen) return; const b = el.getBoundingClientRect(); if (b.top > innerHeight || b.bottom < 0) return
       const p = Math.min(1, Math.max(0, -b.top / (b.height - innerHeight))), s = p * LONG; if (scene.current) scene.current.goal = p
       const t = Math.min(1, Math.max(0, p / 0.035)); title.current!.style.opacity = String(1 - t); title.current!.style.transform = `scale(${1 + t * 0.5})`; title.current!.style.visibility = t > 0.98 ? 'hidden' : 'visible'
       const e = Math.min(1, Math.max(0, (p - 0.95) / 0.035)); end.current!.style.opacity = String(e); end.current!.style.visibility = e < 0.02 ? 'hidden' : 'visible'
       bar.current!.style.transform = `scaleX(${p})`; let h = -1; doors.forEach((d, i) => { if (s > d - 1.5) h = i }); if (h !== at.current) { at.current = h; setHall(h) }
     }
-    gsap.ticker.add(tick); return () => gsap.ticker.remove(tick)
+    gsap.ticker.add(tick); return () => { gsap.ticker.remove(tick); io.disconnect() }
   }, [])
   useEffect(() => { if (k >= 0 && cap.current) gsap.fromTo(cap.current, { y: 26, scale: 0.94, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: 0.6, ease: 'expo.out', overwrite: true }) }, [k])
   /** Walks to a spot along the corridor. */

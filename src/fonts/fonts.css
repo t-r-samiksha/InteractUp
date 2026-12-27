@@ -1,0 +1,4 @@
+/* Archivo, cut down to the letters this site uses. Accented letters and the rupee sign load only if a page needs them. */
+@font-face{font-family:"Archivo Variable";font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(./archivo-more.woff2) format("woff2");unicode-range:U+A1-A8,U+AA-B6,U+B8-D6,U+D8-E8,U+EA-FF,U+131,U+152-153,U+20AC,U+2122}
+@font-face{font-family:"Archivo Variable";font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(./archivo-rupee.woff2) format("woff2");unicode-range:U+20B9}
+@font-face{font-family:"Archivo Variable";font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(./archivo.woff2) format("woff2");unicode-range:U+20-7E,U+A0,U+A9,U+B7,U+D7,U+E9,U+2013,U+2014,U+2018-201D,U+2022,U+2026}

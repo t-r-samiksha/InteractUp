@@ -60,6 +60,7 @@ export async function POST(req: Request) {
   const origin = req.headers.get('origin'), host = req.headers.get('x-forwarded-host') ?? req.headers.get('host')
   if (!origin || !URL.canParse(origin) || new URL(origin).host !== host) return json({ error: 'origin' }, 403)
   if (tooMany(req.headers.get('x-forwarded-for')?.split(',')[0].trim() ?? 'local')) return json({ error: 'slow down' }, 429)
+  if (Number(req.headers.get('content-length') ?? 0) > 60_000) return json({ error: 'too long' }, 413)
   const messages = clean((await req.json().catch(() => null))?.messages)
   if (!messages) return json({ error: 'bad request' }, 400)
   try {

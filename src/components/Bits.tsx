@@ -20,22 +20,23 @@ export function LoudText({ lines, className }: { lines: string[]; className?: st
   const ref = useRef<HTMLHeadingElement>(null)
   useEffect(() => {
     if (calm) return
-    const el = ref.current!, ls = [...el.querySelectorAll<HTMLElement>('i')], cur = ls.map(() => 0)
-    let box: { x: number; y: number }[] = [], px = -9999, py = -9999, t = 0, seen = true
+    const el = ref.current!, ls = [...el.querySelectorAll<HTMLElement>('i')], cur = ls.map(() => 0), was = ls.map(() => ''), touch = matchMedia('(hover: none)').matches
+    let box: { x: number; y: number }[] = [], px = -9999, py = -9999, t = 0, seen = true, acc = 0
     const measure = () => { box = ls.map(l => { const r = l.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 + scrollY } }) }
     measure()
     const mv = (e: PointerEvent) => { if (e.pointerType === 'mouse') { px = e.clientX; py = e.clientY + scrollY } }
     const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting }); io.observe(el)
     const tick = (_: number, d: number) => {
-      if (!seen) return
-      t += d / 1000
+      // reshaping letters makes the browser lay the page out again. On touch screens it runs only for a live voice, and CSS does the breathing.
+      acc += d; if (!seen || acc < 30 || (touch && !voice.live && cur.every(c => c < 0.01))) return
+      t += acc / 1000; const k = 1 - Math.pow(0.84, acc / 16.7); acc = 0
       ls.forEach((l, i) => {
         const near = Math.max(0, 1 - Math.hypot(box[i].x - px, box[i].y - py) / 230)
         const said = voice.live ? voice.hist[Math.min(60, i * 3)] * 1.25 : 0
-        const breath = 0.16 * Math.max(0, Math.sin(t * 1.5 - i * 0.42))
+        const breath = touch ? 0 : 0.16 * Math.max(0, Math.sin(t * 1.5 - i * 0.42))
         const v = Math.min(1, Math.max(near * 0.95, said, breath))
-        cur[i] += (v - cur[i]) * 0.16
-        l.style.fontVariationSettings = `"wdth" ${(76 + cur[i] * 49).toFixed(1)}, "wght" ${(430 + cur[i] * 470).toFixed(0)}`
+        cur[i] += (v - cur[i]) * k
+        const f = `"wdth" ${(76 + cur[i] * 49).toFixed(1)}, "wght" ${(430 + cur[i] * 470).toFixed(0)}`; if (f !== was[i]) l.style.fontVariationSettings = was[i] = f
       })
     }
     gsap.ticker.add(tick); addEventListener('pointermove', mv, { passive: true }); addEventListener('resize', measure)

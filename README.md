@@ -27,12 +27,13 @@ A velvet curtain opens between pages as you scroll, so the site reads as one nig
 
 The audience reacts to how loud and steady the voice is, and to filler words the browser recognises. It does not judge meaning.
 
-The 3D scenes live in `src/stage`. They run only while on screen, and draw fewer pixels if a device is slow.
+The 3D scenes live in `src/stage`.
 
 ## Mika, the guide
 
 Mika is the microphone from the front page, with a face. The button is in the bottom right corner of every page.
 
+- **Says hello.** A speech bubble opens with the page and leaves when you scroll or close it.
 - **Talk or type.** Mika answers aloud with captions, and the mouth follows the words. The stage and sound lines on the page move with the voice.
 - **Goes with you.** Say "take me there" and Mika changes the page, then shrinks to a small card so you can see it.
 - **Guided tour.** Six stops across the site.
@@ -60,6 +61,28 @@ Import the repository in Vercel and keep the detected Vite settings. `vercel.jso
 To turn on Mika's AI, create a free key at https://console.groq.com/keys, add it as `GROQ_API_KEY` in the Vercel project's environment variables and deploy again. Stay on Groq's free plan and do not add a payment method. When the free limit is used up, Mika goes back to the built-in answers. `MIKA_MODEL` changes the model.
 
 The microphone needs HTTPS, which Vercel provides.
+
+## How it stays quick
+
+```
+Browser
+  index.html        shows a curtain before any script arrives
+  app               React, the router, Mika
+  pages             each one is its own file, fetched when needed
+  3D scenes         fetched near the screen, built in a quiet moment, removed when you leave
+  service worker    keeps opened pages and pictures on the device (public/sw.js)
+        |
+Vercel edge         hashed files cached for a year, pictures for a week
+        |
+api/mika            checks origin, size and rate, tries a second model if the first is busy
+        |
+Groq                no answer? Mika uses the answers built into the page
+```
+
+- **Slow or metered internet.** Clips do not play by themselves, pages are not fetched ahead, and museum pictures load a few steps in front of you.
+- **Simple phones.** `src/lib/device.ts` reads what the device reports and watches real frame times. Weak devices get 3D without shadows or reflections, fewer pixels and about 30 pictures a second. Scrolling stays at full speed.
+- **No connection.** Pages you have opened still work, and a note says you are offline. If a page file cannot load, there is a way to try again.
+- **Every screen.** Sizes follow the visitor's own text size and grow together on large monitors. Checked from 320 to 3440 pixels wide, and on phones held sideways.
 
 ## Built with
 

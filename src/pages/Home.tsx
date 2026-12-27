@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Go, Out } from '../lib/router'
 import { calm, gsap } from '../lib/motion'
+import { quiet, weak } from '../lib/device'
 import { voice } from '../lib/voice'
 import { Arrow, LoudText, MicIcon, Page } from '../components/Bits'
 import { Theatre } from '../components/Theatre'
@@ -13,13 +14,13 @@ function Story() {
   const [live, setLive] = useState(false), [msg, setMsg] = useState('')
   useEffect(() => voice.sub(() => setLive(voice.live)), [])
   useEffect(() => {
-    let stage: import('../stage/Stage').Stage | undefined, dead = false, seen = true
+    let stage: import('../stage/Stage').Stage | undefined, made: import('../stage/Stage').Stage | undefined, dead = false, seen = true, acc = 0
     const el = root.current!, acts = [...el.querySelectorAll<HTMLElement>('.act')], ins = acts.map(a => a.firstElementChild as HTMLElement)
     const mp = map.current!, canvas = cv.current!, tags = [...mp.children] as HTMLElement[]
     let tops: number[] = [], hs: number[] = []
     const measure = () => { const b = el.getBoundingClientRect().top + scrollY; tops = acts.map(a => a.offsetTop + b); hs = acts.map(a => a.offsetHeight) }
     measure(); const ro = new ResizeObserver(measure); ro.observe(el)
-    import('../stage/Stage').then(m => { if (dead) return; try { stage = new m.Stage(canvas); stage.on = seen; canvas.classList.add('in') } catch { canvas.style.display = 'none' } })
+    import('../stage/Stage').then(async m => { await quiet(); if (dead) return; try { const st = new m.Stage(canvas); made = st; await st.prepare(); if (dead) return; stage = st; stage.on = seen; canvas.classList.add('in') } catch { canvas.style.display = 'none' } }).catch(() => {})
     const ss = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t) }
     const tick = (_: number, d: number) => {
       const y = scrollY, H = innerHeight; if (!seen) return
@@ -31,13 +32,13 @@ function Story() {
         const o = Math.min(inn, out); ins[i].style.opacity = o.toFixed(3); ins[i].style.transform = calm ? '' : `translate3d(0,${((1 - inn) * 70 - (1 - out) * 70).toFixed(1)}px,0)`; ins[i].style.visibility = o < 0.02 ? 'hidden' : 'visible'
       })
       if (!stage) return
-      stage.target = p; stage.frame(Math.min(0.05, d / 1000))
+      stage.target = p; acc += d; if (!weak() || acc >= 30) { stage.frame(Math.min(0.07, acc / 1000)); acc = 0 }
       const mo = ss(3.7, 4, p); mp.style.opacity = String(mo)
       if (mo > 0) stage.cities().forEach((c, i) => { tags[i].style.transform = `translate3d(${c.x}px,${c.y}px,0)` })
     }
     const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (stage) stage.on = seen }); io.observe(el)
     gsap.ticker.add(tick)
-    return () => { dead = true; gsap.ticker.remove(tick); io.disconnect(); ro.disconnect(); stage?.dispose(); if (voice.live) voice.stop() }
+    return () => { dead = true; gsap.ticker.remove(tick); io.disconnect(); ro.disconnect(); made?.dispose(); if (voice.live) voice.stop() }
   }, [])
   const speak = async () => { if (voice.live) { voice.stop(); setMsg(''); return } setMsg((await voice.start()) ? 'Listening. Say anything and watch the floor.' : 'No microphone here, so move your pointer or finger. That counts as noise too.') }
   return <div className="story" ref={root}>

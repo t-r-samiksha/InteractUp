@@ -2,6 +2,8 @@ import * as THREE from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { voice, H_LEN } from '../lib/voice'
 import { dots } from '../data/india'
+import { weak } from '../lib/device'
+import { plain, shaders } from './kit'
 
 const vert = /* glsl */ `
 attribute vec3 a1, a2, a3, a4; attribute vec4 aR; attribute float aS;
@@ -60,14 +62,14 @@ export class Stage {
   private pts!: THREE.Points; private mat: THREE.ShaderMaterial; private mic = new THREE.Group(); private head = new THREE.Group(); private cone!: THREE.Mesh
   private px = 0; private py = 0; private mx = 0; private my = 0; private wide = true; private n: number; private v = new THREE.Vector3()
   constructor(private c: HTMLCanvasElement) {
-    const small = innerWidth < 760
-    this.n = small ? 7000 : 13000
+    const small = innerWidth < 760, light = weak()
+    this.n = light ? 4500 : small ? 7000 : 13000
     this.r = new THREE.WebGLRenderer({ canvas: c, antialias: !small, alpha: true, powerPreference: 'high-performance' })
-    this.r.setPixelRatio(Math.min(devicePixelRatio, small ? 1.6 : 1.75))
+    this.r.setPixelRatio(Math.min(devicePixelRatio, light ? 1.2 : small ? 1.6 : 1.75))
     this.r.toneMapping = THREE.ACESFilmicToneMapping
-    const pm = new THREE.PMREMGenerator(this.r); this.s.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose()
+    if (!light) { const pm = new THREE.PMREMGenerator(this.r); this.s.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose() }
     this.mat = new THREE.ShaderMaterial({ vertexShader: vert, fragmentShader: frag, transparent: true, depthWrite: false, uniforms: { uP: { value: 0 }, uT: { value: 0 }, uL: { value: 0 }, uPx: { value: 0 }, uPy: { value: 0 }, uSize: { value: 30 }, uH: { value: voice.hist } } })
-    this.buildMic(); this.resize()
+    this.buildMic(); if (light) plain(this.s); this.resize()
     addEventListener('resize', this.resize); addEventListener('pointermove', this.move, { passive: true })
   }
   private move = (e: PointerEvent) => { this.px = (e.clientX / innerWidth) * 2 - 1; this.py = (e.clientY / innerHeight) * 2 - 1 }
@@ -148,6 +150,8 @@ export class Stage {
     this.mat.uniforms.uSize.value = H * this.r.getPixelRatio() * (w ? 0.036 : 0.031)
     if (w !== this.wide || !this.pts) { this.wide = w; this.build() }
   }
+  private alive = true
+  prepare() { return shaders(this.r, this.s, this.cam, () => this.alive) }
   /** Screen positions of the five cities, so real HTML labels can sit on the map. */
   cities() {
     const w = this.wide, ox = w ? 1.75 : 0, cy = w ? MAP.wy : MAP.my, ms = w ? MAP.w : MAP.m
@@ -171,5 +175,5 @@ export class Stage {
     this.cam.lookAt(this.mx * 0.1, (this.wide ? 1.62 : 1.75) - ringy * 0.45 - low, 0)
     this.r.render(this.s, this.cam)
   }
-  dispose() { removeEventListener('resize', this.resize); removeEventListener('pointermove', this.move); this.pts.geometry.dispose(); this.mat.dispose(); this.r.dispose() }
+  dispose() { this.alive = false; removeEventListener('resize', this.resize); removeEventListener('pointermove', this.move); this.pts.geometry.dispose(); this.mat.dispose(); this.r.dispose() }
 }

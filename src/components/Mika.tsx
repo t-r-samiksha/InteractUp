@@ -49,8 +49,9 @@ export function Mika({ page }: { page: string }) {
   useEffect(() => { const f = (_: number, d: number) => talk.tick(Math.min(0.05, d / 1000)); gsap.ticker.add(f); return () => { gsap.ticker.remove(f); talk.stop(); ear.current?.drop(); clearTimeout(wait.current) } }, [])
   useEffect(() => { if (body.current) body.current.mood = mood })
   useEffect(() => { const l = list.current; if (l) l.scrollTo({ top: l.scrollHeight, behavior: calm ? 'auto' : 'smooth' }) }, [log, small, busy])
-  // one small wave after someone has been here a while
-  useEffect(() => { let was = '1'; try { was = sessionStorage.getItem('mika-hi') ?? '' } catch {} if (was) return; const t = setTimeout(() => { if (!isOpen.current) setNudge(true); try { sessionStorage.setItem('mika-hi', '1') } catch {} }, 9000), u = setTimeout(() => setNudge(false), 17000); return () => { clearTimeout(t); clearTimeout(u) } }, [])
+  // says hello as soon as the curtain is open, then steps back
+  useEffect(() => { const t = setTimeout(() => { if (!isOpen.current) setNudge(true) }, calm ? 600 : 1700); return () => clearTimeout(t) }, [])
+  useEffect(() => { if (!nudge) return; const t = setTimeout(() => setNudge(false), 12000), y = scrollY, f = () => { if (Math.abs(scrollY - y) > innerHeight * 0.4) setNudge(false) }; addEventListener('scroll', f, { passive: true }); return () => { clearTimeout(t); removeEventListener('scroll', f) } }, [nudge])
 
   const hush = () => { turn.current++; clearTimeout(wait.current); talk.stop(); ear.current?.drop(); ear.current = null; stop.current?.abort(); setOn(false); setBusy(false); setSaid(1e9) }
   /** Says a line. Resolves true only if nobody interrupted. */
@@ -132,7 +133,7 @@ export function Mika({ page }: { page: string }) {
 
   const lastA = log.map(l => l.role).lastIndexOf('assistant'), cur = log[lastA], touring = job?.kind === 'tour', asking = job && !touring
   const line = (l: Line, i: number) => i === lastA && said < l.content.length ? <>{l.content.slice(0, said)}<span className="soon">{l.content.slice(said)}</span></> : l.content
-  if (!open) return <div className={`mfab p-${page}`}>{nudge && page === 'home' && <button className="mhi" onClick={show}>Need a hand? I can talk.</button>}<button ref={btn} className="mbtn" onClick={show} aria-label="Talk to Mika, the site guide"><Face /></button></div>
+  if (!open) return <div className={`mfab p-${page}`}>{nudge && <div className="mhi"><button onClick={show}><b>Hi, I’m Mika.</b><span>Ask me anything<em>, or let me show you around</em>.</span></button><button className="mhix" onClick={() => setNudge(false)} aria-label="Dismiss Mika’s hello"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" /></svg></button></div>}<button ref={btn} className={`mbtn ${nudge ? 'hey' : ''}`} onClick={show} aria-label="Talk to Mika, the site guide"><Face /></button></div>
   return <section className={`mika ${small ? 'small' : ''} m-${mood}`} role="dialog" aria-label="Mika, the site guide" data-lenis-prevent onKeyDown={e => e.key === 'Escape' && hide()}>
     <div className="mstage" onClick={() => small && setSmall(false)}>
       {!ready && <Face />}{!flat && <canvas ref={cv} className={ready ? 'in' : ''} aria-hidden="true" />}

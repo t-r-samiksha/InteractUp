@@ -1,11 +1,22 @@
 import * as THREE from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { calm } from '../lib/motion'
+import { weak } from '../lib/device'
 
 export const C = { wine: 0x2b0616, wine2: 0x5a1534, coral: 0xff4b33, pink: 0xffa3b8, lemon: 0xf3e84a, white: 0xffffff }
 export const mat = (color: number, roughness = 0.6, metalness = 0) => new THREE.MeshStandardMaterial({ color, roughness, metalness })
 export const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x) }
 export const ease = (dt: number, speed = 6) => (calm ? 1 : 1 - Math.exp(-speed * dt))
+
+/** Simple sky light in place of reflections, for devices that cannot afford them. */
+export const plain = (s: THREE.Scene) => { s.add(new THREE.HemisphereLight(0xffffff, 0xd9a9a4, s.environmentIntensity * 2.7)); s.traverse(o => { const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined; if (m?.isMeshStandardMaterial) m.metalness = Math.min(m.metalness, 0.15) }) }
+
+/** Compiles in the background and resolves when the graphics card is ready. */
+export async function shaders(r: THREE.WebGLRenderer, s: THREE.Scene, cam: THREE.Camera, alive: () => boolean) {
+  const ms = r.compile(s, cam), end = performance.now() + 4000
+  const ready = () => [...ms].every(m => { const g = (r.properties.get(m) as { currentProgram?: { isReady(): boolean } }).currentProgram; return !g || g.isReady() })
+  do await new Promise(f => setTimeout(f, 30)); while (alive() && performance.now() < end && !ready())
+}
 
 /** Everything the small scenes share: renderer, light, resize, clean-up, and a quality step-down when a device struggles. */
 export abstract class Scene3 {
@@ -14,20 +25,19 @@ export abstract class Scene3 {
   protected px = 0; protected py = 0; protected mx = 0; protected my = 0
   private ro: ResizeObserver; private slow = 0; private seen = 0; private ratio: number
   constructor(protected c: HTMLCanvasElement, shadows = false) {
-    const small = innerWidth < 760
-    this.r = new THREE.WebGLRenderer({ canvas: c, antialias: true, alpha: true, powerPreference: 'high-performance' })
-    this.ratio = Math.min(devicePixelRatio, small ? 1.75 : 1.8); this.r.setPixelRatio(this.ratio)
-    this.r.toneMapping = THREE.ACESFilmicToneMapping; this.r.shadowMap.enabled = shadows; this.r.shadowMap.type = THREE.PCFShadowMap
-    const pm = new THREE.PMREMGenerator(this.r); this.s.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose()
+    const small = innerWidth < 760, light = weak()
+    this.r = new THREE.WebGLRenderer({ canvas: c, antialias: !light || devicePixelRatio < 1.5, alpha: true, powerPreference: 'high-performance' })
+    this.ratio = Math.min(devicePixelRatio, light ? 1.2 : small ? 1.75 : 1.8); this.r.setPixelRatio(this.ratio)
+    this.r.toneMapping = THREE.ACESFilmicToneMapping; this.r.shadowMap.enabled = shadows && !light; this.r.shadowMap.type = THREE.PCFShadowMap
+    if (!light) { const pm = new THREE.PMREMGenerator(this.r); this.s.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose() }
     this.ro = new ResizeObserver(() => this.size())
     addEventListener('pointermove', this.move, { passive: true })
   }
   start() { this.size(); this.ro.observe(this.c) }
   /** Builds the shaders in the background, so the first drawn frame does not freeze the page. */
   async prepare() {
-    this.step(0.001); const ms = this.r.compile(this.s, this.cam), end = performance.now() + 4000
-    const ready = () => [...ms].every(m => { const g = (this.r.properties.get(m) as { currentProgram?: { isReady(): boolean } }).currentProgram; return !g || g.isReady() })
-    do await new Promise(f => setTimeout(f, 30)); while (this.alive_ && performance.now() < end && !ready())
+    if (!this.s.environment) plain(this.s)
+    this.step(0.001); await shaders(this.r, this.s, this.cam, () => this.alive_)
   }
   private alive_ = true
   abstract layout(): void
@@ -103,6 +113,7 @@ export class Crowd {
     for (let i = 0; i < this.n; i++) {
       const p = this.p[i], f = p.seed * 40
       if (p.wait > 0 && !calm) p.wait -= dt; else p.show += (p.showT - p.show) * q
+      if (!p.showT && p.show < 0.004) { if (p.show === 0) continue; p.show = 0 } // already hidden, nothing to move
       p.care += (p.careT - p.care) * k; p.phone += (p.phoneT - p.phone) * k; p.clap += (p.clapT - p.clap) * q; p.yaw += (p.yawT - p.yaw) * k; p.pitch += (p.pitchT - p.pitch) * k; p.roll += (p.rollT - p.roll) * k; p.lean += (p.leanT - p.lean) * k
       const v = p.show < 0.004 ? 0 : p.show, pop = v * (1 + Math.sin(Math.min(1, v) * Math.PI) * 0.18), br = Math.sin(t * 1.7 + f) * 0.012 * sway
       o.position.set(p.x, p.y + p.hop, p.z); o.rotation.set(p.lean, p.ry, Math.sin(t * 0.9 + f) * 0.018 * sway, 'YXZ'); o.scale.setScalar(p.s * pop); o.updateMatrix(); A.copy(o.matrix)
