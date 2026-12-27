@@ -6,13 +6,15 @@ import { drawPass, stamps, usePass } from '../lib/pass'
 import { Arrow } from './Bits'
 
 const story: Record<string, { to: string; line: string; cta: string }> = {
-  home: { to: 'speak', line: 'The room is full. They are waiting for you.', cta: 'Walk on stage' },
+  home: { to: 'about', line: 'Now meet the people behind the curtain.', cta: 'About InteractUp' },
+  about: { to: 'events', line: 'The best way to know us is to turn up.', cta: 'See the events' },
+  events: { to: 'practice', line: 'Nervous? Warm up first.', cta: 'Practise now' },
+  practice: { to: 'speak', line: 'The room is full. They are waiting for you.', cta: 'Walk on stage' },
   speak: { to: 'floor', line: 'You have a voice. Now try it on somebody.', cta: 'Walk into the hall' },
   floor: { to: 'circles', line: 'They listened. Now find your people.', cta: 'Meet the circles' },
   circles: { to: 'colleges', line: 'One circle can wake up a whole campus.', cta: 'Go to campus' },
   colleges: { to: 'companies', line: 'Then the real world needs a hand.', cta: 'See the real work' },
-  companies: { to: 'people', line: 'And behind every stage, there are people.', cta: 'Meet them' },
-  people: { to: 'home', line: 'Somewhere, somebody nervous is walking in.', cta: 'Back to the start' },
+  companies: { to: 'home', line: 'Somewhere, somebody nervous is walking in.', cta: 'Back to the start' },
 }
 /** The velvet curtain between chapters. It opens as you scroll. */
 export function Next({ page }: { page: string }) {
@@ -32,7 +34,7 @@ export function Next({ page }: { page: string }) {
 }
 export function Pass() {
   const got = usePass(), all = got.length === stamps.length
-  return <div className="pass" id="pass"><div><h2 data-say data-w="118">{all ? 'You found your voice.' : got.length ? 'Your night so far' : 'Collect the whole night'}</h2><p className="lead">{all ? 'Five stamps. Now come and do it with real people.' : 'Do one thing on each page and collect five stamps.'}</p>
+  return <div className="pass" id="pass"><div><h2 data-say data-w="118">{all ? 'You found your voice.' : got.length ? 'Your stamps so far' : 'Collect five stamps'}</h2><p className="lead">{all ? 'Five stamps. Now come and do it with real people.' : 'Five small things to do around the site. Finish them all and you get a poster.'}</p>
     <div className="row"><Out className="btn dark" href={community}>Join on WhatsApp <Arrow /></Out>{all && <button className="btn lineDark" onClick={drawPass}>Save my poster</button>}</div></div>
     <ul>{stamps.map(s => { const y = got.includes(s.id); return <li key={s.id}><Go to={s.page} at={s.at} className={y ? 'y' : ''}><b>{y ? s.t : s.todo}</b></Go></li> })}</ul></div>
 }

@@ -56,7 +56,7 @@ export default class Museum extends Scene3 {
     })
     // the last frame is empty
     const q = at(LONG + 4.2), g = new THREE.Group(); g.position.set(q.x, 0, q.z); g.rotation.y = Math.atan2(-q.tx, -q.tz); this.s.add(g)
-    box(W * 2.2, TALL, 0.2, mat(C.lemon, 0.8), 0, TALL / 2, -0.12, g); box(2.9, 2.3, 0.12, fr, 0, 2.25, 0.05, g); const yours = sign('Your night\ngoes here', 2.7, 2.1, '#2b0616', '#f3ee6b', 512); yours.position.set(0, 2.25, 0.12); g.add(yours)
+    box(W * 2.2, TALL, 0.2, mat(C.lemon, 0.8), 0, TALL / 2, -0.12, g); box(2.9, 2.3, 0.12, fr, 0, 2.25, 0.05, g); const yours = sign('Your event\ngoes here', 2.7, 2.1, '#2b0616', '#f3ee6b', 512); yours.position.set(0, 2.25, 0.12); g.add(yours)
     this.mic.scale.setScalar(1.25); const mq = at(LONG + 3.1); this.mic.position.set(mq.x, 0, mq.z); this.s.add(this.mic)
     // your own hands, one of them holding the ticket
     this.s.add(this.cam)
