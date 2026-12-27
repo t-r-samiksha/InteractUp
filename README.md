@@ -11,9 +11,9 @@ InteractUp helps people go from nervous to heard, so the website does the same t
 | Page | Interactive parts |
 | --- | --- |
 | Home | A 3D story in five scenes, a pop-the-filler-words game, a cutaway theatre where every room is a page |
-| Speak | A 3D audience of 4, 12 or 120 that follows your voice, Turncoat mode, an explained score, a voiceprint poster, a dare link for a friend, the streak ladder, a LinkedIn post builder |
-| Open Floor | A first-person hall with five AI people. Talk to any of them, or pick a side and win the room |
-| Circles | Three questions that fill a 3D circle of seats and match you, a draggable ring of 13 circles, the learning timer, an elevator pitch in a lift that climbs only while you talk |
+| Speak | Solo practice in front of a 3D audience of 4, 12 or 120 that reacts to your voice, an explained score, a voiceprint poster, a dare link for a friend, the streak ladder, a LinkedIn post builder |
+| Open Floor | A first-person hall with five AI people. Talk to any of them, win a debate, join a group discussion with feedback, or tell a story together |
+| Circles | Three questions that fill a circle of seats and match you, a draggable ring of 13 circles, the learning timer, an elevator pitch in a lift that climbs only while you talk |
 | Colleges | Blind Commander: guide a blindfolded teammate by voice, buttons or arrow keys. Then a New Delhi immersion planner with a live cost |
 | Companies | Mystery shopper: find five problems in a 3D shop. The findings start your project brief |
 | People | A first-person walk through a museum of past events, the core committee, volunteering, news |
@@ -24,13 +24,13 @@ In the museum, scroll or use the left and right arrow keys to walk, and drag to 
 
 The lift has three questions and 60 seconds. You can type instead of talking. At the end you can edit your words, save them as a card or send them on WhatsApp.
 
-On the Open Floor, tap the floor or use the arrow keys to walk, and drag to look around. Speak or type to anyone. In a debate you get three turns, and people cross the floor only when you give them a reason. The five people are invented AI characters, and the page says so. They use the same AI as Mika and have written replies for when it is off.
+On the Open Floor, tap the floor or use the arrow keys to walk, and drag to look around. Speak or type to anyone. In a debate you get three turns, and people cross the floor only when you give them a reason. In a group discussion you speak four times, then see how often you gave reasons, built on others and brought people in. In the story relay you and the five take turns adding a line, and you can copy the finished story. The five people are invented AI characters, and the page says so. They use the same AI as Mika and have written replies for when it is off.
 
 A velvet curtain opens between pages as you scroll, so the site reads as one night on stage. One activity on each page earns a stamp, and five stamps unlock a poster. Stamps and scores stay on the visitor's device. Dare links carry the topic and the score, which is not verified.
 
 The audience reacts to how loud and steady the voice is, and to filler words the browser recognises. It does not judge meaning.
 
-The 3D scenes live in `src/stage`.
+3D is used where it adds something: the stage, the audience, the Open Floor, the museum and the two games. The theatre map, the lift and the circle of seats are 2D drawings. The 3D scenes live in `src/stage`.
 
 ## Mika, the guide
 
@@ -40,7 +40,7 @@ Mika is the microphone from the front page, with a face. The button is in the bo
 - **Talk or type.** Mika answers aloud with captions, and the mouth follows the words. The stage and sound lines on the page move with the voice.
 - **Goes with you.** Say "take me there" and Mika changes the page, then shrinks to a small card so you can see it.
 - **Guided tour.** Six stops across the site.
-- **Practice.** A three-question job interview or founder pitch, with feedback after each answer.
+- **Sends you to the right place.** Ask to practise an interview and Mika takes you to Leela on the Open Floor. Ask to pitch and you go to the lift.
 
 Mika has two brains. With a free `GROQ_API_KEY` on the server, an open AI model (gpt-oss, run by Groq) writes the replies from the site's own fact sheet (`api/mika.ts`). Without a key, or if the service is down, Mika uses answers built into the page (`src/lib/mika.ts`). The panel says which one is in use.
 
@@ -53,13 +53,13 @@ npm install
 npm run dev
 ```
 
-`npm run build` makes the site in `dist/`. `npm run build:single` makes one offline HTML file in `dist-single/`.
+`npm run build` makes the site in `dist/` and writes the text of all seven pages into their HTML (`scripts/prerender.mjs`). `npm run build:single` makes one offline HTML file in `dist-single/`.
 
 To try the AI locally, copy `.env.example` to `.env`, add your `GROQ_API_KEY` and run `npm run dev`.
 
 ## Deploy
 
-Import the repository in Vercel and keep the detected Vite settings. `vercel.json` already sends every route to the app. On another host, serve `dist/` and send unknown paths to `index.html`.
+Import the repository in Vercel and keep the detected Vite settings. `vercel.json` already sends each address to its ready-made page. On another host, serve `dist/`, send `/speak` to `speak.html` and so on, and send unknown paths to `index.html`.
 
 To turn on Mika's AI, create a free key at https://console.groq.com/keys, add it as `GROQ_API_KEY` in the Vercel project's environment variables and deploy again. Stay on Groq's free plan and do not add a payment method. When the free limit is used up, Mika goes back to the built-in answers. `MIKA_MODEL` changes the model.
 
@@ -69,11 +69,12 @@ The microphone needs HTTPS, which Vercel provides.
 
 ```
 Browser
-  index.html        shows a curtain before any script arrives
+  seven HTML pages  text and styles are already inside, readable before any script
+  scene pictures    stand in for each 3D scene until it is ready
   app               React, the router, Mika
   pages             each one is its own file, fetched when needed
-  3D scenes         fetched near the screen, built in a quiet moment, removed when you leave
-  service worker    keeps opened pages and pictures on the device (public/sw.js)
+  3D scenes         fetched near the screen, removed when you leave. The two games wait for Play
+  service worker    keeps all seven pages on the device after one visit (public/sw.js)
         |
 Vercel edge         hashed files cached for a year, pictures for a week
         |
@@ -82,9 +83,9 @@ api/mika            checks origin, size and rate, tries a second model if the fi
 Groq                no answer? Mika uses the answers built into the page
 ```
 
-- **Slow or metered internet.** Clips do not play by themselves, pages are not fetched ahead, and museum pictures load a few steps in front of you.
-- **Simple phones.** `src/lib/device.ts` reads what the device reports and watches real frame times. Weak devices get 3D without shadows or reflections, fewer pixels and about 30 pictures a second. Scrolling stays at full speed.
-- **No connection.** Pages you have opened still work, and a note says you are offline. If a page file cannot load, there is a way to try again.
+- **Slow or metered internet.** Pages show text and pictures, and 3D downloads only when you press "Show in 3D". Every activity on the Open Floor works without it. Clips do not play by themselves, pages are not fetched ahead, and museum pictures load a few steps in front of you.
+- **Simple phones.** `src/lib/device.ts` reads what the device reports and watches real frame times. Phones get 3D without reflections, and weak devices also lose shadows, with fewer pixels and about 30 pictures a second. Scrolling stays at full speed.
+- **No connection.** After one visit all seven pages work, including ones you never opened, and a note says you are offline. If the AI does not answer in time, written replies take over. If a page file cannot load, there is a way to try again.
 - **Every screen.** Sizes follow the visitor's own text size and grow together on large monitors. Checked from 320 to 3440 pixels wide, and on phones held sideways.
 
 ## Built with

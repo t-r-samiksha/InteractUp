@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { voice, H_LEN } from '../lib/voice'
 import { dots } from '../data/india'
-import { weak } from '../lib/device'
+import { shiny, weak } from '../lib/device'
 import { plain, shaders } from './kit'
 
 const vert = /* glsl */ `
@@ -67,9 +67,9 @@ export class Stage {
     this.r = new THREE.WebGLRenderer({ canvas: c, antialias: !small, alpha: true, powerPreference: 'high-performance' })
     this.r.setPixelRatio(Math.min(devicePixelRatio, light ? 1.2 : small ? 1.6 : 1.75))
     this.r.toneMapping = THREE.ACESFilmicToneMapping
-    if (!light) { const pm = new THREE.PMREMGenerator(this.r); this.s.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose() }
+    if (shiny()) { const pm = new THREE.PMREMGenerator(this.r); this.s.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose() }
     this.mat = new THREE.ShaderMaterial({ vertexShader: vert, fragmentShader: frag, transparent: true, depthWrite: false, uniforms: { uP: { value: 0 }, uT: { value: 0 }, uL: { value: 0 }, uPx: { value: 0 }, uPy: { value: 0 }, uSize: { value: 30 }, uH: { value: voice.hist } } })
-    this.buildMic(); if (light) plain(this.s); this.resize()
+    this.buildMic(); if (!this.s.environment) plain(this.s); this.resize()
     addEventListener('resize', this.resize); addEventListener('pointermove', this.move, { passive: true })
   }
   private move = (e: PointerEvent) => { this.px = (e.clientX / innerWidth) * 2 - 1; this.py = (e.clientY / innerHeight) * 2 - 1 }

@@ -1,6 +1,30 @@
 {
   "rewrites": [
     {
+      "source": "/speak",
+      "destination": "/speak.html"
+    },
+    {
+      "source": "/floor",
+      "destination": "/floor.html"
+    },
+    {
+      "source": "/circles",
+      "destination": "/circles.html"
+    },
+    {
+      "source": "/colleges",
+      "destination": "/colleges.html"
+    },
+    {
+      "source": "/companies",
+      "destination": "/companies.html"
+    },
+    {
+      "source": "/people",
+      "destination": "/people.html"
+    },
+    {
       "source": "/((?!assets/|media/|api/).*)",
       "destination": "/index.html"
     }

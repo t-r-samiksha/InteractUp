@@ -8,7 +8,7 @@ import { phone } from './links'
 export const spots = {
   home: { page: 'home', at: undefined, label: 'the front page' },
   booth: { page: 'speak', at: 'booth', label: 'the 30-second booth' },
-  floor: { page: 'floor', at: undefined, label: 'the Open Floor, a hall of AI people to talk and debate with' },
+  floor: { page: 'floor', at: undefined, label: 'the Open Floor, a hall of AI people to talk, debate, discuss and tell stories with' },
   ladder: { page: 'speak', at: 'ladder', label: 'the streak ladder' },
   post: { page: 'speak', at: 'post', label: 'the LinkedIn post builder' },
   match: { page: 'circles', at: 'match', label: 'the circle match' },
@@ -31,7 +31,7 @@ export type Spot = keyof typeof spots
 export type Note = { id: string; k: string; say: string; go?: Spot; next?: string[] }
 /** What Mika knows by heart. `k` holds the words people use when they mean this. */
 export const notes: Note[] = [
-  { id: 'floor', k: 'hall floor debate argue debating argument strangers characters', say: 'The Open Floor is a hall with five AI people in it. Walk up and talk to any of them, or pick a side and try to win the room.', go: 'floor', next: ['Take me there', 'Practise an interview'] },
+  { id: 'floor', k: 'hall floor debate argue debating argument strangers characters group discussion gd story storytelling relay', say: 'The Open Floor is a hall with five AI people in it. Talk to any of them, win a debate, practise a group discussion, or build a story one line at a time.', go: 'floor', next: ['Take me there', 'Practise an interview'] },
   { id: 'fear', k: 'scared afraid fear nervous anxiety anxious shy stage fright confidence confident shaking freeze blank introvert panic', say: 'Almost everyone here started that way. Begin alone in the 30-second booth, where nobody is watching. Then try a fluency batch: only 4 people, and free.', go: 'booth', next: ['Tell me about fluency batches', 'Practise an interview'] },
   { id: 'what', k: 'interactup about ngo organisation organization mission what do does purpose', say: 'InteractUp is a registered national NGO and a free community where students and professionals practise speaking, work on real projects and make real friends. It has 6,000+ members and reaches 45+ campuses.', go: 'circles', next: ['How do I join?', 'Show me around'] },
   { id: 'contact', k: 'contact phone whatsapp number email reach message call talk human person', say: `The quickest way to a human is WhatsApp, on ${phone}. The link is at the bottom of every page.`, next: ['How do I join?'] },
@@ -41,7 +41,7 @@ export const notes: Note[] = [
   { id: 'circles', k: 'circles circle groups initiatives programs programmes communities list thirteen 13', say: 'There are thirteen circles, in four families: speak, build skills, do real work, and belong. Tell me what you want to change and I will name one.', go: 'circles', next: ['I want friends', 'I have a startup idea', 'I am scared of speaking'] },
   { id: 'friends', k: 'friends friend lonely alone isolated belong stress burnout sad support wellbeing wellness', say: 'Then meet Connect Circle: ten to twelve peers, every two weeks, no judgement. It is made for exactly that feeling.', go: 'circles', next: ['How do I join?', 'What are the circles?'] },
   { id: 'startup', k: 'startup start-up founder idea pitch deck funding cofounder co-founder business entrepreneur investor vc', say: 'Bring it to the Start-Up Group. You get weekly check-ins, co-founder matching, real users to test with, and pitch practice at weekends. Try the lift here: it only climbs while you talk.', go: 'startup', next: ['Practise a founder pitch', 'What are the circles?'] },
-  { id: 'interview', k: 'interview interviews cv resume placement job career internship internships', say: 'The Core Student Community runs mock interviews and CV reviews. You can also practise with me right now: three questions, with feedback after each.', go: 'circles', next: ['Practise an interview', 'How do I join?'] },
+  { id: 'interview', k: 'interview interviews cv resume placement job career internship internships', say: 'The Core Student Community runs mock interviews and CV reviews. To practise now, talk to Leela on the Open Floor. She interviews people for a living.', go: 'floor', next: ['Practise an interview', 'How do I join?'] },
   { id: 'chapter', k: 'college campus university chapter faculty dean professor institution partner', say: 'Colleges can open an InteractUp chapter for competitions, live projects, internships and international delegations. New national initiatives reach partner colleges first.', go: 'chapter', next: ['Plan a campus immersion', 'Do you work with companies?'] },
   { id: 'immersion', k: 'immersion campus delhi trip cohort itinerary days', say: 'The New Delhi immersion runs 2 to 7 days for 20 or more students, from ₹3,000 per student per day. Stay, meals, workshops and guided sightseeing are covered. The planner builds your day plan and starting cost live.', go: 'planner', next: ['How do college chapters work?'] },
   { id: 'company', k: 'company companies brand brands sponsor corporate audit research activation hire campaign market b2b', say: 'Companies put trained student teams on mystery audits, stock and asset audits, youth research, campus activations and national contests. Write a short brief and it opens in WhatsApp, ready to send.', go: 'brief', next: ['Show me the impact', 'Who runs InteractUp?'] },
@@ -49,7 +49,7 @@ export const notes: Note[] = [
   { id: 'team', k: 'team committee president leader leaders who runs founder secretary megha nayna', say: 'Megha is the President and Nayna is the General Secretary, with a core committee of members around them. You can meet each of them on the People page.', go: 'team', next: ['Can I volunteer?', 'See past events'] },
   { id: 'volunteer', k: 'volunteer volunteering ngo help contribute certificate letter recommendation lor', say: 'Volunteers join the National Core Committee and get an offer letter, a certificate of tenure and a performance-based recommendation letter. One message on WhatsApp starts round one.', go: 'volunteer', next: ['Who runs InteractUp?'] },
   { id: 'events', k: 'museum gallery event events past talk talks speakers photos videos reels upcoming debate jam extempore', say: 'Guests from Bain, Paytm and Volvo have spoken here, and members battle it out in JAM, turncoat and mock press. You can walk past the posters and clips in the museum.', go: 'wall', next: ['What is turncoat?', 'How do I join?'] },
-  { id: 'turncoat', k: 'turncoat rules', say: 'You argue for a topic, and halfway through you must argue against it. It is chaos, and it is the fastest way to learn to think on your feet. Choose Turncoat on the stage and a bell will tell you when to switch.', go: 'booth', next: ['Try the booth', 'Practise an interview'] },
+  { id: 'turncoat', k: 'turncoat rules', say: 'You argue for a topic, and halfway through you must argue against it. It is chaos, and it is the fastest way to learn to think on your feet. To try it, win a debate on the Open Floor, then press Argue the other side.', go: 'floor', next: ['Take me there', 'Practise an interview'] },
   { id: 'streak', k: 'streak ladder certificate certificates verify arena rank bronze silver gold block', say: 'You climb six certificate levels by winning speaking contests, from Bronze 2 up to Gold 1. Losing pauses you but never sends you back down.', go: 'ladder', next: ['Try the booth', 'How do I join?'] },
   { id: 'linkedin', k: 'linkedin post personal branding profile online presence', say: 'There is a post builder right here: pick what you did, add one honest line, and copy the draft. For the long game, the LinkedIn circle does profile audits and weekly prompts.', go: 'post', next: ['Is it really free?'] },
   { id: 'news', k: 'news latest announcement announcements update new', say: 'The latest is on the People page: fluency batch slots, and a Bangalore meetup. Check the dates with the team on WhatsApp before you plan around them.', go: 'news', next: ['See past events'] },
@@ -64,12 +64,6 @@ export const tour: { go: Spot; say: string }[] = [
   { go: 'audit', say: 'For companies, be the mystery shopper. Find five problems in this shop, then ask a student team to check your real ones.' },
   { go: 'home', say: 'That is the whole house. Now it is your turn to speak. What would you like to do first?' },
 ]
-
-export const drills = {
-  interview: { label: 'a job interview', qs: ['Tell me about yourself, without repeating your CV.', 'Tell me about a time something you were responsible for went wrong.', 'Why should we pick you over someone with better marks?'] },
-  pitch: { label: 'a founder pitch', qs: ['What problem are you solving, and who has it today?', 'Why will people choose you over what they already use?', 'What have you learned from real users so far?'] },
-} as const
-export type Drill = keyof typeof drills
 
 // a quick way to the games
 notes.push(

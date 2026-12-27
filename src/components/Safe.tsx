@@ -10,7 +10,7 @@ export class Safe extends Component<{ children: ReactNode }, { bad: boolean }> {
   }
 }
 export function Offline() {
-  const [off, setOff] = useState(!navigator.onLine)
+  const [off, setOff] = useState(() => !navigator.onLine)
   useEffect(() => { const f = () => setOff(!navigator.onLine); addEventListener('online', f); addEventListener('offline', f); return () => { removeEventListener('online', f); removeEventListener('offline', f) } }, [])
-  return <p className={`offnote ${off ? 'in' : ''}`} role="status">{off && 'You are offline. Pages you have opened still work.'}</p>
+  return <p className={`offnote ${off ? 'in' : ''}`} role="status">{off && 'You are offline. The pages still work. Photos, clips and the AI need a connection.'}</p>
 }

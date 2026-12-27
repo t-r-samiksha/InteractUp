@@ -51,7 +51,6 @@ export default class Hall extends Scene3 {
   begin() { this.act = 'live'; this.focus = 0.6; this.quiet = this.held = this.heldT = 0 }
   /** Someone noticed the filler word. */
   um() { this.crowd.p.forEach((p, i) => { if (p.showT && rnd(i + this.t) < 0.3) { p.rollT = rnd(i) > 0.5 ? 0.32 : -0.32; setTimeout(() => (p.rollT = 0), 900 + rnd(i) * 500) } }); this.focus -= 0.05 }
-  gasp() { this.crowd.p.forEach((p, i) => { p.hop = 0.12 + rnd(i) * 0.12 }); this.focus = Math.min(1, this.focus + 0.1) }
   get kept() { return this.heldT ? Math.round((this.held / this.heldT) * 100) : 0 }
   finish(joy: number) {
     this.act = 'done'; this.cheer = joy; if (joy < 0.6 || calm) return

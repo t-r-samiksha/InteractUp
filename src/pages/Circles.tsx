@@ -6,17 +6,15 @@ import { Out } from '../lib/router'
 import { calm, gsap } from '../lib/motion'
 import { alsoOpen, byId, match, questions } from '../data/circles'
 import { media, wa } from '../data/links'
-import { useScene } from '../lib/scene'
 import { stamp } from '../lib/pass'
-import type CircleScene from '../stage/Circle'
+import { CircleArt } from '../components/CircleArt'
 
 function Match() {
-  const [a, setA] = useState<string[]>([]), box = useRef<HTMLDivElement>(null), step = a.length, res = step === 3 ? match(a) : [], [cv, scene, ok] = useScene<CircleScene>(() => import('../stage/Circle'), s => { s.full = now.current }), now = useRef(0)
-  now.current = step
-  useEffect(() => { if (scene.current) scene.current.full = step; if (step === 3) stamp('circle') }, [step])
+  const [a, setA] = useState<string[]>([]), box = useRef<HTMLDivElement>(null), step = a.length, res = step === 3 ? match(a) : []
+  useEffect(() => { if (step === 3) stamp('circle') }, [step])
   useEffect(() => { if (!calm && box.current) gsap.fromTo(box.current.querySelectorAll('[data-q]'), { y: 36, scale: 0.94, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: 0.7, stagger: 0.06, ease: 'back.out(1.5)' }) }, [step])
   return <section className="band pink match" id="match"><div className="matchgrid">
-    <div className="seatbox"><canvas ref={cv} className={ok === 'on' ? 'in' : ''} aria-hidden="true" /><p aria-live="polite">{step === 3 ? 'The last seat is yours' : ['Twelve empty seats', 'People are arriving', 'Nearly full'][step]}</p></div>
+    <div className="seatbox"><CircleArt full={step} /><p aria-live="polite">{step === 3 ? 'The last seat is yours' : ['Twelve empty seats', 'People are arriving', 'Nearly full'][step]}</p></div>
     <div ref={box} key={step}>{step < 3 ? <><h1 className="h2" data-q>{questions[step].q}</h1><div className="answers">{questions[step].options.map(([k, l]) => <button key={k} data-q className="bubble" onClick={() => setA([...a, k])}>{l}</button>)}</div>{step > 0 && <button data-q className="link" onClick={() => setA(a.slice(0, -1))}>Back one question</button>}</>
       : <><h1 className="h2" data-q>We saved you a seat.</h1><div className="picks">{res.map((c, i) => <article key={c.id} data-q className={i ? '' : 'first'}><img src={media(`circles/${c.id}.webp`)} alt="" width="560" height="316" /><div><h3>{c.name}</h3><p>{c.line}</p><p className="meta">{c.rhythm}. {c.cost}.</p><Out className={`btn ${i ? 'lineDark' : 'dark'}`} href={c.apply}>{c.cta}</Out></div></article>)}</div><button data-q className="link" onClick={() => setA([])}>Start again</button></>}</div>
   </div></section>

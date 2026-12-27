@@ -1,23 +1,22 @@
-import { useEffect, useRef, useState } from 'react'
-import type TheatreScene from '../stage/Theatre'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { map } from '../data/rooms'
 import { calm, gsap, lenis } from '../lib/motion'
 import { useGo } from '../lib/router'
-import { useScene } from '../lib/scene'
 import { Arrow } from './Bits'
+import { BOX, TheatreArt } from './TheatreArt'
 
-/** The site as a building. Point at a room to light it, press it to go in. */
+const pc = (v: number, of: number) => `${((v / of) * 100).toFixed(3)}%`
+/** The site as a building. Point at a room to light it, press it to go in. A drawing, so it is there at once. */
 export function Theatre({ done }: { done?: () => void }) {
-  const go = useGo(), [i, setI] = useState(2), rooms = useRef<HTMLDivElement>(null), card = useRef<HTMLDivElement>(null), busy = useRef(false)
-  const [cv, scene, ok] = useScene<TheatreScene>(() => import('../stage/Theatre'), s => { s.on_ = now.current; s.onPlace = rs => { const d = rooms.current; if (!d) return; rs.forEach((r, k) => { const b = d.children[k] as HTMLElement; b.style.transform = `translate(${r.x}px,${r.y}px)`; b.style.width = `${r.w}px`; b.style.height = `${r.h}px` }); d.classList.add('in') } }), now = useRef(i)
+  const go = useGo(), [i, setI] = useState(2), [into, setInto] = useState(-1), card = useRef<HTMLDivElement>(null), busy = useRef(false), now = useRef(i)
   now.current = i
-  const light = (k: number) => { if (busy.current) return; setI(k); if (scene.current) scene.current.on_ = k }
+  const light = (k: number) => { if (!busy.current) setI(k) }
   useEffect(() => { if (!calm && card.current) gsap.fromTo(card.current.children, { y: 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.5, stagger: 0.04, ease: 'expo.out', overwrite: true }) }, [i])
-  const enter = (k: number) => { if (busy.current) return; light(k); const m = map[k], leave = () => { busy.current = false; done?.(); go(m.to, m.at) }; if (scene.current && !calm) { busy.current = true; scene.current.into = k; setTimeout(leave, 620); setTimeout(() => { if (scene.current) scene.current.into = -1 }, 2200) } else leave() }
-  const m = map[i]
+  const enter = (k: number) => { if (busy.current) return; light(k); const m = map[k], leave = () => { busy.current = false; done?.(); go(m.to, m.at) }; if (calm) return leave(); busy.current = true; setInto(k); setTimeout(leave, 520); setTimeout(() => setInto(-1), 2200) }
+  const m = map[i], z = map[Math.max(0, into)]
   return <div className="theatre">
-    <div className="thstage"><canvas ref={cv} className={ok === 'on' ? 'in' : ''} aria-hidden="true" />
-      <div ref={rooms} className={`throoms ${ok === 'on' ? '' : 'plain'}`}>{map.map((r, k) => <button key={r.id} className={k === i ? 'on' : ''} onPointerEnter={e => e.pointerType === 'mouse' && light(k)} onFocus={() => light(k)} onPointerDown={e => { (e.currentTarget as HTMLElement).dataset.was = String(now.current === k) }} onClick={e => { const t = (e.nativeEvent as PointerEvent).pointerType === 'touch'; if (t && e.currentTarget.dataset.was !== 'true') { light(k); return } enter(k) }} aria-label={`${r.name}, for ${r.who.toLowerCase()}`}><span>{r.name}</span></button>)}</div></div>
+    <div className="thstage"><div className={`thbox ${into >= 0 ? 'into' : ''}`} style={{ transformOrigin: `${pc((z.x + z.w / 2) * 100 - BOX.x, BOX.w)} ${pc(-(z.y + z.h / 2) * 100 - BOX.y, BOX.h)}` }}><TheatreArt on={i} />
+      <div className="throoms">{map.map((r, k) => <button key={r.id} className={k === i ? 'on' : ''} style={{ left: pc(r.x * 100 - BOX.x, BOX.w), top: pc(-(r.y + r.h) * 100 - BOX.y, BOX.h), width: pc(r.w * 100, BOX.w), height: pc(r.h * 100, BOX.h) } as CSSProperties} onPointerEnter={e => e.pointerType === 'mouse' && light(k)} onFocus={() => light(k)} onPointerDown={e => { (e.currentTarget as HTMLElement).dataset.was = String(now.current === k) }} onClick={e => { const t = (e.nativeEvent as PointerEvent).pointerType === 'touch'; if (t && e.currentTarget.dataset.was !== 'true') { light(k); return } enter(k) }} aria-label={`${r.name}, for ${r.who.toLowerCase()}`}><span>{r.name}</span></button>)}</div></div></div>
     <div className="thcard" ref={card}><h3>{m.who}</h3><p>{m.d}</p><button className="btn dark" onClick={() => enter(i)}>{m.c} <Arrow /></button></div>
     <p className="thmore">There is a crowd out front too. <button className="link" onClick={() => { done?.(); go('floor') }}>Join them on the Open Floor</button></p>
   </div>

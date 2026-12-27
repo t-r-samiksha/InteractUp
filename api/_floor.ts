@@ -22,3 +22,4 @@ export const people: Record<string, { name: string; mind: string }> = {
   }
 }
 export const motions: string[] = ["Confidence matters more than marks","Phones should stay outside the classroom","Group projects teach more than exams","Everyone should fail at something before 25"]
+export const talks: string[] = ["Should class attendance be compulsory?","Is a side project worth more than an internship?","Does social media help students or hurt them?"]

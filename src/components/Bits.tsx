@@ -1,6 +1,7 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react'
 import { voice } from '../lib/voice'
 import { calm, gsap, reveal } from '../lib/motion'
+import { media } from '../data/links'
 
 export const Mark = () => (
   <svg viewBox="0 0 64 64" aria-hidden="true" className="mark"><path d="M8 29C8 16 18 8 32 8s24 8 24 21-10 21-24 21c-4 0-7-.6-10-1.700L10 55l3-10c-3.200-4-5-9-5-16z" fill="currentColor" /><g className="mark-dots"><circle cx="21" cy="29" r="4" /><circle cx="32" cy="29" r="4" /><circle cx="43" cy="29" r="4" /></g></svg>
@@ -94,3 +95,8 @@ export function Drag({ children, className = '', label }: { children: ReactNode;
   return <div className="dragwrap"><div ref={ref} className={`drag ${className}`} role="region" aria-label={label} tabIndex={0} onDragStart={e => e.preventDefault()}>{children}</div>
     <div className="dragbtns"><button className="round" aria-label="Previous" onClick={() => by(-1)}><span className="flip"><Arrow /></span></button><button className="round" aria-label="Next" onClick={() => by(1)}><Arrow /></button></div></div>
 }
+
+/** A small picture of a 3D scene. It shows at once and fades when the real scene is ready, or stays if 3D is not wanted. */
+export const Still = ({ of, gone, first }: { of: string; gone?: boolean; first?: boolean }) => <picture className={`shot3d ${gone ? 'gone' : ''}`} aria-hidden="true"><source media="(max-aspect-ratio: 1/1)" srcSet={media(`still/${of}-tall.webp`)} /><img src={media(`still/${of}-wide.webp`)} alt="" decoding="async" loading={first ? 'eager' : 'lazy'} fetchPriority={first ? 'high' : 'auto'} /></picture>
+/** On a slow connection the visitor decides when to spend data on 3D. */
+export const Show3D = ({ st, load }: { st: string; load: () => void }) => st === 'idle' ? <button className="show3d" onClick={load}>Show in 3D</button> : null

@@ -7,11 +7,12 @@ import { calm, gsap, lenis } from '../lib/motion'
 import { Out } from '../lib/router'
 import { stamp } from '../lib/pass'
 import { useScene } from '../lib/scene'
-import { Arrow } from './Bits'
+import { saver } from '../lib/device'
+import { Arrow, Still } from './Bits'
 
 /** Past events as a museum you walk through. The same pieces are also there as a plain list. */
 export function Museum() {
-  const [list, setList] = useState(calm), [open, setOpen] = useState<Shot | null>(null), dlg = useRef<HTMLDialogElement>(null)
+  const [list, setList] = useState(() => calm || saver()), [open, setOpen] = useState<Shot | null>(null), dlg = useRef<HTMLDialogElement>(null)
   useEffect(() => { if (open) { dlg.current!.showModal(); lenis?.stop(); stamp('wall') } else { dlg.current!.close(); lenis?.start() } }, [open])
   const step = (d: number) => open && setOpen(shots[(shots.indexOf(open) + d + shots.length) % shots.length])
   return <section className={`museum ${list ? 'flat' : ''}`} id="wall" aria-label="The museum of past nights">
@@ -24,7 +25,9 @@ function Flat({ open, walk }: { open: (s: Shot) => void; walk: () => void }) {
 }
 function Walk({ open, flat }: { open: (s: Shot) => void; flat: () => void }) {
   const root = useRef<HTMLDivElement>(null), title = useRef<HTMLDivElement>(null), bar = useRef<HTMLElement>(null), end = useRef<HTMLDivElement>(null), [k, setK] = useState(-1), [hall, setHall] = useState(-1), at = useRef(-1), cap = useRef<HTMLDivElement>(null)
-  const [cv, scene, ok] = useScene<MuseumScene>(() => import('../stage/Museum'), s => { s.onNear = setK })
+  const [cv, scene, ok, load] = useScene<MuseumScene>(() => import('../stage/Museum'), s => { s.onNear = setK })
+  // somebody who asked to walk has agreed to the download
+  useEffect(() => { if (ok === 'idle') load() }, [])
   useEffect(() => { if (ok === 'off') flat() }, [ok])
   useEffect(() => {
     let seen = false; const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting }); io.observe(root.current!)
@@ -43,7 +46,7 @@ function Walk({ open, flat }: { open: (s: Shot) => void; flat: () => void }) {
   const next = (d: number) => { const i = k < 0 ? (d > 0 ? pieces.findIndex(p => p.s > (scene.current?.goal ?? 0) * LONG + 1.7) : -1) : k + d; go(i < 0 ? (d > 0 ? LONG : 0) : i >= pieces.length ? LONG : pieces[i].s - 1.75) }
   const drag = useRef({ on: false, x: 0, far: 0 }), p = k >= 0 ? pieces[k] : null
   return <div className="walk" ref={root}><div className="walkpin" tabIndex={0} role="region" aria-label="Museum. Scroll to walk, or use the left and right arrow keys to go from piece to piece." onKeyDown={e => { if (e.target !== e.currentTarget) return; if (e.key === 'ArrowRight') { e.preventDefault(); next(1) } if (e.key === 'ArrowLeft') { e.preventDefault(); next(-1) } if (e.key === 'Enter' && p) open(p.shot) }}>
-    <canvas ref={cv} className={ok === 'on' ? 'in' : ''} aria-hidden="true" onPointerDown={e => { drag.current = { on: true, x: e.clientX, far: 0 }; if (e.pointerType === 'mouse') e.currentTarget.setPointerCapture(e.pointerId) }} onPointerMove={e => { const d = drag.current; if (!d.on) return; const dx = e.clientX - d.x; d.x = e.clientX; d.far += Math.abs(dx); scene.current?.turn(dx * 0.0042) }} onPointerUp={() => (drag.current.on = false)} onPointerCancel={() => (drag.current.on = false)}
+    <Still of="museum" gone={ok === 'on'} /><canvas ref={cv} className={ok === 'on' ? 'in' : ''} aria-hidden="true" onPointerDown={e => { drag.current = { on: true, x: e.clientX, far: 0 }; if (e.pointerType === 'mouse') e.currentTarget.setPointerCapture(e.pointerId) }} onPointerMove={e => { const d = drag.current; if (!d.on) return; const dx = e.clientX - d.x; d.x = e.clientX; d.far += Math.abs(dx); scene.current?.turn(dx * 0.0042) }} onPointerUp={() => (drag.current.on = false)} onPointerCancel={() => (drag.current.on = false)}
       onClick={e => { if (drag.current.far > 7) return; const b = e.currentTarget.getBoundingClientRect(), i = scene.current?.pick(e.clientX - b.left, e.clientY - b.top) ?? -1; if (i >= 0) { if (i === k) open(pieces[i].shot); else go(pieces[i].s - 1.75) } }} />
     <div className="walktitle" ref={title}><h2>The museum of past nights</h2><p>Scroll to walk. Drag to look around.</p></div>
     <nav className="walkhalls chips" aria-label="Museum rooms">{halls.map((h, i) => <button key={h.c} aria-pressed={hall === i} onClick={() => go(doors[i] + 0.6)}>{h.t}</button>)}<button className="aslist" onClick={flat}>Show as a list</button></nav>

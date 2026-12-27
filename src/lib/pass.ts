@@ -12,7 +12,7 @@ export type Stamp = (typeof stamps)[number]['id']
 let got: string[] = []; try { const x = JSON.parse(localStorage.getItem('iu-pass') ?? '[]'); if (Array.isArray(x)) got = x.filter(i => stamps.some(s => s.id === i)) } catch {}
 const subs = new Set<() => void>()
 export const stamp = (id: Stamp) => { if (got.includes(id)) return; got = [...got, id]; try { localStorage.setItem('iu-pass', JSON.stringify(got)) } catch {} subs.forEach(f => f()) }
-export const usePass = () => useSyncExternalStore(f => { subs.add(f); return () => { subs.delete(f) } }, () => got)
+export const usePass = () => useSyncExternalStore(f => { subs.add(f); return () => { subs.delete(f) } }, () => got, () => got)
 
 export function drawPass() {
   const c = document.createElement('canvas'), W = (c.width = 1080), H = (c.height = 1350), g = c.getContext('2d')!

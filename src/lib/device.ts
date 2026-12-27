@@ -11,6 +11,9 @@ try { slow ||= sessionStorage.getItem('iu-slow') === '1' } catch {}
 /** A device that needs simpler 3D: no shadows or reflections, fewer pixels, about 30 pictures a second. */
 export const weak = () => slow
 
+/** Real reflections take over a second to prepare on a phone, so only computers get them. */
+export const shiny = () => !slow && !touch
+
 /** Watches real frame times and switches to the simpler 3D if the page cannot keep up. */
 let sum = 0, n = 0
 export function pace(ms: number) {

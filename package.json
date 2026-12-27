@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "vite",
     "facts": "node scripts/facts.mjs",
-    "build": "node scripts/facts.mjs && tsc --noEmit && vite build",
+    "build": "node scripts/facts.mjs && tsc --noEmit && vite build && node scripts/prerender.mjs",
     "build:single": "vite build --mode single && node scripts/inline.mjs",
     "preview": "vite preview"
   },

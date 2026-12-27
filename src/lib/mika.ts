@@ -1,9 +1,13 @@
 import { byId, circles, type Circle } from '../data/circles'
 import { fillers } from '../data/speak'
 import { notes, spots, type Note, type Spot } from '../data/mika'
+import type { Guest } from '../data/floor'
 import { voice } from './voice'
 
-export type Reply = { say: string; go?: Spot; now?: boolean; chips?: string[]; act?: 'tour' | 'interview' | 'pitch'; link?: { t: string; url: string } }
+/** Somebody to walk straight up to when the Open Floor opens. */
+export const door: { who?: Guest } = {}
+
+export type Reply = { say: string; meet?: Guest; go?: Spot; now?: boolean; chips?: string[]; act?: 'tour'; link?: { t: string; url: string } }
 export type Turn = { role: 'user' | 'assistant'; content: string }
 
 /* ---------- speaking ---------- */
@@ -102,8 +106,8 @@ const names: [RegExp, string][] = [[/fluency|weekend session/, 'fluency'], [/the
 export function local(q: string): Reply {
   const t = q.toLowerCase().trim(), move = /\b(take|show|open|go|bring me|visit|see|walk)\b/.test(t) && !/show me around/.test(t)
   if (/\b(show me around|tour|look around|guide me)\b/.test(t)) return { say: '', act: 'tour' }
-  if (/\bpitch\b/.test(t) && /\b(practi[sc]e|mock|rehearse|try)\b/.test(t)) return { say: '', act: 'pitch' }
-  if (/\b(practi[sc]e|mock|rehearse|prepare)\b/.test(t) && /\b(interview|placement|answer)/.test(t)) return { say: '', act: 'interview' }
+  if (/\bpitch\b/.test(t) && /\b(practi[sc]e|mock|rehearse|try)\b/.test(t)) return { say: 'The lift is made for that. You, an investor and sixty seconds. It only climbs while you talk.', go: 'startup', now: true }
+  if (/\b(practi[sc]e|mock|rehearse|prepare)\b/.test(t) && /\b(interview|placement|answer)/.test(t)) return { say: 'Leela interviews people for a living, and she is on the Open Floor right now. I will take you to her.', go: 'floor', now: true, meet: 'leela' }
   if (/^(hi+|hey+|hello|namaste|yo|good (morning|evening|afternoon))\b[\s!.]*(mika)?[\s!.]*$/.test(t)) return { say: 'Hey, good to hear you. What brings you here: speaking, people, or a project?', chips: ['I am scared of speaking', 'I want friends', 'I have a startup idea'] }
   if (/\b(thanks|thank you|bye|goodbye|see you)\b/.test(t)) return { say: 'Any time. Go and say something out loud today, even to a mirror.', chips: ['Try the booth'], go: 'booth' }
   if (last.go && /^(yes|yeah|yep|sure|ok|okay|haan|please|take me( there)?|go( there)?|show me|let'?s go)[\s.!]*$/.test(t)) return { say: `Come with me to ${spots[last.go].label}.`, go: last.go, now: true }
@@ -126,32 +130,35 @@ export function local(q: string): Reply {
   return { say: 'I do not know that one yet. The team on WhatsApp will. Or ask me about circles, colleges, companies or stage fear.', chips: ['What are the circles?', 'How do I reach the team?', 'Show me around'] }
 }
 
+// after one slow or failed answer, use the written words for a minute instead of making people wait again
+let rest = 0
+const resting = () => Date.now() < rest || !navigator.onLine
 let brain: boolean | null = import.meta.env.VITE_HASH ? false : null
 /** True when the server has an AI key. Static hosts and the offline file answer from the built-in notes. */
 export async function awake() {
   if (brain !== null) return brain
-  try { const r = await fetch('/api/mika', { signal: AbortSignal.timeout(5000) }); brain = r.ok && !!r.headers.get('content-type')?.includes('json') && (await r.json()).on === true } catch { brain = false }
+  try { const r = await fetch('/api/mika', { signal: AbortSignal.timeout(4000) }); brain = r.ok && !!r.headers.get('content-type')?.includes('json') && (await r.json()).on === true } catch { brain = false }
   return brain
 }
 export async function think(log: Turn[], signal: AbortSignal): Promise<Reply> {
   const q = log[log.length - 1].content
   if (danger.test(q)) return help
   const plain = local(q)
-  if (plain.act || !(await awake())) { if (!plain.act) await nap(450); return plain }
+  if (plain.act || plain.meet || resting() || !(await awake())) { if (!plain.act) await nap(450); return plain }
   const start = log.slice(-11); while (start[0]?.role === 'assistant') start.shift()
   try {
-    const r = await fetch('/api/mika', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: start.map(m => ({ ...m, content: m.content.slice(0, 1500) })) }), signal: AbortSignal.any([signal, AbortSignal.timeout(22000)]) })
+    const r = await fetch('/api/mika', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: start.map(m => ({ ...m, content: m.content.slice(0, 1500) })) }), signal: AbortSignal.any([signal, AbortSignal.timeout(9000)]) })
     if (!r.ok) return plain
     const out = (await r.json()) as Reply; if (out.go) last = { go: out.go }
     return out
-  } catch { return plain }
+  } catch { if (!signal.aborted) rest = Date.now() + 60_000; return plain }
 }
 
 /** The Open Floor asks the same server, in someone else's voice. Null means: use the words built into the page. */
 export async function inRoom<T>(room: object, log: Turn[], signal: AbortSignal): Promise<T | null> {
-  if (!(await awake())) { await nap(500); return null }
+  if (resting() || !(await awake())) { await nap(500); return null }
   const start = log.slice(-11); while (start[0]?.role === 'assistant') start.shift()
-  try { const r = await fetch('/api/mika', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ room, messages: start.map(m => ({ role: m.role, content: m.content.slice(0, 1500) })) }), signal: AbortSignal.any([signal, AbortSignal.timeout(16000)]) }); return r.ok ? ((await r.json()) as T) : null } catch { return null }
+  try { const r = await fetch('/api/mika', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ room, messages: start.map(m => ({ role: m.role, content: m.content.slice(0, 1500) })) }), signal: AbortSignal.any([signal, AbortSignal.timeout(7000)]) }); return r.ok ? ((await r.json()) as T) : null } catch { if (!signal.aborted) rest = Date.now() + 60_000; return null }
 }
 export const urgent = (q: string) => (danger.test(q) ? help : null)
 

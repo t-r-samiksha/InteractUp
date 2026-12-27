@@ -30,3 +30,26 @@ export const motions = [
 export const murmurs: Record<Guest, string[]> = {
   tara: ['Breathe in for four…', 'Is it too late to leave?'], kabir: ['Actually, I disagree.', 'Someone, argue with me.'], leela: ['Good posture, that one.', 'Where is the tea?'], zoya: ['What if chairs had wifi?', 'Okay, new idea.'], omi: ['This room has a nice echo.', 'Now, that reminds me…'],
 }
+
+/** Group discussion. `lines` keep it moving when nobody jumps in. Tara and Omi stay quiet until somebody asks them. */
+export type Line = readonly [by: Guest, say: string]
+export const talks: { t: string; lines: Line[]; asked: Partial<Record<Guest, string>> }[] = [
+  { t: 'Should class attendance be compulsory?', lines: [['kabir', 'Let me start. If a class is good, people come. Compulsory attendance only protects bad classes.'], ['leela', 'I hire people. Turning up on dull days is half of any job, so I see some value in the habit.'], ['zoya', 'What if you could swap ten classes for one real project? Same hours, better proof.'], ['kabir', 'A habit you are forced into disappears the day the rule does.'], ['leela', 'So who decides which students have earned that freedom?']],
+    asked: { tara: 'Oh. Well, I travel two hours each way. When a class is cancelled at the door, nobody marks that as absent.', omi: 'I skipped the lecture that would have explained my whole career. I would have liked a small push.' } },
+  { t: 'Is a side project worth more than an internship?', lines: [['zoya', 'Side project, easily. Nobody gives an intern the hard part.'], ['leela', 'An internship shows me you can work with people you did not choose.'], ['kabir', 'Half of all internships are making slides nobody opens. Is that experience?'], ['zoya', 'With a project, you fail in public. You learn faster than with a certificate.'], ['leela', 'I would ask one thing about either: what changed because you were there?']],
+    asked: { tara: 'I could not afford an unpaid internship, so I made a small website for my aunt’s shop. Does that count?', omi: 'At the radio station we remembered the intern who fixed the clock. Nobody had asked for it.' } },
+  { t: 'Does social media help students or hurt them?', lines: [['leela', 'It helped me find good people I would never have met. So I start on the side of help.'], ['kabir', 'It also sells their attention by the minute. That is not help, that is rent.'], ['zoya', 'I found my first ten customers there in one weekend, for free.'], ['kabir', 'And how many hours did you lose the weekend after?'], ['leela', 'Maybe the question is who is choosing: you, or the feed.']],
+    asked: { tara: 'I practise speaking to my phone camera and never post it. It is the only audience I am not afraid of.', omi: 'We had one letter a week from listeners, and I read each one twice. I wonder who reads anything twice now.' } },
+]
+/** What people say after you speak, when there is no AI. */
+export const nods: Record<Guest, string[]> = {
+  kabir: ['I see the point, but it only holds for people who already have choices. What about the rest?', 'Better. I still want to know what it costs.'],
+  leela: ['That is clear. Can you connect it to what somebody said earlier?', 'Good. I would add that it depends on the person, not only the rule.'],
+  zoya: ['Yes, and we could test that. Try it with one class for one month.', 'I like that. What is the smallest version we could start on Monday?'],
+  tara: ['I had not thought of it like that. It makes me feel a bit braver.', 'That is close to what happened to me.'],
+  omi: ['You said that simply, and simple travels far.', 'There is a story under that. Tell us the short version.'],
+}
+
+/** Story relay. One line each. `next` works after almost any line, for when there is no AI. */
+export const openers = ['The last bus had left, and the only light on the street came from a phone that was not mine.', 'On the morning of the competition, somebody had glued every chair to the floor.', 'My grandmother’s radio had been silent for nine years. On Tuesday, it said my name.']
+export const relay: Line[] = [['zoya', 'That was when I saw the sign: free tea, if you can keep a secret.'], ['kabir', 'Everybody said it was a coincidence. I counted three coincidences before breakfast.'], ['leela', 'There was one person who had not spoken all evening, and now they stood up.'], ['tara', 'And nobody was afraid any more, because the worst thing had already turned out to be quite funny.']]

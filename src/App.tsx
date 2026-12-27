@@ -1,6 +1,6 @@
 import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Nav, href, read } from './lib/router'
-import { ScrollTrigger, calm, goTo, gsap, lenis, toTop } from './lib/motion'
+import { ScrollTrigger, calm, goTo, painted, gsap, lenis, toTop } from './lib/motion'
 import { Footer, Header } from './components/Shell'
 import { Next } from './components/Next'
 import { MapDialog } from './components/Theatre'
@@ -11,9 +11,11 @@ import Home from './pages/Home'
 
 const load = { speak: () => import('./pages/Speak'), floor: () => import('./pages/Floor'), circles: () => import('./pages/Circles'), colleges: () => import('./pages/Colleges'), companies: () => import('./pages/Companies'), people: () => import('./pages/People') }
 const pages: Record<string, React.ComponentType> = { home: Home, speak: lazy(load.speak), floor: lazy(load.floor), circles: lazy(load.circles), colleges: lazy(load.colleges), companies: lazy(load.companies), people: lazy(load.people) }
-const titles: Record<string, string> = { home: 'InteractUp: find your voice', speak: 'Speak for 30 seconds | InteractUp', floor: 'The Open Floor | InteractUp', circles: 'Find your circle | InteractUp', colleges: 'For colleges | InteractUp', companies: 'For companies | InteractUp', people: 'People and events | InteractUp' }
+/** Fetches a page's file and puts it in place, so it can be drawn without a gap. */
+export const warm = async (p: string) => { const f = load[p as keyof typeof load]; if (f) pages[p] = (await f()).default }
+export const titles: Record<string, string> = { home: 'InteractUp: find your voice', speak: 'Speak for 30 seconds | InteractUp', floor: 'The Open Floor | InteractUp', circles: 'Find your circle | InteractUp', colleges: 'For colleges | InteractUp', companies: 'For companies | InteractUp', people: 'People and events | InteractUp' }
 const names: Record<string, string> = { home: 'InteractUp', speak: 'Speak', floor: 'Open Floor', circles: 'Circles', colleges: 'Colleges', companies: 'Companies', people: 'People' }
-const known = (p: string) => (pages[p] ? p : 'home')
+export const known = (p: string) => (pages[p] ? p : 'home')
 
 /** Jumps to an anchor and keeps it in place while images above it load. Lets go the moment the visitor scrolls. */
 function hold(anchor: string) {
@@ -42,7 +44,7 @@ export default function App() {
     if (next === now.current) { anchor ? goTo(anchor) : lenis ? lenis.scrollTo(0) : toTop(); return }
     if (busy.current) return
     busy.current = true; at.current = anchor
-    const pre = load[next as keyof typeof load]?.().then(() => true, () => false)
+    const pre = warm(next).then(() => true, () => false)
     if (!calm) { cur.current!.querySelector('b')!.textContent = names[next]; await curtain(true) }
     // the file is missing, often because a new version was released: open the page afresh, once
     if ((await pre) === false && navigator.onLine) try { const k = 'iu-try-' + next; if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, '1'); location.assign(href(next)); return } } catch {}
@@ -52,8 +54,8 @@ export default function App() {
   const first = useRef(true)
   useLayoutEffect(() => {
     document.title = titles[page]
-    if (first.current) { first.current = false; if (calm) { cur.current!.style.visibility = 'hidden' } else gsap.delayedCall(0.35, () => curtain(false)); return }
-    toTop()
+    if (first.current) { first.current = false; if (calm || painted.on) { cur.current!.style.visibility = 'hidden' } else gsap.delayedCall(0.35, () => curtain(false)); return }
+    painted.on = false; toTop()
     let id = 0, tries = 0, free = () => {}
     // a lazy page can take a moment to render, so wait for it before looking for the anchor
     const settle = () => {
@@ -82,7 +84,7 @@ export default function App() {
     <MapDialog open={map} close={() => setMap(false)} />
     <Mika page={page} />
     <Offline />
-    <div ref={cur} className="curtain" aria-hidden="true"><div className="half l" /><div className="half r" /><b>InteractUp</b></div>
+    <div ref={cur} className="curtain" style={painted.on || import.meta.env.SSR ? { visibility: 'hidden' } : undefined} aria-hidden="true"><div className="half l" /><div className="half r" /><b>InteractUp</b></div>
   </Nav.Provider>
 }
 import { reveal } from './lib/motion'

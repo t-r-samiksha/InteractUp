@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { calm } from '../lib/motion'
-import { weak } from '../lib/device'
+import { shiny, weak } from '../lib/device'
 
 export const C = { wine: 0x2b0616, wine2: 0x5a1534, coral: 0xff4b33, pink: 0xffa3b8, lemon: 0xf3e84a, white: 0xffffff }
 export const mat = (color: number, roughness = 0.6, metalness = 0) => new THREE.MeshStandardMaterial({ color, roughness, metalness })
@@ -29,7 +29,7 @@ export abstract class Scene3 {
     this.r = new THREE.WebGLRenderer({ canvas: c, antialias: !light || devicePixelRatio < 1.5, alpha: true, powerPreference: 'high-performance' })
     this.ratio = Math.min(devicePixelRatio, light ? 1.2 : small ? 1.75 : 1.8); this.r.setPixelRatio(this.ratio)
     this.r.toneMapping = THREE.ACESFilmicToneMapping; this.r.shadowMap.enabled = shadows && !light; this.r.shadowMap.type = THREE.PCFShadowMap
-    if (!light) { const pm = new THREE.PMREMGenerator(this.r); this.s.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose() }
+    if (shiny()) { const pm = new THREE.PMREMGenerator(this.r); this.s.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose() }
     this.ro = new ResizeObserver(() => this.size())
     addEventListener('pointermove', this.move, { passive: true })
   }

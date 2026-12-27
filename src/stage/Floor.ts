@@ -50,6 +50,10 @@ export default class Floor extends Scene3 {
   meet(i: number) { const q = this.g[i]; q.tx = q.x; q.tz = q.z; let dx = this.pos.x - q.x, dz = this.pos.z - q.z; const d = Math.hypot(dx, dz) || 1; dx /= d; dz /= d; this.mode = 'chat'; this.with = this.speaker = i; this.look = 0; this.goal = { x: Math.max(-X + 0.8, Math.min(X - 0.8, q.x + dx * 1.75)), z: q.z + dz * 1.75 }; this.eye = q }
   /** Everyone takes a side. `sides` is true for agree. */
   sides(mine: boolean, sides: boolean[]) { this.mode = 'floor'; this.with = -1; this.look = 0; this.side = mine ? -1 : 1; this.goal = { x: this.side * 0.75, z: 3.3 }; this.eye = { x: 0, z: -3 }; sides.forEach((s, i) => this.cross(i, s)) }
+  /** Everyone stands in a half circle, with you in the gap. */
+  huddle() { this.mode = 'floor'; this.with = this.speaker = -1; this.look = 0; this.side = 0; this.goal = { x: 0, z: 2.7 }; this.eye = { x: 0, z: -3 }; this.g.forEach((q, i) => { const a = [-1.12, 0.55, 1.12, -0.55, 0][i]; q.tx = Math.sin(a) * 2.5; q.tz = 1.1 - Math.cos(a) * 2.7 }) }
+  /** Skips the walk in, for when the scene arrives after the visitor did. */
+  arrive() { this.pos = { x: 0, z: 4.4 }; this.mode = 'roam' }
   cross(i: number, agree: boolean) { const q = this.g[i]; q.tx = (agree ? -1 : 1) * (1.5 + (i % 3) * 1.05); q.tz = -0.9 - Math.floor(i / 2) * 1.15 }
   heed(i: number) { this.speaker = i; if (this.mode === 'floor') this.eye = i < 0 ? { x: 0, z: -3 } : this.g[i] }
   leave() { if (this.mode === 'floor') guests.forEach((q, i) => { this.g[i].tx = q.at[0]; this.g[i].tz = q.at[1] }); this.mode = 'roam'; this.with = this.speaker = -1; this.eye = null; this.side = 0; if (this.goal) this.goal = null }

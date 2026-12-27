@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Go, Out } from '../lib/router'
 import { calm, gsap } from '../lib/motion'
-import { quiet, weak } from '../lib/device'
+import { quiet, saver, weak } from '../lib/device'
 import { voice } from '../lib/voice'
-import { Arrow, LoudText, MicIcon, Page } from '../components/Bits'
+import { Arrow, LoudText, MicIcon, Page, Show3D, Still } from '../components/Bits'
 import { Theatre } from '../components/Theatre'
 import { Ums } from '../components/Ums'
 import { events } from '../data/circles'
@@ -11,7 +11,7 @@ import { faq, quotes } from '../data/people'
 
 function Story() {
   const root = useRef<HTMLDivElement>(null), cv = useRef<HTMLCanvasElement>(null), map = useRef<HTMLDivElement>(null)
-  const [live, setLive] = useState(false), [msg, setMsg] = useState('')
+  const [live, setLive] = useState(false), [msg, setMsg] = useState(''), [td, setTd] = useState<'idle' | 'wait' | 'on' | 'off'>(() => (saver() ? 'idle' : 'wait')), begin = useRef(() => {}), pic = useRef<HTMLDivElement>(null)
   useEffect(() => voice.sub(() => setLive(voice.live)), [])
   useEffect(() => {
     let stage: import('../stage/Stage').Stage | undefined, made: import('../stage/Stage').Stage | undefined, dead = false, seen = true, acc = 0
@@ -20,7 +20,9 @@ function Story() {
     let tops: number[] = [], hs: number[] = []
     const measure = () => { const b = el.getBoundingClientRect().top + scrollY; tops = acts.map(a => a.offsetTop + b); hs = acts.map(a => a.offsetHeight) }
     measure(); const ro = new ResizeObserver(measure); ro.observe(el)
-    import('../stage/Stage').then(async m => { await quiet(); if (dead) return; try { const st = new m.Stage(canvas); made = st; await st.prepare(); if (dead) return; stage = st; stage.on = seen; canvas.classList.add('in') } catch { canvas.style.display = 'none' } }).catch(() => {})
+    let asked = false
+    begin.current = () => { if (asked || dead) return; asked = true; setTd('wait'); import('../stage/Stage').then(async m => { await quiet(); if (dead) return; try { const st = new m.Stage(canvas); made = st; await st.prepare(); if (dead) return; stage = st; stage.on = seen; canvas.classList.add('in'); setTd('on') } catch { canvas.style.display = 'none'; setTd('off') } }).catch(() => setTd('off')) }
+    if (!saver()) begin.current()
     const ss = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t) }
     const tick = (_: number, d: number) => {
       const y = scrollY, H = innerHeight; if (!seen) return
@@ -31,7 +33,7 @@ function Story() {
         const room = (hs[i] - H) / hs[i], inn = i ? ss(-0.42, -0.02, f) : 1, out = i < acts.length - 1 ? 1 - ss(room + 0.05, room + 0.36, f) : 1
         const o = Math.min(inn, out); ins[i].style.opacity = o.toFixed(3); ins[i].style.transform = calm ? '' : `translate3d(0,${((1 - inn) * 70 - (1 - out) * 70).toFixed(1)}px,0)`; ins[i].style.visibility = o < 0.02 ? 'hidden' : 'visible'
       })
-      if (!stage) return
+      if (!stage) { const [a, b] = pic.current!.children as unknown as HTMLElement[]; a.style.opacity = String(1 - ss(0, 0.9, p) * 0.72 - ss(3.2, 3.8, p) * 0.28); b.style.opacity = String(ss(3.3, 3.9, p)); return }
       stage.target = p; acc += d; if (!weak() || acc >= 30) { stage.frame(Math.min(0.07, acc / 1000)); acc = 0 }
       const mo = ss(3.7, 4, p); mp.style.opacity = String(mo)
       if (mo > 0) stage.cities().forEach((c, i) => { tags[i].style.transform = `translate3d(${c.x}px,${c.y}px,0)` })
@@ -42,12 +44,12 @@ function Story() {
   }, [])
   const speak = async () => { if (voice.live) { voice.stop(); setMsg(''); return } setMsg((await voice.start()) ? 'Listening. Say anything and watch the floor.' : 'No microphone here, so move your pointer or finger. That counts as noise too.') }
   return <div className="story" ref={root}>
-    <div className="stagebox"><canvas ref={cv} className="stage" aria-hidden="true" />
+    <div className="stagebox"><div ref={pic} className={`pics ${td === 'on' ? 'gone' : ''}`}><Still of="home0" first /><Still of="home4" /></div><canvas ref={cv} className="stage" aria-hidden="true" />
       <div ref={map} className="cities" aria-hidden="true">{['Delhi NCR', 'Mumbai', 'Pune', 'Bengaluru', 'Kolkata'].map(c => <span key={c} className={c === 'Mumbai' || c === 'Pune' ? 'lft' : ''}><em>{c}</em></span>)}</div></div>
     <section className="act a0"><div className="in">
       <LoudText className="loud" lines={['Find your', 'voice.']} />
       <div className="herofoot"><p>InteractUp is a free public speaking and leadership community for students and professionals, run by a registered national NGO.</p>
-        <div className="row"><button className={`btn coral mic ${live ? 'on' : ''}`} onClick={speak}><MicIcon />{live ? 'Stop listening' : 'Make some noise'}</button></div>
+        <div className="row"><button className={`btn coral mic ${live ? 'on' : ''}`} onClick={speak}><MicIcon />{live ? 'Stop listening' : 'Make some noise'}</button><Show3D st={td} load={() => begin.current()} /></div>
         <p className="note" role="status">{msg}</p></div>
     </div></section>
     <section className="act a1"><div className="in full"><Ums /></div></section>
