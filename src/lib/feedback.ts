@@ -9,13 +9,16 @@ const count = (t: string) => t.trim().split(/\s+/).length
 const quote = (t: string) => { const w = t.trim().replace(/[.!?]+$/, '').split(/\s+/); return `“${w.slice(0, 14).join(' ')}${w.length > 14 ? '…' : ''}”` }
 const best = (l: string[], score: (t: string) => number) => [...l].sort((a, b) => score(b) - score(a))[0] ?? ''
 
+/** Spoken words arrive without question marks, so the wording counts too. */
+export const asks = (t: string) => /\?|\b(what|why|how|where|when|who|do|did|does|would|could|can|will|have|are|were|should)( \w+){0,2} (you|your)\b|\b(hear from|your (view|turn|thoughts|opinion))\b/i.test(t)
+
 /** What you did in a group discussion, counted from the words themselves. */
 export function marks(log: Said[]) {
   let mine = 0, points = 0, built = 0, words = 0, all = 0; const asked = new Set<string>()
   log.forEach((l, i) => {
     const n = count(l.t); all += n; if (l.by !== 'you') return
     words += n; mine++; const t = l.t.toLowerCase(), before = log.slice(0, i).filter(x => x.by !== 'you').slice(-2), names = guests.filter(g => t.includes(g.name.toLowerCase()))
-    if (/\?/.test(t)) names.forEach(g => asked.add(g.id))
+    if (asks(t)) names.forEach(g => asked.add(g.id))
     if (n > 7 && /\b(because|so that|for example|which means|once|when i|if|since|\d+)\b/.test(t)) points++
     const w = big(t); if ((names.length && n > 6) || /\b(agree|disagree|your point|you said|building on|adding to|what .* said)\b/.test(t) || before.some(b => [...big(b.t)].filter(x => w.has(x)).length > 1)) built++
   })
@@ -33,7 +36,7 @@ export function debateReport(log: Said[], won: number, withYou: number): Report 
   return { title: !won ? 'Nobody moved. Yet.' : withYou === guests.length ? 'The whole room is with you.' : `You moved ${won} ${won === 1 ? 'person' : 'people'}.`, end: `${withYou} of ${guests.length} people ended on your side.`, good: `Your strongest argument was ${quote(top)}. ${r.plus}`, next: r.fix.replace('I would hire that answer. Keep it.', 'Answer the other side’s best point before you make your own.') }
 }
 export function chatReport(log: Said[], name: string): Report {
-  const mine = log.filter(l => l.by === 'you').map(l => l.t), words = mine.reduce((n, t) => n + count(t), 0), r = review(mine.join('. '), 0), asked = mine.filter(t => t.includes('?')).length, interview = name === 'Leela'
+  const mine = log.filter(l => l.by === 'you').map(l => l.t), words = mine.reduce((n, t) => n + count(t), 0), r = review(mine.join('. '), 0), asked = mine.filter(asks).length, interview = name === 'Leela'
   return { title: interview ? 'You finished the practice interview.' : `You had a real talk with ${name}.`, end: `You spoke ${mine.length} ${mine.length === 1 ? 'time' : 'times'} and used ${words} words.`, good: asked && !interview ? 'You asked a question back, and that keeps a conversation alive.' : `${r.plus} Your fullest answer was ${quote(best(mine, count))}.`, next: !asked && !interview ? `Ask ${name} something back, so both of you are talking.` : r.fix.replace('I would hire that answer. Keep it.', 'Try the same answers again in fewer words.') }
 }
 export function storyReport(log: Said[], n: number): Report {
