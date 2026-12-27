@@ -2,32 +2,31 @@ import { useEffect, useRef, useState } from 'react'
 import { Arrow, Page } from '../components/Bits'
 import { Pitch } from '../components/Pitch'
 import { Ring } from '../components/Ring'
-import { Go, Out } from '../lib/router'
+import { Out } from '../lib/router'
 import { calm, gsap } from '../lib/motion'
-import { byId, match, questions } from '../data/circles'
+import { alsoOpen, byId, match, questions } from '../data/circles'
 import { media, wa } from '../data/links'
 import { stamp } from '../lib/pass'
-import { Ticket } from '../components/Progress'
-import { keepMonth } from '../lib/month'
 import { CircleArt } from '../components/CircleArt'
 
 function Match() {
   const [a, setA] = useState<string[]>([]), box = useRef<HTMLDivElement>(null), step = a.length, res = step === 3 ? match(a) : []
-  useEffect(() => { if (step === 3) { stamp('circle'); keepMonth(a) } }, [step])
+  useEffect(() => { if (step === 3) stamp('circle') }, [step])
   useEffect(() => { if (!calm && box.current) gsap.fromTo(box.current.querySelectorAll('[data-q]'), { y: 36, scale: 0.94, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: 0.7, stagger: 0.06, ease: 'back.out(1.5)' }) }, [step])
   return <section className="band pink match" id="match"><div className="matchgrid">
     <div className="seatbox"><CircleArt full={step} /><p aria-live="polite">{step === 3 ? 'The last seat is yours' : ['Twelve empty seats', 'People are arriving', 'Nearly full'][step]}</p></div>
     <div ref={box} key={step}>{step < 3 ? <><h1 className="h2" data-q>{questions[step].q}</h1><div className="answers">{questions[step].options.map(([k, l]) => <button key={k} data-q className="bubble" onClick={() => setA([...a, k])}>{l}</button>)}</div>{step > 0 && <button data-q className="link" onClick={() => setA(a.slice(0, -1))}>Back one question</button>}</>
-      : <><h1 className="h2" data-q>We saved you a seat.</h1><div className="picks">{res.map((c, i) => <article key={c.id} data-q className={i ? '' : 'first'}><img src={media(`circles/${c.id}.webp`)} alt="" width="560" height="316" /><div><h3>{c.name}</h3><p>{c.line}</p><p className="meta">{c.rhythm}. {c.cost}.</p><Out className={`btn ${i ? 'lineDark' : 'dark'}`} href={c.apply}>{c.cta}</Out></div></article>)}</div><div data-q><Ticket answers={a} /></div><button data-q className="link" onClick={() => setA([])}>Start again</button></>}</div>
+      : <><h1 className="h2" data-q>We saved you a seat.</h1><div className="picks">{res.map((c, i) => <article key={c.id} data-q className={i ? '' : 'first'}><img src={media(`circles/${c.id}.webp`)} alt="" width="560" height="316" /><div><h3>{c.name}</h3><p>{c.line}</p><p className="meta">{c.rhythm}. {c.cost}.</p><Out className={`btn ${i ? 'lineDark' : 'dark'}`} href={c.apply}>{c.cta}</Out></div></article>)}</div><button data-q className="link" onClick={() => setA([])}>Start again</button></>}</div>
   </div></section>
 }
 export default function Circles() {
   const s = byId('startup-group'), m = byId('mind-nutrients')
   return <Page label="Circles"><Match />
-    <section className="band wine over" id="ring"><h2 className="h2 center" data-say>All 13 circles</h2><p className="lead center">Groups you join and stay in. For one-off things to turn up to, see <Go to="events">Events</Go>.</p><Ring start={10} /></section>
+    <section className="band wine over" id="ring"><h2 className="h2 center" data-say>Or walk around the room yourself</h2><Ring start={10} /></section>
     <section className="band lemonbg" id="startup"><div className="split"><div><h2 className="h2" data-say>Got an idea? Bring it on Saturday.</h2><p className="lead">{s.more}</p><div className="row"><Out className="btn dark" href={wa("Hi! I'd like to submit a pitch deck to the InteractUp Startup Launchpad.")}>Send a pitch deck <Arrow /></Out><Out className="btn lineDark" href={byId('blueprint-syndicate').apply}>Co-create with the core team</Out></div></div><Pitch /></div>
       <ol className="steps"><li data-up><b>Test it</b>Put a simple working mock-up in front of the community.</li><li data-up="1"><b>Find your other half</b>Match with builders in engineering, medicine, law, design and business who are good at what you are not.</li><li data-up="2"><b>Pitch it</b>Share outlines and decks in safe weekend showcases before the real ones.</li></ol></section>
     <section className="band coralbg" id="nutrients"><div className="split rev"><Timer /><div><h2 className="h2" data-say>Learn it. Teach it. Ten minutes.</h2><p className="lead">{m.more}</p><p>It sharpens your structure under a strict timer, and you learn five other topics by listening. Batches are invite only: come to a weekend showcase first to earn yours.</p><Out className="btn dark" href={m.apply}>Apply for an invite <Arrow /></Out></div></div></section>
+    <section className="band white"><h2 className="h2" data-say>More open doors</h2><ul className="plain">{alsoOpen.map(x => <li key={x.name}><Out href={x.url}>{x.name}<Arrow /></Out></li>)}</ul></section>
   </Page>
 }
 const subjects = ['AI workflows', 'Valuation', 'Policy and law', 'Healthcare systems', 'Strategy', 'Your topic']

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Go } from '../lib/router'
+import { Go, Out } from '../lib/router'
 import { calm, gsap } from '../lib/motion'
 import { quiet, saver, weak } from '../lib/device'
 import { voice } from '../lib/voice'
@@ -7,10 +7,8 @@ import { Arrow, LoudText, MicIcon, Page, Show3D, Still } from '../components/Bit
 import { Theatre } from '../components/Theatre'
 import { Ums } from '../components/Ums'
 import { events } from '../data/circles'
-import { quotes } from '../data/people'
+import { faq, quotes } from '../data/people'
 
-/** Four chapters over five 3D scenes: the walk past the second one also passes the third. */
-const SCENE = (p: number) => (p < 1 ? p : p < 2 ? 1 + (p - 1) * 2 : p + 1)
 function Story() {
   const root = useRef<HTMLDivElement>(null), cv = useRef<HTMLCanvasElement>(null), map = useRef<HTMLDivElement>(null)
   const [live, setLive] = useState(false), [msg, setMsg] = useState(''), [td, setTd] = useState<'idle' | 'wait' | 'on' | 'off'>(() => (saver() ? 'idle' : 'wait')), begin = useRef(() => {}), pic = useRef<HTMLDivElement>(null)
@@ -35,7 +33,6 @@ function Story() {
         const room = (hs[i] - H) / hs[i], inn = i ? ss(-0.42, -0.02, f) : 1, out = i < acts.length - 1 ? 1 - ss(room + 0.05, room + 0.36, f) : 1
         const o = Math.min(inn, out); ins[i].style.opacity = o.toFixed(3); ins[i].style.transform = calm ? '' : `translate3d(0,${((1 - inn) * 70 - (1 - out) * 70).toFixed(1)}px,0)`; ins[i].style.visibility = o < 0.02 ? 'hidden' : 'visible'
       })
-      p = SCENE(p)
       if (!stage) { const [a, b] = pic.current!.children as unknown as HTMLElement[]; a.style.opacity = String(1 - ss(0, 0.9, p) * 0.72 - ss(3.2, 3.8, p) * 0.28); b.style.opacity = String(ss(3.3, 3.9, p)); return }
       stage.target = p; acc += d; if (!weak() || acc >= 30) { stage.frame(Math.min(0.07, acc / 1000)); acc = 0 }
       const mo = ss(3.7, 4, p); mp.style.opacity = String(mo)
@@ -52,11 +49,11 @@ function Story() {
     <section className="act a0"><div className="in">
       <LoudText className="loud" lines={['Find your', 'voice.']} />
       <div className="herofoot"><p>InteractUp is a free public speaking and leadership community for students and professionals, run by a registered national NGO.</p>
-        <div className="row"><button className={`btn coral mic ${live ? 'on' : ''}`} onClick={speak}><MicIcon />{live ? 'Stop listening' : 'Try speaking'}</button><Show3D st={td} load={() => begin.current()} /></div>
-        <p className="note" role="status">{msg}</p>
-        <nav className="fors" aria-label="What brings you here?"><b>I am here for</b><Go to="circles" at="match">Myself</Go><Go to="colleges">My college</Go><Go to="companies">My company</Go></nav></div>
+        <div className="row"><button className={`btn coral mic ${live ? 'on' : ''}`} onClick={speak}><MicIcon />{live ? 'Stop listening' : 'Make some noise'}</button><Show3D st={td} load={() => begin.current()} /></div>
+        <p className="note" role="status">{msg}</p></div>
     </div></section>
     <section className="act a1"><div className="in full"><Ums /></div></section>
+    <section className="act a2"><div className="in mid"><h2 className="h2">Thirty seconds is enough to begin.</h2><div className="stepup"><p>One surprise topic. A room that listens back.</p><Go className="btn coral" to="speak" at="booth">Take the stage <Arrow /></Go></div></div></section>
     <section className="act a3"><div className="in side"><h2 className="h2">Then strangers become your people.</h2><p>Connect Circles hold 10 to 12 peers. Fluency batches stop at 4. Small enough that somebody notices when you go quiet.</p><Go className="btn lemon" to="circles" at="match">Find your circle <Arrow /></Go></div></section>
     <section className="act a4"><div className="in side"><h2 className="h2">And the room becomes a country.</h2>
       <dl className="nums"><div><dt>6,000+</dt><dd>members</dd></div><div><dt>45+</dt><dd>campuses</dd></div><div><dt>120+</dt><dd>national showcases</dd></div></dl>
@@ -65,7 +62,7 @@ function Story() {
 }
 
 function Doors() {
-  return <section className="band pink over" id="doors"><div className="headrow"><h2 className="h2" data-say>Where do you want to go?</h2><p>Every room is a page. Light one up, then step inside.</p></div><Theatre /></section>
+  return <section className="band pink over" id="doors"><div className="headrow"><h2 className="h2" data-say>Who’s walking in?</h2><p>Every room is a page. Light one up, then step inside.</p></div><Theatre /></section>
 }
 
 function Quotes() {
@@ -79,8 +76,9 @@ function Quotes() {
 export default function Home() {
   return <Page label="InteractUp home" className="home">
     <Story /><Doors />
-    <section className="band white"><div className="headrow"><h2 className="h2" data-say>Come to something</h2><Go className="btn dark" to="events">See all events <Arrow /></Go></div>
-      <ul className="plain">{events.slice(0, 3).map(e => <li key={e.id}><Go to="events" at={`e-${e.id}`}>{e.title}<Arrow /></Go></li>)}</ul></section>
+    <section className="band white"><div className="headrow"><h2 className="h2" data-say>Open right now</h2><p>Pick one. You only need to turn up.</p></div>
+      <div className="now">{events.map((e, i) => <Out key={e.title} href={e.url} className={`bubble ev e${i}`} data-up={i}><small>{e.kind}</small><h3>{e.title}</h3><p>{e.text}</p><em>{e.cta} <Arrow /></em></Out>)}</div></section>
     <Quotes />
+    <section className="band white faq"><h2 className="h2" data-say>Before you ask out loud</h2><div>{faq.map(([q, a]) => <details key={q} name="faq"><summary>{q}<i /></summary><p>{a}</p></details>)}</div></section>
   </Page>
 }

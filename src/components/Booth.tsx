@@ -10,13 +10,14 @@ import type { Room } from '../stage/Hall'
 import { usePlaying, useScene } from '../lib/scene'
 import { applause } from '../lib/sound'
 import { stamp } from '../lib/pass'
-import { addLog, readLog } from '../lib/speeches'
 
 type State = 'ready' | 'asking' | 'count' | 'live' | 'type' | 'done'
 const SECS = 30
 const rooms: [Room, string][] = [[4, '4 friends'], [12, 'A circle of 12'], [120, 'Full hall']]
 /** A dare arrives in the link: the topic and the score to beat. */
 const readDare = () => { const q = new URLSearchParams(location.search || location.hash.split('?')[1] || ''), t = (q.get('dare') ?? '').trim().slice(0, 120), s = Number(q.get('score')); return t ? { t, s: Number.isFinite(s) ? Math.min(100, Math.max(0, Math.round(s))) : 0 } : null }
+type Log = { d: string; s: number; w: number | null }
+const readLog = (): Log[] => { try { return JSON.parse(localStorage.getItem('iu-voice') ?? '[]') } catch { return [] } }
 
 export function Booth() {
   const [dare] = useState(readDare), [room, setRoom] = useState<Room>(12), [kept, setKept] = useState<number | null>(null)
@@ -35,7 +36,7 @@ export function Booth() {
   const finish = useCallback((r: Result) => {
     setRes(r); setSt('done'); if (r.words >= 5) stamp('speak')
     const h = hall.current; if (h) { setKept(r.typed || !h.kept ? null : h.kept); if (r.words >= 5) { h.finish(r.score / 100); applause(h.room, r.score / 100) } else h.act = 'idle' }
-    if (r.words >= 5) setLog(addLog({ d: new Date().toLocaleDateString('en-CA'), s: r.score, w: r.wpm, f: r.fillN }))
+    if (r.words >= 5) { const l = [...readLog(), { d: new Date().toLocaleDateString('en-CA'), s: r.score, w: r.wpm }].slice(-30); try { localStorage.setItem('iu-voice', JSON.stringify(l)) } catch {} setLog(l) }
   }, [])
   const end = useCallback(() => {
     const r = run.current; if (!r.live) return
@@ -93,7 +94,7 @@ export function Booth() {
         {!!res.fill.length && <p className="caught">Caught: {res.fill.map(([f, c]) => <span key={f} className="um">{f}{c > 1 ? ` × ${c}` : ''}</span>)}</p>}
         {note && <p className="note">{note}</p>}
         {res.text && <details><summary>What we heard<i /></summary><p>{res.text}</p></details>}
-        <p className="logline">{log.length ? `${log.length} ${log.length === 1 ? 'attempt' : 'attempts'} on ${days} ${days === 1 ? 'day' : 'days'}. Best score: ${best}. Saved only on this device. ` : ''}{log.length > 1 && <Go to="practice" at="progress">Compare your first and latest</Go>}</p>
+        <p className="logline">{log.length ? `${log.length} ${log.length === 1 ? 'attempt' : 'attempts'} on ${days} ${days === 1 ? 'day' : 'days'}. Best score: ${best}. Saved only on this device.` : ''}</p>
         <div className="row"><button className="btn dark" onClick={() => again(true)}>Try it again</button><button className="btn lineDark" onClick={() => again(false)}>New topic</button><Go className="btn lineDark" to="circles" at="ring">Practise with people</Go></div></div>
     </div></section>}
   </>

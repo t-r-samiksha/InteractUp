@@ -1,24 +1,5 @@
 {
-  "redirects": [
-    {
-      "source": "/people",
-      "destination": "/about",
-      "permanent": false
-    }
-  ],
   "rewrites": [
-    {
-      "source": "/about",
-      "destination": "/about.html"
-    },
-    {
-      "source": "/events",
-      "destination": "/events.html"
-    },
-    {
-      "source": "/practice",
-      "destination": "/practice.html"
-    },
     {
       "source": "/speak",
       "destination": "/speak.html"
@@ -38,6 +19,10 @@
     {
       "source": "/companies",
       "destination": "/companies.html"
+    },
+    {
+      "source": "/people",
+      "destination": "/people.html"
     },
     {
       "source": "/((?!assets/|media/|api/).*)",

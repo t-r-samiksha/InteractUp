@@ -19,6 +19,8 @@ export const perks = [
   ['Certificate of tenure', 'Formal recognition at the end of your term, with a verifiable code.'],
   ['Letter of recommendation', "From the founder's office, based on your performance, initiative and appreciation standing."],
   ['Alumni guild', 'Lifetime access to the executive alumni directory, mentors and mixers.'],
+  ['Board share programme', 'A yearly distribution for 20 years after your tenure, based on appreciation points and standing.'],
+  ['Community fund', 'Built through the year and shared at the end of tenure in proportion to contribution.'],
   ['Milestone unlocks', 'Founder grants, speaker fellowships and global roundtables open up as milestones are reached.'],
 ]
 export const conduct = [
@@ -41,15 +43,14 @@ export const fame = [
   ['Equal Expression Fellowship', 'Free speech and English fluency coaching for 850+ students from small-town colleges.', 'Community outreach'],
   ['Corporate Leaders Fireside & Casing Conclave', 'Casing masterclasses and boardroom simulations with industry directors and McKinsey and BCG alumni.', 'Mentorship'],
 ]
-export const costs = [
-  ['Joining, events and most circles', 'Free'],
-  ['LinkedIn Personal Branding circle', '₹2,500 for lifetime access'],
-  ['New Delhi immersion for colleges', 'From ₹3,000 a student a day'],
-]
 export const quotes = [
   { q: 'I shook every time a professor called my name. Four weeks at InteractUp completely rewired my confidence.', n: 'Arjun S.', r: 'Postgraduate Fellow, Class of 2026' },
   { q: 'Most college clubs are about ego and hierarchy. InteractUp is the complete opposite. People genuinely cheer for your growth.', n: 'Rhea K.', r: 'Undergraduate Leader, Delhi Chapter' },
   { q: 'The Connect Circles saved my mental health during placement season.', n: 'Tanvi M.', r: 'Core Committee Member' },
+]
+export const news = [
+  ['Fluency batches: Monday and Wednesday slots open', 'Mrs. Shweta Shukla opened 2 more places in her impromptu speaking batches, capped at 4 people.', 'https://forms.gle/SZy3e6jAoV2F4b1NA', 'Book a slot'],
+  ['Connect Circle Bangalore meetup', 'An offline mixer for students and professionals across all streams: referrals, CV feedback and real support.', 'https://forms.gle/VrsZXdP883nYTSEh6', 'Request an invite'],
 ]
 export type Shot = { f: string; c: 'Talks' | 'Battles' | 'Workshops' | 'Reels'; t: string; d: string; video?: boolean }
 export const shots: Shot[] = [
@@ -74,7 +75,7 @@ export const shots: Shot[] = [
   { f: 'mock_press_rahul', c: 'Reels', t: 'Mock press: politician round', d: 'A role-played press conference under tough questions.', video: true },
 ]
 export const faq = [
-  ['How can I practise public speaking for free?', 'Start in the 30-second booth on the Practice page. Then join the weekly fluency batches, turncoat debates, extempore battles and international meets. All of them are free.'],
+  ['How can I practise public speaking for free?', 'Start in the 30-second booth on this site. Then join the weekly fluency batches, turncoat debates, extempore battles and international meets. All of them are free.'],
   ['Can people outside India join?', 'Yes. Next to 45+ campus chapters in India, InteractUp International runs monthly online meets and open speaking cohorts across time zones.'],
   ['How does this help with stage fear?', 'You move up gently: a supportive Connect Circle first, then JAM, debate, mock press, storytelling and theatre, with feedback on pace and filler words at each step.'],
   ['How do universities or companies partner?', 'Universities launch an official chapter for competitions, research, internships and delegations. Companies work with us on events, youth engagement, market research and pan-India audits.'],

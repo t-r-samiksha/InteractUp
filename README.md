@@ -10,21 +10,15 @@ InteractUp helps people go from nervous to heard, so the website does the same t
 
 | Page | Interactive parts |
 | --- | --- |
-| Home | What InteractUp is, a short 3D story, a pop-the-filler-words game, a cutaway theatre where every room is a page |
-| About | Who it is for, how it works, what it costs, the core committee, volunteering, common questions, contact |
-| Events | Six kinds of event with who, when, cost and how to join, then a first-person walk through a museum of past events |
-| Practice | The way in to Speak and the Open Floor, plus My progress: first speech beside the latest, first-month plan, stamps |
-| Speak | Solo practice in front of a 3D audience of 4, 12 or 120 that reacts to your voice, an explained score, a voiceprint poster, a dare link for a friend, certificate levels, a LinkedIn post builder |
+| Home | A 3D story in five scenes, a pop-the-filler-words game, a cutaway theatre where every room is a page |
+| Speak | Solo practice in front of a 3D audience of 4, 12 or 120 that reacts to your voice, an explained score, a voiceprint poster, a dare link for a friend, the streak ladder, a LinkedIn post builder |
 | Open Floor | A first-person hall with five AI people. Talk to any of them, win a debate, join a group discussion with feedback, or tell a story together |
-| Circles | Three questions that match you to a circle and write your first month, a draggable ring of 13 circles, the learning timer, an elevator pitch in a lift that climbs only while you talk |
+| Circles | Three questions that fill a circle of seats and match you, a draggable ring of 13 circles, the learning timer, an elevator pitch in a lift that climbs only while you talk |
 | Colleges | Blind Commander: guide a blindfolded teammate by voice, buttons or arrow keys. Then a New Delhi immersion planner with a live cost |
 | Companies | Mystery shopper: find five problems in a 3D shop. The findings start your project brief |
+| People | A first-person walk through a museum of past events, the core committee, volunteering, news |
 
-Circles are groups you stay in. Events are things you turn up to once. Each is described in one place only.
-
-The site stands on its own and does not link to the current InteractUp website. Joining, event dates and certificate checks open WhatsApp or InteractUp's own Google Forms. There are no accounts: My progress is kept on the visitor's device. InteractUp has not published upcoming dates, so the site asks people to request the next one.
-
-Site map, in the footer and the phone menu, opens the theatre from any page.
+The Map button in the header opens the theatre from any page.
 
 In the museum, scroll or use the left and right arrow keys to walk, and drag to look around. There are 19 posters and clips in four halls. "Show as a list" gives the same pieces without the walk.
 
@@ -32,7 +26,7 @@ The lift has three questions and 60 seconds. You can type instead of talking. At
 
 On the Open Floor, tap the floor or use the arrow keys to walk, and drag to look around. Speak or type to anyone. In a debate you get three turns, and people cross the floor only when you give them a reason. In a group discussion you speak four times, then see how often you gave reasons, built on others and brought people in. In the story relay you and the five take turns adding a line, and you can copy the finished story. The five people are invented AI characters, and the page says so. They use the same AI as Mika and have written replies for when it is off.
 
-A velvet curtain opens between pages as you scroll, so the site reads as one night on stage. Five activities around the site each earn a stamp, and all five unlock a poster. Stamps and scores stay on the visitor's device. Dare links carry the topic and the score, which is not verified.
+A velvet curtain opens between pages as you scroll, so the site reads as one night on stage. One activity on each page earns a stamp, and five stamps unlock a poster. Stamps and scores stay on the visitor's device. Dare links carry the topic and the score, which is not verified.
 
 The audience reacts to how loud and steady the voice is, and to filler words the browser recognises. It does not judge meaning.
 
@@ -59,7 +53,7 @@ npm install
 npm run dev
 ```
 
-`npm run build` makes the site in `dist/` and writes the text of all nine pages into their HTML (`scripts/prerender.mjs`). `npm run build:single` makes one offline HTML file in `dist-single/`.
+`npm run build` makes the site in `dist/` and writes the text of all seven pages into their HTML (`scripts/prerender.mjs`). `npm run build:single` makes one offline HTML file in `dist-single/`.
 
 To try the AI locally, copy `.env.example` to `.env`, add your `GROQ_API_KEY` and run `npm run dev`.
 
@@ -75,12 +69,12 @@ The microphone needs HTTPS, which Vercel provides.
 
 ```
 Browser
-  nine HTML pages   text and styles are already inside, readable before any script
+  seven HTML pages  text and styles are already inside, readable before any script
   scene pictures    stand in for each 3D scene until it is ready
   app               React, the router, Mika
   pages             each one is its own file, fetched when needed
   3D scenes         fetched near the screen, removed when you leave. The two games wait for Play
-  service worker    keeps all nine pages on the device after one visit (public/sw.js)
+  service worker    keeps all seven pages on the device after one visit (public/sw.js)
         |
 Vercel edge         hashed files cached for a year, pictures for a week
         |
@@ -91,7 +85,7 @@ Groq                no answer? Mika uses the answers built into the page
 
 - **Slow or metered internet.** Pages show text and pictures, and 3D downloads only when you press "Show in 3D". Every activity on the Open Floor works without it. Clips do not play by themselves, pages are not fetched ahead, and museum pictures load a few steps in front of you.
 - **Simple phones.** `src/lib/device.ts` reads what the device reports and watches real frame times. Phones get 3D without reflections, and weak devices also lose shadows, with fewer pixels and about 30 pictures a second. Scrolling stays at full speed.
-- **No connection.** After one visit all nine pages work, including ones you never opened, and a note says you are offline. If the AI does not answer in time, written replies take over. If a page file cannot load, there is a way to try again.
+- **No connection.** After one visit all seven pages work, including ones you never opened, and a note says you are offline. If the AI does not answer in time, written replies take over. If a page file cannot load, there is a way to try again.
 - **Every screen.** Sizes follow the visitor's own text size and grow together on large monitors. Checked from 320 to 3440 pixels wide, and on phones held sideways.
 
 ## Built with
@@ -104,6 +98,6 @@ React, TypeScript, Vite, Three.js, GSAP, Lenis, the Groq API and the Archivo var
 - With the AI on, what you say to Mika or to the people on the Open Floor is sent to Groq to write the reply. The site does not save it.
 - Speech to text works best in Chrome and Edge. Other browsers can use the typed version.
 - People who prefer reduced motion get a still version.
-- Forms open WhatsApp with the message filled in.
+- Forms open WhatsApp with the message filled in. Login, Streak Arena and certificate checks link to the official site.
 - Figures, names, photos, posters and clips come from InteractUp's public website. Clips are shortened to 45 seconds.
 - Map outline: [@svg-maps/india](https://www.npmjs.com/package/@svg-maps/india), CC BY 4.0.
