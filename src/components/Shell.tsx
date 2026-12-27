@@ -2,11 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import { Go, Out } from '../lib/router'
 import { lenis } from '../lib/motion'
 import { stamps, usePass } from '../lib/pass'
-import { instagram, linkedin, media, official, phone, wa } from '../data/links'
+import { instagram, linkedin, media, phone, wa } from '../data/links'
 import { Mark } from './Bits'
 import { Pass } from './Next'
 
-const menu = [['speak', 'Speak'], ['floor', 'Open Floor'], ['circles', 'Circles'], ['colleges', 'Colleges'], ['companies', 'Companies'], ['people', 'People']]
+const menu = [['speak', 'Speak'], ['floor', 'Open Floor'], ['circles', 'Circles'], ['colleges', 'Colleges'], ['companies', 'Companies'], ['about', 'About']]
 
 export function Header({ page, onPass, onMap }: { page: string; onPass: () => void; onMap: () => void }) {
   const got = usePass()
@@ -32,9 +32,9 @@ export function Footer() {
     <div className="end">
       <div className="endlogo"><img src={media('logo.webp')} alt="InteractUp logo: a speaker's podium and two speech bubbles" width="240" height="200" loading="lazy" decoding="async" /><p>A registered national-level NGO helping young people speak, lead and grow.</p></div>
       <nav aria-label="Footer"><b>Explore</b>{menu.map(([p, n]) => <Go key={p} to={p}>{n}</Go>)}</nav>
-      <nav aria-label="Members"><b>Members</b><Out href={`${official}/streak`}>Streak Arena and certificates</Out><Out href={official}>Team login</Out><Go to="people" at="volunteer">Volunteer</Go><button className="flink" onClick={() => dispatchEvent(new Event('mika'))}>Talk to Mika</button></nav>
+      <nav aria-label="Members"><b>Members</b><Go to="speak" at="ladder">Certificates</Go><Go to="about" at="volunteer">Volunteer</Go><button className="flink" onClick={() => dispatchEvent(new Event('mika'))}>Talk to Mika</button></nav>
       <nav aria-label="Contact"><b>Say hello</b><Out href={wa('Hi InteractUp! I have a question.')}>WhatsApp {phone}</Out><Out href={linkedin}>LinkedIn</Out><Out href={instagram}>Instagram</Out></nav>
     </div>
-    <p className="fine">© 2026 InteractUp Community. A concept redesign made for the InteractUp Nexus National Hackathon. The official site is <Out href={official}>interactup.in</Out>. Map outline: @svg-maps/india, CC BY 4.0.</p>
+    <p className="fine">© 2026 InteractUp Community. A concept redesign made for the InteractUp Nexus National Hackathon, not the official site. Map outline: @svg-maps/india, CC BY 4.0.</p>
   </footer>
 }

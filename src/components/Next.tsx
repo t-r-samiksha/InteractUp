@@ -11,8 +11,8 @@ const story: Record<string, { to: string; line: string; cta: string }> = {
   floor: { to: 'circles', line: 'They listened. Now find your people.', cta: 'Meet the circles' },
   circles: { to: 'colleges', line: 'One circle can wake up a whole campus.', cta: 'Go to campus' },
   colleges: { to: 'companies', line: 'Then the real world needs a hand.', cta: 'See the real work' },
-  companies: { to: 'people', line: 'And behind every stage, there are people.', cta: 'Meet them' },
-  people: { to: 'home', line: 'Somewhere, somebody nervous is walking in.', cta: 'Back to the start' },
+  companies: { to: 'about', line: 'And behind every stage, there are people.', cta: 'Meet them' },
+  about: { to: 'home', line: 'Somewhere, somebody nervous is walking in.', cta: 'Back to the start' },
 }
 /** The velvet curtain between chapters. It opens as you scroll. */
 export function Next({ page }: { page: string }) {

@@ -16,7 +16,7 @@ InteractUp helps people go from nervous to heard, so the website does the same t
 | Circles | Three questions that fill a circle of seats and match you, a draggable ring of 13 circles, the learning timer, an elevator pitch in a lift that climbs only while you talk |
 | Colleges | Blind Commander: guide a blindfolded teammate by voice, buttons or arrow keys. Then a New Delhi immersion planner with a live cost |
 | Companies | Mystery shopper: find five problems in a 3D shop. The findings start your project brief |
-| People | A first-person walk through a museum of past events, the core committee, volunteering, news |
+| About | The mission, five impact numbers, what each group gets, the core committee, a first-person walk through a museum of past events, volunteering, news |
 
 The Map button in the header opens the theatre from any page.
 
@@ -98,6 +98,6 @@ React, TypeScript, Vite, Three.js, GSAP, Lenis, the Groq API and the Archivo var
 - With the AI on, what you say to Mika or to the people on the Open Floor is sent to Groq to write the reply. The site does not save it.
 - Speech to text works best in Chrome and Edge. Other browsers can use the typed version.
 - People who prefer reduced motion get a still version.
-- Forms open WhatsApp with the message filled in. Login, Streak Arena and certificate checks link to the official site.
+- Forms open WhatsApp with the message filled in. Certificate checks open WhatsApp too. The site does not link to the current InteractUp website.
 - Figures, names, photos, posters and clips come from InteractUp's public website. Clips are shortened to 45 seconds.
 - Map outline: [@svg-maps/india](https://www.npmjs.com/package/@svg-maps/india), CC BY 4.0.

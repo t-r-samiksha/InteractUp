@@ -9,13 +9,15 @@ import { Offline, Safe } from './components/Safe'
 import { saver } from './lib/device'
 import Home from './pages/Home'
 
-const load = { speak: () => import('./pages/Speak'), floor: () => import('./pages/Floor'), circles: () => import('./pages/Circles'), colleges: () => import('./pages/Colleges'), companies: () => import('./pages/Companies'), people: () => import('./pages/People') }
-const pages: Record<string, React.ComponentType> = { home: Home, speak: lazy(load.speak), floor: lazy(load.floor), circles: lazy(load.circles), colleges: lazy(load.colleges), companies: lazy(load.companies), people: lazy(load.people) }
+const load = { speak: () => import('./pages/Speak'), floor: () => import('./pages/Floor'), circles: () => import('./pages/Circles'), colleges: () => import('./pages/Colleges'), companies: () => import('./pages/Companies'), about: () => import('./pages/About') }
+const pages: Record<string, React.ComponentType> = { home: Home, speak: lazy(load.speak), floor: lazy(load.floor), circles: lazy(load.circles), colleges: lazy(load.colleges), companies: lazy(load.companies), about: lazy(load.about) }
 /** Fetches a page's file and puts it in place, so it can be drawn without a gap. */
 export const warm = async (p: string) => { const f = load[p as keyof typeof load]; if (f) pages[p] = (await f()).default }
-export const titles: Record<string, string> = { home: 'InteractUp: find your voice', speak: 'Speak for 30 seconds | InteractUp', floor: 'The Open Floor | InteractUp', circles: 'Find your circle | InteractUp', colleges: 'For colleges | InteractUp', companies: 'For companies | InteractUp', people: 'People and events | InteractUp' }
-const names: Record<string, string> = { home: 'InteractUp', speak: 'Speak', floor: 'Open Floor', circles: 'Circles', colleges: 'Colleges', companies: 'Companies', people: 'People' }
-export const known = (p: string) => (pages[p] ? p : 'home')
+export const titles: Record<string, string> = { home: 'InteractUp: find your voice', speak: 'Speak for 30 seconds | InteractUp', floor: 'The Open Floor | InteractUp', circles: 'Find your circle | InteractUp', colleges: 'For colleges | InteractUp', companies: 'For companies | InteractUp', about: 'About | InteractUp' }
+const names: Record<string, string> = { home: 'InteractUp', speak: 'Speak', floor: 'Open Floor', circles: 'Circles', colleges: 'Colleges', companies: 'Companies', about: 'About' }
+/** Older addresses still work. */
+const moved: Record<string, string> = { people: 'about' }
+export const known = (p: string) => (pages[p] ? p : moved[p] ?? 'home')
 
 /** Jumps to an anchor and keeps it in place while images above it load. Lets go the moment the visitor scrolls. */
 function hold(anchor: string) {
@@ -69,6 +71,7 @@ export default function App() {
   }, [page, curtain])
 
   useEffect(() => {
+    if (moved[read()]) history.replaceState(null, '', href(known(read())))
     const back = () => { const p = known(read()); if (p !== now.current) show(p, undefined, false) }
     const key = (e: KeyboardEvent) => { const t = e.target as HTMLElement; if (((e.metaKey || e.ctrlKey) && e.key === 'k') || (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(t.tagName))) { e.preventDefault(); dispatchEvent(new Event('mika')) } }
     addEventListener('popstate', back); addEventListener('hashchange', back); addEventListener('keydown', key)

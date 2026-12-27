@@ -16,7 +16,7 @@ if (!empty.test(base)) throw new Error('index.html has no empty root')
 const sheet = base.match(/<link rel="stylesheet"[^>]*href="(\/assets\/index-[^"]+\.css)">/), css = readFileSync('dist' + sheet[1], 'utf8')
 const page0 = base.replace(sheet[0], () => `<style>${css}#root[data-page] .band:nth-of-type(n+2),#root[data-page] .next,#root[data-page] .foot,#root[data-page] .story~*{content-visibility:auto;contain-intrinsic-size:auto 50rem}</style>`).replace('<script type="module"', '<script type="module" fetchpriority="low"')
 const files = readdirSync('dist/assets'), chunk = n => files.find(f => new RegExp(`^${n}-[\\w-]+\\.js$`).test(f))
-const names = { speak: 'Speak', floor: 'Floor', circles: 'Circles', colleges: 'Colleges', companies: 'Companies', people: 'People' }, scenes = new Set(readdirSync('src/stage').map(f => f.replace('.ts', '')))
+const names = { speak: 'Speak', floor: 'Floor', circles: 'Circles', colleges: 'Colleges', companies: 'Companies', about: 'About' }, scenes = new Set(readdirSync('src/stage').map(f => f.replace('.ts', '')))
 const pageChunk = {}
 // Floor is both a page and a scene, so tell them apart by what is inside
 for (const [p, n] of Object.entries(names)) pageChunk[p] = files.filter(f => f.startsWith(`${n}-`) && f.endsWith('.js')).find(f => !scenes.has(n) || /openfloor/.test(readFileSync(`dist/assets/${f}`, 'utf8'))) ?? chunk(n)

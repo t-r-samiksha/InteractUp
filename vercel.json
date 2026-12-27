@@ -1,4 +1,11 @@
 {
+  "redirects": [
+    {
+      "source": "/people",
+      "destination": "/about",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/speak",
@@ -21,8 +28,8 @@
       "destination": "/companies.html"
     },
     {
-      "source": "/people",
-      "destination": "/people.html"
+      "source": "/about",
+      "destination": "/about.html"
     },
     {
       "source": "/((?!assets/|media/|api/).*)",

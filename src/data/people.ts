@@ -19,7 +19,6 @@ export const perks = [
   ['Certificate of tenure', 'Formal recognition at the end of your term, with a verifiable code.'],
   ['Letter of recommendation', "From the founder's office, based on your performance, initiative and appreciation standing."],
   ['Alumni guild', 'Lifetime access to the executive alumni directory, mentors and mixers.'],
-  ['Board share programme', 'A yearly distribution for 20 years after your tenure, based on appreciation points and standing.'],
   ['Community fund', 'Built through the year and shared at the end of tenure in proportion to contribution.'],
   ['Milestone unlocks', 'Founder grants, speaker fellowships and global roundtables open up as milestones are reached.'],
 ]
@@ -29,8 +28,16 @@ export const conduct = [
   ['Daily updates, honest ones', 'Tell your lead what you did today, even if it was nothing, and give notice before 2 or 3 days away.'],
   ['You can always appeal', 'Take it to the Admin, President or Secretary. If a point was given in error it is revoked and your score restored.'],
 ]
+export const mission = 'InteractUp was founded with a clear mission: end stage fear, replace business-card networking with real trust, and help students in every stream, working professionals and builders across India grow.'
+/** As published by InteractUp. Number, what it counts, the detail. */
 export const metrics = [
-  ['6,000+', 'community members'], ['45+', 'campus chapters and reach'], ['120+', 'national speaking and debate showcases'], ['15,000+', 'connections made'], ['98%', 'report more confidence within 3 speaking cohorts'],
+  ['6,000+', 'community members', 'Across 45+ institutions and cities'], ['45+', 'campus chapters', 'Universities and colleges in every discipline'], ['120+', 'national showcases', 'Impromptu and parliamentary debate formats'],
+  ['15,000+', 'connections made', 'With no business cards involved'], ['98%', 'report more confidence', 'Within their first 3 speaking cohorts'],
+]
+export const gains = [
+  ['Students', 'Leadership and future-ready skills, CV and interview practice, live projects, internships, freelancing and volunteering.'],
+  ['Working professionals', 'Meetups online and in cities, groups for each field, a saving and investment community, and project or freelance work.'],
+  ['Founders and builders', 'Funding opportunities, startup summits, pitching competitions, and people in India and abroad to test an idea with.'],
 ]
 export const pillars = [
   ['Speak without a script', 'Two-minute surprise topics and kind, structured feedback replace rehearsed speeches.'],

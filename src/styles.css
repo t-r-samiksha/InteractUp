@@ -294,3 +294,12 @@ body.playing .mfab{opacity:0;pointer-events:none;transform:translateY(1.25rem)}.
 .tale .full{max-height:min(15rem,34svh);overflow:auto;font-size:1.12rem;line-height:1.5}.tale .yours{background:linear-gradient(transparent 58%,var(--lemon) 58%)}
 @media(max-width:53.75em){.gd{grid-template-columns:1fr 1fr}.fdock.roam .acts{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-1.1rem;padding-inline:1.1rem}.fdock.roam .acts .btn{flex:none}}
 @media(max-height:30em) and (orientation:landscape){.gd{gap:.3rem}.gd div{padding:.35rem .6rem}.gd dt{font-size:1.3rem}.gd dd{font-size:.78rem}.fdock.card h2{font-size:1.25rem}.fdock.roam{gap:.5rem}.who5 span{display:none}}
+
+/* about */
+.abouthero{min-height:88svh;display:flex;flex-direction:column;justify-content:center;gap:1.75rem;padding-top:clamp(7.5rem,15vh,11rem)}.abouthero>*{width:100%}.abouthero .h1{padding-right:max(0px,100% - 15ch)}.abouthero .lead{padding-right:max(0px,100% - 60ch);max-width:82.5rem}
+#numbers .metrics dt{font-variant-numeric:tabular-nums}#numbers .metrics dd b{font-size:1.3125rem}
+.gains{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem clamp(1.5rem,4vw,3.75rem);margin-top:3rem!important}.gains>div{border-top:3px solid var(--coral);padding-top:1.25rem}.gains h3{font-size:clamp(1.5625rem,2.4vw,2.25rem);line-height:1.05}.gains p{margin-top:.75rem;font-size:1.125rem}
+.plainnews article{grid-template-columns:1fr auto}
+.certcheck{margin-top:2.25rem;padding-top:1.75rem;border-top:2px solid var(--wine)}.certcheck .row{max-width:44rem}.certcheck label{font-weight:700;font-size:1.25rem;display:block;margin-bottom:.625rem}.certcheck input{flex:1 1 14rem;min-width:0}.lemonbg .certcheck .sub{margin-top:.75rem;padding:0}
+@media(max-width:53.75em){.gains,.plainnews article{grid-template-columns:1fr}.abouthero{min-height:0}}
+#numbers .metrics{column-gap:clamp(1.5rem,4vw,4rem)}@media(min-width:53.8125em){#numbers .metrics>div:nth-child(-n+2) dt{font-size:clamp(4rem,10.4vw,10.75rem)}#numbers .metrics>div:nth-child(n+3) dt{font-size:clamp(2.75rem,5.7vw,6rem)}}

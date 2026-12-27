@@ -4,6 +4,6 @@ export const map = [
   { id: 'shop', x: -6.3, y: 0, w: 3.8, h: 2.9, wall: 0xff4b33, to: 'companies', at: undefined, name: 'Shop floor', who: 'Companies and brands', d: 'Spot what is wrong in this shop, then hand your own problem to a trained student team.', c: 'Start the audit' },
   { id: 'stage', x: -2.3, y: 0, w: 4.6, h: 6.05, wall: 0x7a1a3c, to: 'speak', at: undefined, name: 'Main stage', who: 'Anyone with a shaky voice', d: 'A surprise topic, thirty seconds and an audience that reacts to how you speak.', c: 'Walk on stage' },
   { id: 'campus', x: 2.5, y: 3.15, w: 3.8, h: 2.9, wall: 0xf3e84a, to: 'colleges', at: undefined, name: 'Campus', who: 'Colleges', d: 'Lead a blindfolded teammate across the room. Then plan the full version for your students.', c: 'Take command' },
-  { id: 'museum', x: 2.5, y: 0, w: 3.8, h: 2.9, wall: 0xb42e55, to: 'people', at: 'wall', name: 'Museum', who: 'The curious', d: 'Walk past the talks, battles and workshops that already happened here.', c: 'Step inside' },
+  { id: 'museum', x: 2.5, y: 0, w: 3.8, h: 2.9, wall: 0xb42e55, to: 'about', at: 'wall', name: 'Museum', who: 'The curious', d: 'Walk past the talks, battles and workshops that already happened here.', c: 'Step inside' },
   { id: 'lift', x: 6.5, y: 0, w: 1.75, h: 6.05, wall: 0x2b0616, to: 'circles', at: 'startup', name: 'Lift', who: 'Founders', d: 'You, an investor and sixty seconds. The lift only climbs while you are talking.', c: 'Press the button' },
 ] as const
