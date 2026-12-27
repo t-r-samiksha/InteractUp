@@ -19,6 +19,7 @@ export function Theatre({ done }: { done?: () => void }) {
     <div className="thstage"><canvas ref={cv} className={ok === 'on' ? 'in' : ''} aria-hidden="true" />
       <div ref={rooms} className={`throoms ${ok === 'on' ? '' : 'plain'}`}>{map.map((r, k) => <button key={r.id} className={k === i ? 'on' : ''} onPointerEnter={e => e.pointerType === 'mouse' && light(k)} onFocus={() => light(k)} onPointerDown={e => { (e.currentTarget as HTMLElement).dataset.was = String(now.current === k) }} onClick={e => { const t = (e.nativeEvent as PointerEvent).pointerType === 'touch'; if (t && e.currentTarget.dataset.was !== 'true') { light(k); return } enter(k) }} aria-label={`${r.name}, for ${r.who.toLowerCase()}`}><span>{r.name}</span></button>)}</div></div>
     <div className="thcard" ref={card}><h3>{m.who}</h3><p>{m.d}</p><button className="btn dark" onClick={() => enter(i)}>{m.c} <Arrow /></button></div>
+    <p className="thmore">There is a crowd out front too. <button className="link" onClick={() => { done?.(); go('floor') }}>Join them on the Open Floor</button></p>
   </div>
 }
 export function MapDialog({ open, close }: { open: boolean; close: () => void }) {

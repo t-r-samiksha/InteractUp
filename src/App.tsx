@@ -9,10 +9,10 @@ import { Offline, Safe } from './components/Safe'
 import { saver } from './lib/device'
 import Home from './pages/Home'
 
-const load = { speak: () => import('./pages/Speak'), circles: () => import('./pages/Circles'), colleges: () => import('./pages/Colleges'), companies: () => import('./pages/Companies'), people: () => import('./pages/People') }
-const pages: Record<string, React.ComponentType> = { home: Home, speak: lazy(load.speak), circles: lazy(load.circles), colleges: lazy(load.colleges), companies: lazy(load.companies), people: lazy(load.people) }
-const titles: Record<string, string> = { home: 'InteractUp: find your voice', speak: 'Speak for 30 seconds | InteractUp', circles: 'Find your circle | InteractUp', colleges: 'For colleges | InteractUp', companies: 'For companies | InteractUp', people: 'People and events | InteractUp' }
-const names: Record<string, string> = { home: 'InteractUp', speak: 'Speak', circles: 'Circles', colleges: 'Colleges', companies: 'Companies', people: 'People' }
+const load = { speak: () => import('./pages/Speak'), floor: () => import('./pages/Floor'), circles: () => import('./pages/Circles'), colleges: () => import('./pages/Colleges'), companies: () => import('./pages/Companies'), people: () => import('./pages/People') }
+const pages: Record<string, React.ComponentType> = { home: Home, speak: lazy(load.speak), floor: lazy(load.floor), circles: lazy(load.circles), colleges: lazy(load.colleges), companies: lazy(load.companies), people: lazy(load.people) }
+const titles: Record<string, string> = { home: 'InteractUp: find your voice', speak: 'Speak for 30 seconds | InteractUp', floor: 'The Open Floor | InteractUp', circles: 'Find your circle | InteractUp', colleges: 'For colleges | InteractUp', companies: 'For companies | InteractUp', people: 'People and events | InteractUp' }
+const names: Record<string, string> = { home: 'InteractUp', speak: 'Speak', floor: 'Open Floor', circles: 'Circles', colleges: 'Colleges', companies: 'Companies', people: 'People' }
 const known = (p: string) => (pages[p] ? p : 'home')
 
 /** Jumps to an anchor and keeps it in place while images above it load. Lets go the moment the visitor scrolls. */

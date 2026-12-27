@@ -8,6 +8,7 @@ import { phone } from './links'
 export const spots = {
   home: { page: 'home', at: undefined, label: 'the front page' },
   booth: { page: 'speak', at: 'booth', label: 'the 30-second booth' },
+  floor: { page: 'floor', at: undefined, label: 'the Open Floor, a hall of AI people to talk and debate with' },
   ladder: { page: 'speak', at: 'ladder', label: 'the streak ladder' },
   post: { page: 'speak', at: 'post', label: 'the LinkedIn post builder' },
   match: { page: 'circles', at: 'match', label: 'the circle match' },
@@ -30,6 +31,7 @@ export type Spot = keyof typeof spots
 export type Note = { id: string; k: string; say: string; go?: Spot; next?: string[] }
 /** What Mika knows by heart. `k` holds the words people use when they mean this. */
 export const notes: Note[] = [
+  { id: 'floor', k: 'hall floor debate argue debating argument strangers characters', say: 'The Open Floor is a hall with five AI people in it. Walk up and talk to any of them, or pick a side and try to win the room.', go: 'floor', next: ['Take me there', 'Practise an interview'] },
   { id: 'fear', k: 'scared afraid fear nervous anxiety anxious shy stage fright confidence confident shaking freeze blank introvert panic', say: 'Almost everyone here started that way. Begin alone in the 30-second booth, where nobody is watching. Then try a fluency batch: only 4 people, and free.', go: 'booth', next: ['Tell me about fluency batches', 'Practise an interview'] },
   { id: 'what', k: 'interactup about ngo organisation organization mission what do does purpose', say: 'InteractUp is a registered national NGO and a free community where students and professionals practise speaking, work on real projects and make real friends. It has 6,000+ members and reaches 45+ campuses.', go: 'circles', next: ['How do I join?', 'Show me around'] },
   { id: 'contact', k: 'contact phone whatsapp number email reach message call talk human person', say: `The quickest way to a human is WhatsApp, on ${phone}. The link is at the bottom of every page.`, next: ['How do I join?'] },

@@ -16,6 +16,7 @@ class Talk {
   mouth = 0
   on = false
   private run = 0; private dumb = false
+  private tone = { pitch: 1.18, rate: 1.04 }
   private text = ''; private from = 0; private pos = 0; private cap = 0
   private pick() {
     const all = speechSynthesis.getVoices(), en = all.filter(v => v.lang.startsWith('en'))
@@ -23,7 +24,8 @@ class Talk {
   }
   stop() { this.run++; this.on = false; this.mouth = 0; try { speechSynthesis.cancel() } catch {} }
   /** Resolves true if it got to the end, false if it was interrupted. */
-  async say(text: string, sound: boolean, at: (chars: number) => void) {
+  async say(text: string, sound: boolean, at: (chars: number) => void, tone = { pitch: 1.18, rate: 1.04 }) {
+    this.tone = tone
     this.stop(); const me = this.run; this.on = true; this.text = text; this.pos = 0
     // Short pieces: Chrome cuts off long ones.
     const bits = text.match(/[^.!?।]+[.!?।]*\s*/g) ?? [text]; let base = 0
@@ -42,7 +44,7 @@ class Talk {
       const u = new SpeechSynthesisUtterance(b), v = this.pick(); let began = false, over = false
       if (v) { u.voice = v; u.lang = v.lang } else u.lang = 'en-IN'
       if (/[\u0900-\u097F]/.test(b)) { u.lang = 'hi-IN'; const h = speechSynthesis.getVoices().find(x => /hi[-_]IN/.test(x.lang)); if (h) u.voice = h }
-      u.pitch = 1.18; u.rate = 1.04
+      u.pitch = this.tone.pitch; u.rate = this.tone.rate
       const end = (ok: boolean) => { if (over) return; over = true; clearTimeout(late); clearTimeout(stuck); done(ok) }
       const late = setTimeout(() => { if (!began && !over) { this.dumb = me === this.run; speechSynthesis.cancel(); end(false) } }, 2500)
       const stuck = setTimeout(() => { speechSynthesis.cancel(); end(began) }, 5000 + b.length * 130)
@@ -144,6 +146,14 @@ export async function think(log: Turn[], signal: AbortSignal): Promise<Reply> {
     return out
   } catch { return plain }
 }
+
+/** The Open Floor asks the same server, in someone else's voice. Null means: use the words built into the page. */
+export async function inRoom<T>(room: object, log: Turn[], signal: AbortSignal): Promise<T | null> {
+  if (!(await awake())) { await nap(500); return null }
+  const start = log.slice(-11); while (start[0]?.role === 'assistant') start.shift()
+  try { const r = await fetch('/api/mika', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ room, messages: start.map(m => ({ role: m.role, content: m.content.slice(0, 1500) })) }), signal: AbortSignal.any([signal, AbortSignal.timeout(16000)]) }); return r.ok ? ((await r.json()) as T) : null } catch { return null }
+}
+export const urgent = (q: string) => (danger.test(q) ? help : null)
 
 /** Feedback on one practice answer, worked out only from what was said. */
 export function review(a: string, secs: number) {

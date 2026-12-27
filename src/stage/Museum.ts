@@ -3,7 +3,7 @@ import { doors, halls, LONG, pieces } from '../data/museum'
 import { media } from '../data/links'
 import { calm } from '../lib/motion'
 import { saver, weak } from '../lib/device'
-import { C, Crowd, Scene3, box, ease, mat, miniMic, rnd, sign } from './kit'
+import { C, Crowd, Scene3, box, ease, mat, miniMic, myHands, rnd, sign } from './kit'
 
 const W = 2.9, TALL = 4.3, bend = (s: number) => Math.sin(s * 0.115) * 1.9
 const at = (s: number, off = 0) => { const x = bend(s), d = Math.cos(s * 0.115) * 1.9 * 0.115, n = Math.hypot(1, d), tx = d / n, tz = -1 / n; return { x: x - tz * off, z: -s + tx * off, tx, tz, rx: -tz, rz: tx } }
@@ -59,8 +59,8 @@ export default class Museum extends Scene3 {
     box(W * 2.2, TALL, 0.2, mat(C.lemon, 0.8), 0, TALL / 2, -0.12, g); box(2.9, 2.3, 0.12, fr, 0, 2.25, 0.05, g); const yours = sign('Your night\ngoes here', 2.7, 2.1, '#2b0616', '#f3ee6b', 512); yours.position.set(0, 2.25, 0.12); g.add(yours)
     this.mic.scale.setScalar(1.25); const mq = at(LONG + 3.1); this.mic.position.set(mq.x, 0, mq.z); this.s.add(this.mic)
     // your own hands, one of them holding the ticket
-    this.s.add(this.cam); const skin = mat(0xb67a52, 0.6), cuff = mat(C.coral, 0.7), white = mat(0xffffff, 0.6)
-    for (const e of [-1, 1]) { const h = new THREE.Group(), ball = new THREE.Mesh(new THREE.SphereGeometry(0.05, 22, 18), skin), thumb = new THREE.Mesh(new THREE.CapsuleGeometry(0.016, 0.04, 6, 12), skin), arm = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.07, 0.3, 24), cuff), rim = new THREE.Mesh(new THREE.TorusGeometry(0.044, 0.009, 10, 28), white); arm.position.y = -0.185; rim.position.y = -0.04; rim.rotation.x = Math.PI / 2; ball.scale.set(0.9, 1.1, 0.85); thumb.position.set(-e * 0.04, 0.026, 0.022); thumb.rotation.z = e * 0.7; h.add(ball, thumb, arm, rim); if (e > 0) { const t = sign('ADMIT ONE', 0.2, 0.094, '#f3ee6b', '#2b0616'); t.position.set(-0.035, 0.075, 0.012); t.rotation.set(-0.25, 0.12, 0.1); h.add(t) } h.userData.e = e; this.cam.add(h); this.hands.push(h) }
+    this.s.add(this.cam)
+    this.hands = myHands(this.cam); const t = sign('ADMIT ONE', 0.2, 0.094, '#f3ee6b', '#2b0616'); t.position.set(-0.035, 0.075, 0.012); t.rotation.set(-0.25, 0.12, 0.1); this.hands[1].add(t)
     this.load()
   }
   /** Pictures load one at a time and go to the graphics card early, so nothing stutters mid-walk. */

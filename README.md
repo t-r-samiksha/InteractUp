@@ -12,6 +12,7 @@ InteractUp helps people go from nervous to heard, so the website does the same t
 | --- | --- |
 | Home | A 3D story in five scenes, a pop-the-filler-words game, a cutaway theatre where every room is a page |
 | Speak | A 3D audience of 4, 12 or 120 that follows your voice, Turncoat mode, an explained score, a voiceprint poster, a dare link for a friend, the streak ladder, a LinkedIn post builder |
+| Open Floor | A first-person hall with five AI people. Talk to any of them, or pick a side and win the room |
 | Circles | Three questions that fill a 3D circle of seats and match you, a draggable ring of 13 circles, the learning timer, an elevator pitch in a lift that climbs only while you talk |
 | Colleges | Blind Commander: guide a blindfolded teammate by voice, buttons or arrow keys. Then a New Delhi immersion planner with a live cost |
 | Companies | Mystery shopper: find five problems in a 3D shop. The findings start your project brief |
@@ -22,6 +23,8 @@ The Map button in the header opens the theatre from any page.
 In the museum, scroll or use the left and right arrow keys to walk, and drag to look around. There are 19 posters and clips in four halls. "Show as a list" gives the same pieces without the walk.
 
 The lift has three questions and 60 seconds. You can type instead of talking. At the end you can edit your words, save them as a card or send them on WhatsApp.
+
+On the Open Floor, tap the floor or use the arrow keys to walk, and drag to look around. Speak or type to anyone. In a debate you get three turns, and people cross the floor only when you give them a reason. The five people are invented AI characters, and the page says so. They use the same AI as Mika and have written replies for when it is off.
 
 A velvet curtain opens between pages as you scroll, so the site reads as one night on stage. One activity on each page earns a stamp, and five stamps unlock a poster. Stamps and scores stay on the visitor's device. Dare links carry the topic and the score, which is not verified.
 
@@ -91,7 +94,7 @@ React, TypeScript, Vite, Three.js, GSAP, Lenis, the Groq API and the Archivo var
 ## Notes
 
 - Audio is never stored. Speech becomes text in the browser, and some browsers use their own online service for that. Practice history stays on the device.
-- With the AI on, what you say to Mika is sent to Groq to write the reply. The site does not save it.
+- With the AI on, what you say to Mika or to the people on the Open Floor is sent to Groq to write the reply. The site does not save it.
 - Speech to text works best in Chrome and Edge. Other browsers can use the typed version.
 - People who prefer reduced motion get a still version.
 - Forms open WhatsApp with the message filled in. Login, Streak Arena and certificate checks link to the official site.

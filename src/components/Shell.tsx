@@ -6,7 +6,7 @@ import { instagram, linkedin, media, official, phone, wa } from '../data/links'
 import { Mark } from './Bits'
 import { Pass } from './Next'
 
-const menu = [['speak', 'Speak'], ['circles', 'Circles'], ['colleges', 'Colleges'], ['companies', 'Companies'], ['people', 'People']]
+const menu = [['speak', 'Speak'], ['floor', 'Open Floor'], ['circles', 'Circles'], ['colleges', 'Colleges'], ['companies', 'Companies'], ['people', 'People']]
 
 export function Header({ page, onPass, onMap }: { page: string; onPass: () => void; onMap: () => void }) {
   const got = usePass()

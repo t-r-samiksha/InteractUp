@@ -153,3 +153,13 @@ export function sign(text: string, w: number, h: number, bg: string, fg: string,
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4
   return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, toneMapped: false }))
 }
+
+/** Your own two hands, held in front of the camera. */
+export function myHands(cam: THREE.Camera) {
+  const skin = mat(0xb67a52, 0.6), cuff = mat(C.coral, 0.7), white = mat(0xffffff, 0.6)
+  return [-1, 1].map(e => {
+    const h = new THREE.Group(), ball = new THREE.Mesh(new THREE.SphereGeometry(0.05, 22, 18), skin), thumb = new THREE.Mesh(new THREE.CapsuleGeometry(0.016, 0.04, 6, 12), skin), arm = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.07, 0.3, 24), cuff), rim = new THREE.Mesh(new THREE.TorusGeometry(0.044, 0.009, 10, 28), white)
+    arm.position.y = -0.185; rim.position.y = -0.04; rim.rotation.x = Math.PI / 2; ball.scale.set(0.9, 1.1, 0.85); thumb.position.set(-e * 0.04, 0.026, 0.022); thumb.rotation.z = e * 0.7
+    h.add(ball, thumb, arm, rim); h.userData.e = e; cam.add(h); return h
+  })
+}
