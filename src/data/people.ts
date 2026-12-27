@@ -23,6 +23,25 @@ export const perks = [
   ['20-year board share', 'InteractUp says members receive a yearly share from its Board Fund for 20 years after their tenure. The amount depends on appreciation points, length of tenure and a clean conduct record. Ask the team for the exact terms.'],
   ['Community fund', 'Built up through the year. InteractUp says all of it is shared out at the end of tenure, in proportion to what each member contributed. Ask the team for the exact terms.'],
 ]
+/** From InteractUp's own internship form. */
+export const intern = {
+  facts: [['Where', 'Remote, part-time'], ['Hours', 'About 2 hours a day'], ['Length', 'At least 91 working days'], ['Afterwards', 'You could become a board member']],
+  pay: 'This is a profit-sharing role. You receive a share of the profit when you help bring money in, for example by securing a sponsor. The form does not mention a fixed stipend, so ask the team if you need one.',
+  work: [
+    ['Talk to people', 'Reach out to members, partners and speakers, and follow up with them.'],
+    ['Run the groups', 'Set up WhatsApp groups, welcome new members, share updates and keep conversations on track.'],
+    ['Make the posts', 'Write announcements and prepare content for social media.'],
+    ['Help events happen', 'Handle reminders, confirmations and coordination for sessions and campaigns.'],
+  ],
+  get: [
+    ['Work with the founders', 'See how decisions are made, lead a project or a smaller community yourself, and get a recommendation letter.'],
+    ['Proof of work letter', 'It lists your role, what you did and what changed because of it. You get it once the work is completed satisfactorily.'],
+    ['Mentors and referrals', 'Meet founders, speakers and industry professionals, with referral support where it fits.'],
+    ['A LinkedIn feature', 'A post about your skills and work on InteractUp’s official page.'],
+    ['Leadership Certification', 'An extra certificate for interns the team selects for outstanding work.'],
+  ],
+  ready: 'Have your CV (one file, up to 10 MB) and LinkedIn profile ready. You need to sign in to Google to apply.',
+}
 export const conduct = [
   ['Points are weighed, not simply subtracted', 'Demerits count by seriousness: 1 to 10 points cost 2 appreciation points each, 11 to 15 cost 3, and 16 to 31 cost 4 or more. On critical work, one demerit can cost up to 5.'],
   ['32 points means a review', 'A member who reaches 32 demerit points goes to an administrative conduct review, which can end the tenure.'],

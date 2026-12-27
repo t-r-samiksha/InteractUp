@@ -12,6 +12,7 @@ export const offers: { t: string; d: string; to: string; at?: string }[] = [
   { t: 'Partner with InteractUp', d: 'For brands, institutions and NGOs: sponsor an event, share internships, run a programme or send a speaker.', to: 'companies', at: 'partner' },
   { t: 'Go to an event', d: 'Debates, workshops, monthly international meets and the yearly youth summit.', to: 'home', at: 'events' },
   { t: 'See past events', d: 'The Museum of past nights: talks, speaking battles, workshops and video clips.', to: 'about', at: 'wall' },
-  { t: 'Volunteer or intern', d: 'Join the National Core Committee, or apply for an internship with the InteractUp team.', to: 'about', at: 'volunteer' },
+  { t: 'Volunteer', d: 'Join the National Core Committee, the student team that runs InteractUp.', to: 'about', at: 'volunteer' },
+  { t: 'Apply for an internship', d: 'Remote work with the core team, about 2 hours a day for at least 91 working days.', to: 'about', at: 'intern' },
   { t: 'Meet the team', d: 'The students who lead InteractUp this year, and the numbers so far.', to: 'about', at: 'team' },
 ]

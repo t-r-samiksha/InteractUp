@@ -16,7 +16,7 @@ InteractUp helps people go from nervous to heard, so the website does the same t
 | Circles | Three questions that fill a circle of seats and match you, a draggable ring of 13 circles, the learning timer, an elevator pitch in a lift that climbs only while you talk |
 | Colleges | Blind Commander: guide a blindfolded teammate by voice, buttons or arrow keys. Then a New Delhi immersion planner with a live cost |
 | Companies | Mystery shopper: find five problems in a 3D shop. The findings start your project brief |
-| About | The mission, five impact numbers, what each group gets, the core committee, a first-person walk through a museum of past events, volunteering, news |
+| About | The mission, five impact numbers, what each group gets, the core committee, a first-person walk through a museum of past events, volunteering, the internship, news |
 
 The Map button in the header opens the theatre from any page.
 

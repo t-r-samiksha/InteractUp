@@ -1,5 +1,5 @@
 import { circles, events } from './circles'
-import { faq, gains, metrics, mission, motto, news, perks, quotes, shots, team, who } from './people'
+import { intern, faq, gains, metrics, mission, motto, news, perks, quotes, shots, team, who } from './people'
 import { arenas, chapterBenefits, covers, partnerWays, places as delhi, tracks } from './partners'
 import { formats, levels, ranking } from './speak'
 import { phone } from './links'
@@ -31,6 +31,7 @@ export const spots = {
   team: { page: 'about', at: 'team', label: 'the core committee' },
   wall: { page: 'about', at: 'wall', label: 'the museum of past nights' },
   volunteer: { page: 'about', at: 'volunteer', label: 'volunteering' },
+  intern: { page: 'about', at: 'intern', label: 'the internship' },
   news: { page: 'about', at: 'news', label: 'the news' },
 } as const
 export type Spot = keyof typeof spots
@@ -56,7 +57,7 @@ export const notes: Note[] = [
   { id: 'impact', k: 'impact numbers statistics stats results proof members how many', say: '6,000+ members, 45+ campuses and 120+ national speaking and debate showcases. All five numbers are on the About page.', go: 'impact', next: ['See past events', 'Who runs InteractUp?'] },
   { id: 'team', k: 'team committee president leader leaders who runs founder secretary megha nayna', say: 'Megha is the President and Nayna is the General Secretary, with a core committee of members around them. You can meet each of them on the About page.', go: 'team', next: ['Can I volunteer?', 'See past events'] },
   { id: 'volunteer', k: 'volunteer volunteering ngo help contribute letter recommendation lor', say: 'Volunteers join the National Core Committee and get an offer letter, a certificate of tenure, a performance-based recommendation letter, alumni access, and what InteractUp describes as a community fund and a 20-year board share. Ask the team for the exact terms. One message on WhatsApp starts round one.', go: 'volunteer', next: ['Who runs InteractUp?'] },
-  { id: 'intern', k: 'intern internship internships', say: 'You can apply to intern with the InteractUp team. The form is on the About page, next to volunteering, and may ask you to sign in to Google.', go: 'volunteer', next: ['Can I volunteer?', 'How do I join?'] },
+  { id: 'intern', k: 'intern internship internships stipend', say: 'The internship is remote and part-time: about 2 hours a day, for at least 91 working days. You help with outreach, groups, posts and events. It is a profit-sharing role, and the form does not mention a fixed stipend.', go: 'intern', next: ['Can I volunteer?', 'How do I join?'] },
   { id: 'events', k: 'museum gallery past talk talks speakers photos videos reels debate jam extempore', say: 'Guests from Bain, Paytm and Volvo have spoken here, and members battle it out in JAM, turncoat and mock press. You can walk past the posters and clips in the museum.', go: 'wall', next: ['What is turncoat?', 'How do I join?'] },
   { id: 'upcoming', k: 'event events upcoming next date dates when schedule summit meet', say: 'Five are listed on the front page: debates, the Connect Circle mixer, a business challenge, monthly international meets and the yearly youth summit. Exact dates are shared in the WhatsApp community.', go: 'upcoming', next: ['How do I join?', 'See past events'] },
   { id: 'turncoat', k: 'turncoat rules', say: 'You argue for a topic, and halfway through you must argue against it. It is chaos, and it is the fastest way to learn to think on your feet. To try it, win a debate on the Open Floor, then press Argue the other side.', go: 'floor', next: ['Take me there', 'Practise an interview'] },
@@ -103,6 +104,7 @@ export const factSheet = () => [
   'NUMBERS\n' + metrics.map(([a, b, c]) => `- ${a} ${b}. ${c}.`).join('\n'),
   'CORE COMMITTEE\n' + team.map(t => `- ${t.n}, ${t.r}`).join('\n'),
   'VOLUNTEER BENEFITS (as stated by InteractUp, ask the team for exact terms, never promise money)\n' + perks.map(([a, b]) => `- ${a}: ${b}`).join('\n'),
+  'INTERNSHIP WITH THE CORE TEAM (never promise pay)\n' + [...intern.facts, ...intern.work, ...intern.get].map(([a, b]) => `- ${a}: ${b}`).join('\n') + `\n- ${intern.pay}\n- ${intern.ready}`,
   'NEWS (from May 2026, may be out of date)\n' + news.map(([a, b]) => `- ${a}: ${b}`).join('\n'),
   'PAST EVENTS\n' + shots.map(s => `- ${s.t}: ${s.d}`).join('\n'),
   'MEMBERS SAY\n' + quotes.map(q => `- ${q.n}: ${q.q}`).join('\n'),

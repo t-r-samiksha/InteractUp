@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Arrow, Page } from '../components/Bits'
 import { Go, Out } from '../lib/router'
 import { calm, gsap } from '../lib/motion'
-import { conduct, gains, metrics, mission, motto, news, perks, pillars, team, who } from '../data/people'
+import { conduct, gains, intern, metrics, mission, motto, news, perks, pillars, team, who } from '../data/people'
 import { internship, media, volunteer } from '../data/links'
 import { Museum } from '../components/Museum'
 
@@ -34,7 +34,10 @@ export default function About() {
     <Team />
     <Museum />
     <section className="band white" id="values"><h2 className="h2" data-say>What we believe</h2><div className="pillars">{pillars.map(([t, d], i) => <div key={t} data-up={i}><h3>{t}</h3><p>{d}</p></div>)}</div></section>
-    <section className="band lemonbg" id="volunteer"><div className="split top"><div className="stick"><h2 className="h2" data-say>Volunteer with us</h2><p className="lead">Join the National Core Committee, the student team that runs InteractUp. Here is what members get.</p><Out className="btn dark" href={volunteer}>Volunteer on WhatsApp <Arrow /></Out><div className="intern"><h3>Want an internship instead?</h3><p>You can also apply to work with the InteractUp team as an intern. The form may ask you to sign in to Google.</p><Out className="btn lineDark" href={internship}>Apply for an internship</Out></div><details className="conduct"><summary>How we hold each other accountable<i /></summary>{conduct.map(([t, d]) => <p key={t}><b>{t}.</b> {d}</p>)}</details></div><ul className="perks">{perks.map(([t, d]) => <li key={t} data-up><b>{t}</b><span>{d}</span></li>)}</ul></div></section>
+    <section className="band lemonbg" id="volunteer"><div className="split top"><div className="stick"><h2 className="h2" data-say>Volunteer with us</h2><p className="lead">Join the National Core Committee, the student team that runs InteractUp. Here is what members get.</p><Out className="btn dark" href={volunteer}>Volunteer on WhatsApp <Arrow /></Out><details className="conduct"><summary>How we hold each other accountable<i /></summary>{conduct.map(([t, d]) => <p key={t}><b>{t}.</b> {d}</p>)}</details></div><ul className="perks">{perks.map(([t, d]) => <li key={t} data-up><b>{t}</b><span>{d}</span></li>)}</ul></div></section>
+    <section className="band pink" id="intern"><h2 className="h2" data-say>Intern with the core team</h2><dl className="internfacts">{intern.facts.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+      <div className="interncols"><div><h3>What you would do</h3><ul>{intern.work.map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}</ul></div><div><h3>What you get</h3><ul>{intern.get.map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}</ul></div></div>
+      <div className="internend"><p><b>Is it paid?</b> {intern.pay}</p><p><b>Before you apply.</b> {intern.ready}</p><Out className="btn dark" href={internship}>Apply for the internship <Arrow /></Out></div></section>
     <section className="band white" id="news"><h2 className="h2" data-say>Past news, May 2026</h2><p className="lead">For what is coming next, see <Go to="home" at="events">upcoming events</Go>.</p><div className="news plainnews">{news.map(([t, d]) => <article key={t}><div><h3>{t}</h3><p>{d}</p></div></article>)}</div></section>
   </Page>
 }

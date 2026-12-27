@@ -11,7 +11,7 @@ const menu: [string, string, string?][] = [['speak', 'Speak'], ['floor', 'Open F
 const foot: [string, [string, string, string?][]][] = [
   ['For students', [['speak', 'Practise speaking', 'booth'], ['floor', 'Practise with AI people'], ['circles', 'Find a circle', 'match'], ['circles', 'See all 13 circles', 'ring'], ['home', 'Upcoming events', 'events'], ['speak', 'Certificates and levels', 'ladder'], ['speak', 'Streak Arena', 'arena'], ['speak', 'LinkedIn post builder', 'post'], ['circles', 'Startup help', 'startup']]],
   ['Colleges and partners', [['colleges', 'Open a college chapter', 'chapter'], ['colleges', 'New Delhi study trip', 'planner'], ['companies', 'Partner with us', 'partner'], ['companies', 'Give a student team a project', 'brief'], ['companies', 'Offer a speaker', 'speakers']]],
-  ['About InteractUp', [['about', 'Who we are', 'who'], ['about', 'Impact numbers', 'numbers'], ['about', 'The team', 'team'], ['about', 'Museum of past nights', 'wall'], ['about', 'Volunteer or intern', 'volunteer'], ['about', 'Past news', 'news'], ['home', 'Common questions and costs', 'faq']]],
+  ['About InteractUp', [['about', 'Who we are', 'who'], ['about', 'Impact numbers', 'numbers'], ['about', 'The team', 'team'], ['about', 'Museum of past nights', 'wall'], ['about', 'Volunteer', 'volunteer'], ['about', 'Internship', 'intern'], ['about', 'Past news', 'news'], ['home', 'Common questions and costs', 'faq']]],
 ]
 
 export function Header({ page, onPass, onMap }: { page: string; onPass: () => void; onMap: () => void }) {
